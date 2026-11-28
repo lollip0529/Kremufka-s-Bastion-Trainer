@@ -1,0 +1,10 @@
+execute if score treasure_lower bastion.temp matches 91 run scoreboard players set #bb_lo0 bastion.temp 366667844
+execute if score treasure_lower bastion.temp matches 92 run scoreboard players set #bb_lo0 bastion.temp 635917729
+execute if score treasure_lower bastion.temp matches 93 run scoreboard players set #bb_lo0 bastion.temp 672492791
+execute if score treasure_lower bastion.temp matches 94 run scoreboard players set #bb_lo0 bastion.temp 614805639
+execute if score treasure_lower bastion.temp matches 95 run scoreboard players set #bb_lo0 bastion.temp 169211677
+execute if score treasure_lower bastion.temp matches 96 run scoreboard players set #bb_lo0 bastion.temp 519047993
+execute if score treasure_lower bastion.temp matches 97 run scoreboard players set #bb_lo0 bastion.temp 91569364
+execute if score treasure_lower bastion.temp matches 98 run scoreboard players set #bb_lo0 bastion.temp 549563054
+execute if score treasure_lower bastion.temp matches 99 run scoreboard players set #bb_lo0 bastion.temp 399364535
+execute if score treasure_lower bastion.temp matches 100 run scoreboard players set #bb_lo0 bastion.temp 330794338

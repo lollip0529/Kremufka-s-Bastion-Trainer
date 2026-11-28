@@ -1,0 +1,13 @@
+fill ~7 ~11 ~12 ~30 ~45 ~30 air replace #kbt:arena/not_air
+fill ~7 ~14 ~9 ~30 ~45 ~11 air replace #kbt:arena/not_air
+fill ~7 ~21 ~7 ~30 ~42 ~8 air replace #kbt:arena/not_air
+fill ~8 ~14 ~7 ~17 ~20 ~8 air replace #kbt:arena/not_air
+fill ~10 ~11 ~8 ~13 ~13 ~11 air replace #kbt:arena/not_air
+fill ~11 ~12 ~7 ~12 ~12 ~7 air replace #kbt:arena/not_air
+fill ~14 ~11 ~7 ~14 ~11 ~7 air replace #kbt:arena/not_air
+fill ~18 ~17 ~8 ~29 ~20 ~8 air replace #kbt:arena/not_air
+fill ~18 ~18 ~7 ~19 ~18 ~7 air replace #kbt:arena/not_air
+fill ~21 ~14 ~7 ~30 ~16 ~8 air replace #kbt:arena/not_air
+fill ~22 ~12 ~11 ~30 ~12 ~11 air replace #kbt:arena/not_air
+fill ~23 ~11 ~10 ~29 ~13 ~11 air replace #kbt:arena/not_air
+fill ~25 ~11 ~7 ~25 ~11 ~7 air replace #kbt:arena/not_air

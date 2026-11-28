@@ -1,21 +1,40 @@
-data merge block ~24 ~8 ~15 {Items:[],LootTable:"minecraft:chests/bastion_other"}
-data merge block ~27 ~1 ~22 {Items:[],LootTable:"minecraft:chests/bastion_other"}
-data merge block ~28 ~4 ~10 {Items:[],LootTable:"minecraft:chests/bastion_other"}
-setblock ~2 ~22 ~20 air
-setblock ~6 ~11 ~30 air
-setblock ~9 ~11 ~10 air
-setblock ~12 ~22 ~34 air
-setblock ~22 ~4 ~10 air
-setblock ~24 ~11 ~7 air
-setblock ~24 ~11 ~35 air
-setblock ~32 ~22 ~13 air
-setblock ~35 ~8 ~38 air
-setblock ~37 ~11 ~27 air
-setblock ~39 ~11 ~14 air
-fill ~ ~ ~2 ~21 ~23 ~42 blackstone replace gilded_blackstone
-fill ~22 ~ ~2 ~42 ~23 ~42 blackstone replace gilded_blackstone
-setblock ~ ~ ~ structure_block{mode:"LOAD",rotation:"NONE",posX:0,posY:0,posZ:2,integrity:0.01f,name:"bastionbuilder:fast/un/g_92"}
-function bastionbuilder:internal/fast/seed_sb
-setblock ~ ~1 ~ redstone_block
-fill ~ ~ ~ ~ ~1 ~ air
-function bastionbuilder:internal/extensions/units/lower/lower_92/rot_0
+execute positioned ~3 ~21 ~4 run function bastionbuilder:internal/fast/un/pc/stages_stage_3_0_0
+execute positioned ~1 ~21 ~18 run function bastionbuilder:internal/fast/un/pc/stages_stage_3_1_0
+execute positioned ~22 ~21 ~33 run function bastionbuilder:internal/fast/un/pc/stages_stage_3_3_0
+execute positioned ~13 ~21 ~36 run function bastionbuilder:internal/fast/un/pc/stages_stage_3_1_2
+execute positioned ~31 ~21 ~11 run function bastionbuilder:internal/fast/un/pc/stages_stage_3_1_0
+execute positioned ~28 ~21 ~17 run function bastionbuilder:internal/fast/un/pc/stages_stage_3_2_2
+execute positioned ~40 ~21 ~19 run function bastionbuilder:internal/fast/un/pc/stages_stage_3_2_1
+execute positioned ~41 ~21 ~31 run function bastionbuilder:internal/fast/un/pc/stages_stage_3_0_1
+execute positioned ~2 ~14 ~26 run function bastionbuilder:internal/fast/un/pc/stages_stage_2_0_3
+execute positioned ~4 ~14 ~38 run function bastionbuilder:internal/fast/un/pc/stages_stage_2_0_3
+execute positioned ~13 ~14 ~12 run function bastionbuilder:internal/fast/un/pc/stages_stage_2_0_2
+execute positioned ~19 ~14 ~19 run function bastionbuilder:internal/fast/un/pc/stages_stage_2_1_3
+execute positioned ~23 ~14 ~42 run function bastionbuilder:internal/fast/un/pc/stages_stage_2_1_3
+execute positioned ~31 ~14 ~10 run function bastionbuilder:internal/fast/un/pc/stages_stage_2_1_0
+execute positioned ~42 ~14 ~28 run function bastionbuilder:internal/fast/un/pc/stages_stage_2_0_2
+execute positioned ~42 ~14 ~40 run function bastionbuilder:internal/fast/un/pc/stages_stage_2_1_2
+execute positioned ~1 ~7 ~5 run function bastionbuilder:internal/fast/un/pc/stages_stage_1_1_0
+execute positioned ~17 ~7 ~1 run function bastionbuilder:internal/fast/un/pc/stages_stage_1_3_0
+execute positioned ~17 ~7 ~9 run function bastionbuilder:internal/fast/un/pc/stages_stage_1_2_0
+execute positioned ~9 ~7 ~14 run function bastionbuilder:internal/fast/un/pc/stages_rot_stage_1_0_1
+execute positioned ~13 ~7 ~36 run function bastionbuilder:internal/fast/un/pc/stages_stage_1_3_2
+execute positioned ~31 ~7 ~9 run function bastionbuilder:internal/fast/un/pc/stages_stage_1_1_0
+execute positioned ~30 ~7 ~21 run function bastionbuilder:internal/fast/un/pc/stages_stage_1_3_0
+execute positioned ~32 ~7 ~40 run function bastionbuilder:internal/fast/un/pc/stages_stage_1_1_2
+execute positioned ~40 ~7 ~31 run function bastionbuilder:internal/fast/un/pc/stages_stage_1_0_1
+execute positioned ~10 ~ ~3 run function bastionbuilder:internal/fast/un/pc/fillers_stage_0_1
+execute positioned ~8 ~ ~15 run function bastionbuilder:internal/fast/un/pc/wall_units_edge_0_large_1
+execute positioned ~22 ~ ~17 run function bastionbuilder:internal/fast/un/pc/pathways_pathway_0_0
+execute positioned ~19 ~ ~19 run function bastionbuilder:internal/fast/un/pc/center_pieces_center_0_0
+execute positioned ~18 ~ ~22 run function bastionbuilder:internal/fast/un/pc/pathways_pathway_0_1
+execute positioned ~10 ~ ~27 run function bastionbuilder:internal/fast/un/pc/fillers_stage_0_1
+execute positioned ~19 ~ ~30 run function bastionbuilder:internal/fast/un/pc/fillers_stage_0_1
+execute positioned ~20 ~ ~32 run function bastionbuilder:internal/fast/un/pc/stages_stage_0_1_0
+execute positioned ~29 ~ ~8 run function bastionbuilder:internal/fast/un/pc/edges_edge_0_2
+execute positioned ~29 ~ ~16 run function bastionbuilder:internal/fast/un/pc/stages_stage_0_2_2
+execute positioned ~31 ~ ~22 run function bastionbuilder:internal/fast/un/pc/pathways_pathway_0_1
+execute positioned ~24 ~ ~30 run function bastionbuilder:internal/fast/un/pc/pathways_pathway_0_0
+execute positioned ~32 ~ ~30 run function bastionbuilder:internal/fast/un/pc/stages_stage_0_1_3
+execute positioned ~40 ~ ~7 run function bastionbuilder:internal/fast/un/pc/fillers_stage_0_1
+execute positioned ~40 ~ ~31 run function bastionbuilder:internal/fast/un/pc/fillers_stage_0_1

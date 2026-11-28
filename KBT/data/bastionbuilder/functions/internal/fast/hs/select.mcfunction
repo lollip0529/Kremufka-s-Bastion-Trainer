@@ -1,0 +1,10 @@
+execute if score stables_lower bastion.temp matches 1..10 run function bastionbuilder:internal/fast/hs/sel_0
+execute if score stables_lower bastion.temp matches 11..20 run function bastionbuilder:internal/fast/hs/sel_1
+execute if score stables_lower bastion.temp matches 21..30 run function bastionbuilder:internal/fast/hs/sel_2
+execute if score stables_lower bastion.temp matches 31..40 run function bastionbuilder:internal/fast/hs/sel_3
+execute if score stables_lower bastion.temp matches 41..50 run function bastionbuilder:internal/fast/hs/sel_4
+execute if score stables_lower bastion.temp matches 51..60 run function bastionbuilder:internal/fast/hs/sel_5
+execute if score stables_lower bastion.temp matches 61..70 run function bastionbuilder:internal/fast/hs/sel_6
+execute if score stables_lower bastion.temp matches 71..80 run function bastionbuilder:internal/fast/hs/sel_7
+execute if score stables_lower bastion.temp matches 81..90 run function bastionbuilder:internal/fast/hs/sel_8
+execute if score stables_lower bastion.temp matches 91..100 run function bastionbuilder:internal/fast/hs/sel_9

@@ -1,15 +1,3 @@
-setblock ~3 ~8 ~-8 gold_block
-setblock ~3 ~8 ~-7 gold_block
-setblock ~3 ~9 ~-8 gold_block
-setblock ~3 ~9 ~-7 gold_block
-setblock ~3 ~12 ~-9 gold_block
-setblock ~5 ~17 ~-14 gold_block
-setblock ~10 ~4 ~-10 gold_block
-setblock ~10 ~4 ~-8 gold_block
-setblock ~11 ~4 ~-11 gold_block
-setblock ~11 ~4 ~-9 gold_block
-setblock ~12 ~4 ~-11 gold_block
-setblock ~12 ~4 ~-10 gold_block
 setblock ~1 ~12 ~-8 chiseled_polished_blackstone
 setblock ~1 ~13 ~-8 chiseled_polished_blackstone
 setblock ~2 ~8 ~-8 chiseled_polished_blackstone
@@ -36,6 +24,18 @@ setblock ~12 ~6 ~-7 chiseled_polished_blackstone
 setblock ~12 ~7 ~-8 chiseled_polished_blackstone
 setblock ~12 ~7 ~-7 chiseled_polished_blackstone
 setblock ~13 ~9 ~-9 chiseled_polished_blackstone
+setblock ~3 ~8 ~-8 gold_block
+setblock ~3 ~8 ~-7 gold_block
+setblock ~3 ~9 ~-8 gold_block
+setblock ~3 ~9 ~-7 gold_block
+setblock ~3 ~12 ~-9 gold_block
+setblock ~5 ~17 ~-14 gold_block
+setblock ~10 ~4 ~-10 gold_block
+setblock ~10 ~4 ~-8 gold_block
+setblock ~11 ~4 ~-11 gold_block
+setblock ~11 ~4 ~-9 gold_block
+setblock ~12 ~4 ~-11 gold_block
+setblock ~12 ~4 ~-10 gold_block
 setblock ~ ~ ~-2 structure_block{mode:"LOAD",rotation:"NONE",posX:0,posY:0,posZ:-13,name:"bastionbuilder:fast/hs/sw/sw1_gr"}
 setblock ~ ~1 ~-2 redstone_block
 fill ~ ~ ~-2 ~ ~1 ~-2 air

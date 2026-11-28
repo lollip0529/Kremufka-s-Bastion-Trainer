@@ -1,2 +1,2 @@
-fill 998 129 974 1025 159 1000 air replace minecraft:lava
-fill 1007 129 1007 1030 144 1030 air replace minecraft:lava
+fill 998 129 962 1037 131 1037 air replace minecraft:lava
+setblock 1018 139 1026 air

@@ -7,7 +7,7 @@ execute if data storage kbt:routes editor.pending{slot:1} if data storage kbt:ro
 execute if score #rc_draft_delete_changed kbt.settings matches 0 run scoreboard players set #rc_draft_delete_valid kbt.settings 1
 execute unless score @s kbt.rc_wiz matches 1 run scoreboard players set #rc_draft_delete_valid kbt.settings 0
 execute if score @s kbt.creator matches 1 run scoreboard players set #rc_draft_delete_valid kbt.settings 0
-execute unless entity @s[nbt={Dimension:"minecraft:the_nether"},nbt=!{Health:0.0f}] run scoreboard players set #rc_draft_delete_valid kbt.settings 0
+execute unless entity @s[predicate=kbt:in_nether,scores={kbt.hp=1..}] run scoreboard players set #rc_draft_delete_valid kbt.settings 0
 execute if score @s kbt.edit matches 1..3 run scoreboard players set #rc_draft_delete_valid kbt.settings 0
 execute if score #rp_active kbt.settings matches 1 run scoreboard players set #rc_draft_delete_valid kbt.settings 0
 execute if score #rp_job kbt.settings matches 1.. run scoreboard players set #rc_draft_delete_valid kbt.settings 0

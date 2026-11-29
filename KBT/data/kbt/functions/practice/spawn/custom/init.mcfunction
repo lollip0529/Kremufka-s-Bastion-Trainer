@@ -3,7 +3,7 @@ scoreboard objectives add kbt.cs_save trigger
 scoreboard objectives add kbt.cs_edit trigger
 schedule clear kbt:practice/spawn/custom/create/generate
 scoreboard players set #cs_job kbt.settings 0
-execute as @a[tag=kbt.cs_creator,nbt=!{Health:0.0f}] run function kbt:practice/spawn/custom/create/exit
+execute as @a[tag=kbt.cs_creator,scores={kbt.hp=1..}] run function kbt:practice/spawn/custom/create/exit
 scoreboard players set @a kbt.cs_edit 0
 execute unless score #cs_revision kbt.settings matches 0.. run scoreboard players set #cs_revision kbt.settings 0
 scoreboard players add #cs_revision kbt.settings 1

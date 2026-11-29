@@ -4,7 +4,7 @@ execute if score #ki_busy kbt.settings matches 1 run scoreboard players set #rc_
 execute if score #rp_job kbt.settings matches 1.. run scoreboard players set #rc_draft_open kbt.settings 0
 execute if score #rc_generating kbt.settings matches 1 run scoreboard players set #rc_draft_open kbt.settings 0
 execute if score @s kbt.edit matches 1..3 run scoreboard players set #rc_draft_open kbt.settings 0
-execute unless entity @s[nbt={Dimension:"minecraft:the_nether"},nbt=!{Health:0.0f}] run scoreboard players set #rc_draft_open kbt.settings 0
+execute unless entity @s[predicate=kbt:in_nether,scores={kbt.hp=1..}] run scoreboard players set #rc_draft_open kbt.settings 0
 execute if score #rc_draft_open kbt.settings matches 0 run tellraw @s {"text":"Finish the current operation and return to the Nether lobby before opening a draft","color":"yellow"}
 data remove storage kbt:route_practice candidate
 execute if score #rc_draft_open kbt.settings matches 1 if score @s kbt.rc_menu matches 131 run data modify storage kbt:route_practice candidate set from storage kbt:route_runtime draft_choices[0]

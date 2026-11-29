@@ -1,0 +1,14 @@
+execute if score #lo_slot kbt.settings matches 9 run loot replace entity @s inventory.0 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 10 run loot replace entity @s inventory.1 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 11 run loot replace entity @s inventory.2 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 12 run loot replace entity @s inventory.3 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 13 run loot replace entity @s inventory.4 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 14 run loot replace entity @s inventory.5 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 15 run loot replace entity @s inventory.6 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 16 run loot replace entity @s inventory.7 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 17 run loot replace entity @s inventory.8 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 18 run loot replace entity @s inventory.9 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 19 run loot replace entity @s inventory.10 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 20 run loot replace entity @s inventory.11 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 21 run loot replace entity @s inventory.12 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 22 run loot replace entity @s inventory.13 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}

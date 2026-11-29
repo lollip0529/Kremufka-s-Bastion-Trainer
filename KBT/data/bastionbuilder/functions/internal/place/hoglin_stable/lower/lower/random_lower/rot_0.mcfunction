@@ -1,13 +1,9 @@
 scoreboard players set max bastion.rng 100
 function bastionbuilder:internal/utils/rng/new_int
 scoreboard players operation stables_lower bastion.temp = out bastion.rng
-execute if score stables_lower bastion.temp matches 1..10 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_0
-execute if score stables_lower bastion.temp matches 11..20 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_1
-execute if score stables_lower bastion.temp matches 21..30 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_2
-execute if score stables_lower bastion.temp matches 31..40 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_3
-execute if score stables_lower bastion.temp matches 41..50 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_4
-execute if score stables_lower bastion.temp matches 51..60 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_5
-execute if score stables_lower bastion.temp matches 61..70 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_6
-execute if score stables_lower bastion.temp matches 71..80 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_7
-execute if score stables_lower bastion.temp matches 81..90 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_8
-execute if score stables_lower bastion.temp matches 91..100 run function kbt:arena/generator/lower/hoglin_stable/rot_0/group_9
+scoreboard players operation #last_s_lo kbt.settings = stables_lower bastion.temp
+execute if score #bb_inplace kbt.settings matches 1 run function bastionbuilder:internal/fast/hs/clear_flow_lava
+execute if score #bb_buried_same kbt.settings matches 1 run function bastionbuilder:internal/fast/hs/clear_flow_lava
+function bastionbuilder:internal/fast/hs/select
+function bastionbuilder:internal/fast/hs/apply
+execute if score id_piglins bastion.settings matches 1.. positioned ~ ~ ~ as @e[type=minecraft:piglin,tag=bastion_mob,dx=29,dy=23,dz=47] run scoreboard players set @s kbt.origin 7

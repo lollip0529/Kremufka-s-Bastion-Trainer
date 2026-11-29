@@ -1,0 +1,10 @@
+execute if score treasure_lower bastion.temp matches 31 run scoreboard players set #bb_lo0 bastion.temp 577807410
+execute if score treasure_lower bastion.temp matches 32 run scoreboard players set #bb_lo0 bastion.temp 4223169
+execute if score treasure_lower bastion.temp matches 33 run scoreboard players set #bb_lo0 bastion.temp 488984406
+execute if score treasure_lower bastion.temp matches 34 run scoreboard players set #bb_lo0 bastion.temp 200783177
+execute if score treasure_lower bastion.temp matches 35 run scoreboard players set #bb_lo0 bastion.temp 539627436
+execute if score treasure_lower bastion.temp matches 36 run scoreboard players set #bb_lo0 bastion.temp 209956620
+execute if score treasure_lower bastion.temp matches 37 run scoreboard players set #bb_lo0 bastion.temp 437145389
+execute if score treasure_lower bastion.temp matches 38 run scoreboard players set #bb_lo0 bastion.temp 327331179
+execute if score treasure_lower bastion.temp matches 39 run scoreboard players set #bb_lo0 bastion.temp 534527093
+execute if score treasure_lower bastion.temp matches 40 run scoreboard players set #bb_lo0 bastion.temp 258068294

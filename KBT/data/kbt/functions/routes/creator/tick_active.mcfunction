@@ -9,8 +9,8 @@ execute as @a[scores={kbt.creator=1,kbt.rc_menu=134}] run function kbt:routes/cr
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=139..140}] run function kbt:routes/creator/phases/request
 execute as @a[scores={kbt.creator=1,kbt.rc_gen=1..}] at @s run function kbt:routes/creator/generation/actions
 execute as @a[scores={kbt.creator=1,kbt.hp=0}] run function kbt:routes/creator/exit_active
-execute as @a[scores={kbt.creator=1,kbt.hp=1..},nbt={Dimension:"minecraft:the_nether"}] at @s run function kbt:routes/creator/preview/tick
-execute as @a[scores={kbt.creator=1,kbt.hp=1..},nbt={Dimension:"minecraft:the_nether"}] at @s run function kbt:routes/creator/text/tick
+execute as @a[scores={kbt.creator=1,kbt.hp=1..},predicate=kbt:in_nether] at @s run function kbt:routes/creator/preview/tick
+execute as @a[scores={kbt.creator=1,kbt.hp=1..},predicate=kbt:in_nether] at @s run function kbt:routes/creator/text/tick
 scoreboard players remove @a[scores={kbt.creator=1,kbt.rc_cd=1..}] kbt.rc_cd 1
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=1..7}] run function kbt:routes/creator/select_tool
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=40..41}] run function kbt:routes/creator/select_tool

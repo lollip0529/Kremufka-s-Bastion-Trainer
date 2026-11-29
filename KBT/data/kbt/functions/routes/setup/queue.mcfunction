@@ -17,7 +17,7 @@ scoreboard players set @s kbt.run 0
 scoreboard players set #rc_generating kbt.settings 1
 scoreboard players set #rc_gen_wait kbt.settings 0
 gamemode spectator @s
-execute unless entity @s[nbt={Dimension:"minecraft:the_nether"}] in minecraft:the_nether run tp @s 21 129 29 0 0
+execute unless entity @s[predicate=kbt:in_nether] in minecraft:the_nether run tp @s 21 129 29 0 0
 execute in minecraft:the_nether run forceload add 936 936 1063 1063
 schedule function kbt:routes/setup/generate 1t replace
 tellraw @s {"text":"Preparing the chosen bastion for a new route","color":"aqua"}

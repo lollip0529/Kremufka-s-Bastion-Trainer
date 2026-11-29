@@ -32,8 +32,8 @@ execute unless data storage kbt:route_practice job_record.layout{mode:"builtin"}
 execute in minecraft:the_nether run forceload add 936 936 1063 1063
 execute unless data storage kbt:route_practice job_record.layout{mode:"builtin"} at @e[type=minecraft:armor_stand,tag=kbt.rp_snapshot,limit=1] run forceload add ~ ~ ~127 ~127
 scoreboard players set #rp_in_place kbt.settings 0
-execute if score #rp_job kbt.settings matches 2 if entity @s[nbt={Dimension:"minecraft:the_nether"}] run scoreboard players set #rp_in_place kbt.settings 1
-execute unless entity @s[nbt={Dimension:"minecraft:the_nether"}] if score #rp_job kbt.settings matches 2 run function kbt:routes/practice/lobby_teleport
+execute if score #rp_job kbt.settings matches 2 if entity @s[predicate=kbt:in_nether] run scoreboard players set #rp_in_place kbt.settings 1
+execute unless entity @s[predicate=kbt:in_nether] if score #rp_job kbt.settings matches 2 run function kbt:routes/practice/lobby_teleport
 execute if score #rp_job kbt.settings matches 2 in minecraft:the_nether run function kbt:routes/practice/job/fast_clear
 execute if score #rp_job kbt.settings matches 1 if score #lava_wait kbt.settings matches 1.. run scoreboard players operation #rp_wait kbt.settings = #lava_wait kbt.settings
 execute if score #rp_job kbt.settings matches 1 if score #lava_wait kbt.settings matches 1.. run scoreboard players add #rp_wait kbt.settings 1

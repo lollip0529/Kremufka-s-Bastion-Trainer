@@ -1,4 +1,4 @@
-execute as @a[tag=kbt.gp_loading] unless entity @s[nbt={Dimension:"minecraft:the_nether"}] in minecraft:the_nether run tp @s 21 129 29 0 0
+execute as @a[tag=kbt.gp_loading] unless entity @s[predicate=kbt:in_nether] in minecraft:the_nether run tp @s 21 129 29 0 0
 scoreboard players set #gp_loading kbt.settings 2
 function kbt:practice/loading/progress
 difficulty easy

@@ -1,0 +1,13 @@
+execute if score #lo_slot kbt.settings matches 23 run loot replace entity @s inventory.14 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 24 run loot replace entity @s inventory.15 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 25 run loot replace entity @s inventory.16 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 26 run loot replace entity @s inventory.17 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 27 run loot replace entity @s inventory.18 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 28 run loot replace entity @s inventory.19 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 29 run loot replace entity @s inventory.20 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 30 run loot replace entity @s inventory.21 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 31 run loot replace entity @s inventory.22 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 32 run loot replace entity @s inventory.23 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 33 run loot replace entity @s inventory.24 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 34 run loot replace entity @s inventory.25 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}
+execute if score #lo_slot kbt.settings matches 35 run loot replace entity @s inventory.26 1 mine 1004 255 -1007 minecraft:stick{kbt_loadout_tool:1b}

@@ -1,5 +1,5 @@
 scoreboard players set #lv_continue kbt.settings 1
-execute unless entity @a[tag=kbt.lv_owner,scores={kbt.creator=1},nbt={Dimension:"minecraft:the_nether"},nbt=!{Health:0.0f}] run scoreboard players set #lv_continue kbt.settings 0
+execute unless entity @a[tag=kbt.lv_owner,scores={kbt.creator=1,kbt.hp=1..},predicate=kbt:in_nether] run scoreboard players set #lv_continue kbt.settings 0
 execute if score #rp_job kbt.settings matches 1.. run scoreboard players set #lv_continue kbt.settings 0
 execute if score #rc_generating kbt.settings matches 1 run scoreboard players set #lv_continue kbt.settings 0
 scoreboard players set #lv_current_id kbt.settings 0

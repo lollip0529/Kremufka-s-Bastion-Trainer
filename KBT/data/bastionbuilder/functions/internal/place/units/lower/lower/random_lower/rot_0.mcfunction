@@ -2,11 +2,9 @@ scoreboard players set max bastion.rng 100
 function bastionbuilder:internal/utils/rng/new_int
 scoreboard players operation units_lower bastion.temp = out bastion.rng
 scoreboard players set #bb_u_same bastion.temp 0
-execute if score #bb_clean kbt.settings matches 1 if score units_lower bastion.temp = #last_u_lo kbt.settings run scoreboard players set #bb_u_same bastion.temp 1
+execute if score #bb_clean_fixed kbt.settings matches 1 if score units_lower bastion.temp = #last_u_lo kbt.settings run scoreboard players set #bb_u_same bastion.temp 1
 execute if score #bb_inplace kbt.settings matches 1 if score #bb_u_same bastion.temp matches 0 run function bastionbuilder:internal/fast/un/clear_open
-execute if score #bb_buried_same kbt.settings matches 1 unless score units_lower bastion.temp = #last_u_lo kbt.settings run function bastionbuilder:internal/fast/un/buried_partial_nr
-execute if score #bb_buried_same kbt.settings matches 1 unless score #bb_clean_fixed kbt.settings matches 1 if score units_lower bastion.temp = #last_u_lo kbt.settings run function bastionbuilder:internal/fast/un/buried_partial_nr
-execute if score #run_floor kbt.settings matches 2 unless score #bb_buried_same kbt.settings matches 1 run function bastionbuilder:internal/fast/un/buried_base
+execute if score #bb_buried_same kbt.settings matches 1 if score #bb_u_same bastion.temp matches 0 run function bastionbuilder:internal/fast/un/buried_partial_nr
 scoreboard players operation #last_u_lo kbt.settings = units_lower bastion.temp
 execute if score units_lower bastion.temp matches 1..10 run function bastionbuilder:internal/fast/un/b_0
 execute if score units_lower bastion.temp matches 11..20 run function bastionbuilder:internal/fast/un/b_1

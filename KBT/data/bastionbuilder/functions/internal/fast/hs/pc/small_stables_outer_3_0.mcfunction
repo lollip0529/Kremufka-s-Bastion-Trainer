@@ -1,3 +1,6 @@
+execute if score #run_floor kbt.settings matches 2 run setblock ~3 ~3 ~7 netherrack
+execute if score #run_floor kbt.settings matches 2 run setblock ~4 ~2 ~6 netherrack
+execute if score #run_floor kbt.settings matches 2 run setblock ~5 ~2 ~7 netherrack
 fill ~7 ~ ~3 ~9 ~1 ~7 blackstone replace gilded_blackstone
 setblock ~ ~2 ~4 structure_block{mode:"LOAD",rotation:"NONE",posX:7,posY:-2,posZ:-1,integrity:0.01f,name:"bastionbuilder:fast/hs/pg/small_stables_outer_3_0"}
 execute positioned ~ ~2 ~4 run function bastionbuilder:internal/fast/seed_sb

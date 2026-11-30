@@ -4,6 +4,7 @@ scoreboard players set @s kbt.run 0
 tag @s remove kbt.rp_runner
 execute in minecraft:the_nether run function kbt:routes/practice/cleanup
 function kbt:practice/difficulty
+difficulty easy
 clear @s
 execute unless entity @s[tag=kbt.mv_playlist] run function kbt:routes/practice/lobby_teleport
 execute if entity @s[tag=kbt.mv_playlist] unless data storage kbt:movement_playlist session.remaining[0] run function kbt:routes/practice/lobby_teleport

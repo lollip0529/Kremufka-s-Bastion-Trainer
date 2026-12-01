@@ -11,4 +11,5 @@ execute store result storage kbt:route_setup chosen.s_mid_ramp int 1 run scorebo
 execute store result storage kbt:route_setup chosen.s_right_ramp int 1 run scoreboard players get #s_right_ramp kbt.settings
 execute store result storage kbt:route_setup chosen.t_center int 1 run scoreboard players get #t_center kbt.settings
 execute store result storage kbt:route_setup chosen.t_spawner int 1 run scoreboard players get #t_spawner kbt.settings
+execute store result storage kbt:route_setup chosen.t_wall int 1 run scoreboard players get #t_wall kbt.settings
 execute store result storage kbt:route_setup chosen.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings

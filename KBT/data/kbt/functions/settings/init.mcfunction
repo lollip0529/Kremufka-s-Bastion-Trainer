@@ -34,6 +34,7 @@ scoreboard objectives add kbt.smr dummy
 scoreboard objectives add kbt.srr dummy
 scoreboard objectives add kbt.tc dummy
 scoreboard objectives add kbt.ts dummy
+scoreboard objectives add kbt.tw dummy
 scoreboard objectives add kbt.hl dummy
 execute unless score #bastion kbt.settings matches 0..4 run scoreboard players set #bastion kbt.settings 0
 execute unless score #gp_bastion kbt.settings matches 0..4 run scoreboard players operation #gp_bastion kbt.settings = #bastion kbt.settings
@@ -63,6 +64,7 @@ execute unless score #s_mid_ramp kbt.settings matches 0..3 run scoreboard player
 execute unless score #s_right_ramp kbt.settings matches 0..3 run scoreboard players set #s_right_ramp kbt.settings 3
 execute unless score #t_center kbt.settings matches 0..4 run scoreboard players set #t_center kbt.settings 4
 execute unless score #t_spawner kbt.settings matches 0..1 run scoreboard players set #t_spawner kbt.settings 0
+execute unless score #t_wall kbt.settings matches 0..3 run scoreboard players set #t_wall kbt.settings 0
 execute unless score #h_left kbt.settings matches 0..3 run scoreboard players set #h_left kbt.settings 3
 scoreboard objectives add kbt.blava dummy
 execute unless score #bridge_lava kbt.settings matches 0..1 run scoreboard players set #bridge_lava kbt.settings 0

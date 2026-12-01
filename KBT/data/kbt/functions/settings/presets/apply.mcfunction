@@ -16,6 +16,8 @@ execute store result score #s_mid_ramp kbt.settings run data get storage kbt:pre
 execute store result score #s_right_ramp kbt.settings run data get storage kbt:presets selected.settings.s_right_ramp
 execute store result score #t_center kbt.settings run data get storage kbt:presets selected.settings.t_center
 execute store result score #t_spawner kbt.settings run data get storage kbt:presets selected.settings.t_spawner
+scoreboard players set #t_wall kbt.settings 0
+execute if data storage kbt:presets selected.settings.t_wall store result score #t_wall kbt.settings run data get storage kbt:presets selected.settings.t_wall
 execute store result score #bridge_spawn kbt.settings run data get storage kbt:presets selected.settings.bridge_spawn
 execute store result score #treasure_spawn kbt.settings run data get storage kbt:presets selected.settings.treasure_spawn
 execute store result score #housing_spawn kbt.settings run data get storage kbt:presets selected.settings.housing_spawn

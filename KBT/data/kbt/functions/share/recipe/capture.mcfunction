@@ -26,4 +26,5 @@ execute if data storage kbt:share arena{s_right_ramp:-1} run data modify storage
 execute store result storage kbt:share arena.t_center int 1 run scoreboard players get treasure_center bastion.settings
 execute if data storage kbt:share arena{t_center:-1} run data modify storage kbt:share arena.t_center set value 4
 execute store result storage kbt:share arena.t_spawner int 1 run scoreboard players get #t_spawner kbt.settings
+execute store result storage kbt:share arena.t_wall int 1 run scoreboard players get #t_wall kbt.settings
 execute store result storage kbt:share arena.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings

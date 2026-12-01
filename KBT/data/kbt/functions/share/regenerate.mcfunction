@@ -11,6 +11,7 @@ scoreboard players operation #sh_s_mid_ramp kbt.settings = #s_mid_ramp kbt.setti
 scoreboard players operation #sh_s_right_ramp kbt.settings = #s_right_ramp kbt.settings
 scoreboard players operation #sh_t_center kbt.settings = #t_center kbt.settings
 scoreboard players operation #sh_t_spawner kbt.settings = #t_spawner kbt.settings
+scoreboard players operation #sh_t_wall kbt.settings = #t_wall kbt.settings
 scoreboard players operation #sh_bridge_lava kbt.settings = #bridge_lava kbt.settings
 scoreboard players operation #sh_gp kbt.settings = #gp_generation kbt.settings
 scoreboard players set #gp_generation kbt.settings 0
@@ -27,6 +28,8 @@ execute store result score #s_mid_ramp kbt.settings run data get storage kbt:sha
 execute store result score #s_right_ramp kbt.settings run data get storage kbt:share recipe.s_right_ramp
 execute store result score #t_center kbt.settings run data get storage kbt:share recipe.t_center
 execute store result score #t_spawner kbt.settings run data get storage kbt:share recipe.t_spawner
+scoreboard players set #t_wall kbt.settings 0
+execute if data storage kbt:share recipe.t_wall store result score #t_wall kbt.settings run data get storage kbt:share recipe.t_wall
 execute store result score #bridge_lava kbt.settings run data get storage kbt:share recipe.bridge_lava
 execute store result score current bastion.rng run data get storage kbt:share recipe.seed
 execute store result score #sh_type kbt.settings run data get storage kbt:share recipe.bastion
@@ -47,6 +50,7 @@ scoreboard players operation #s_mid_ramp kbt.settings = #sh_s_mid_ramp kbt.setti
 scoreboard players operation #s_right_ramp kbt.settings = #sh_s_right_ramp kbt.settings
 scoreboard players operation #t_center kbt.settings = #sh_t_center kbt.settings
 scoreboard players operation #t_spawner kbt.settings = #sh_t_spawner kbt.settings
+scoreboard players operation #t_wall kbt.settings = #sh_t_wall kbt.settings
 scoreboard players operation #bridge_lava kbt.settings = #sh_bridge_lava kbt.settings
 scoreboard players operation #gp_generation kbt.settings = #sh_gp kbt.settings
 function kbt:settings/apply

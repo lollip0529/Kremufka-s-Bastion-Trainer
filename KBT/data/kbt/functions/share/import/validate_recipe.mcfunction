@@ -46,6 +46,9 @@ scoreboard players set #sh_v kbt.settings -99
 execute store result score #sh_v kbt.settings run data get storage kbt:route_practice candidate.recipe.t_center
 execute unless score #sh_v kbt.settings matches 0..4 run scoreboard players set #sh_ok kbt.settings 0
 scoreboard players set #sh_v kbt.settings -99
+execute if data storage kbt:route_practice candidate.recipe.t_wall store result score #sh_v kbt.settings run data get storage kbt:route_practice candidate.recipe.t_wall
+execute if data storage kbt:route_practice candidate.recipe.t_wall unless score #sh_v kbt.settings matches 0..3 run scoreboard players set #sh_ok kbt.settings 0
+scoreboard players set #sh_v kbt.settings -99
 execute store result score #sh_v kbt.settings run data get storage kbt:route_practice candidate.recipe.t_spawner
 execute unless score #sh_v kbt.settings matches 0..1 run scoreboard players set #sh_ok kbt.settings 0
 scoreboard players set #sh_v kbt.settings -99

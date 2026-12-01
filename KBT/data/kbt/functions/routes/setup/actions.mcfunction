@@ -22,6 +22,8 @@ execute if score @s kbt.rc_setup matches 28 if score #bastion kbt.settings match
 execute if score #t_center kbt.settings matches 5.. run scoreboard players set #t_center kbt.settings 0
 execute if score @s kbt.rc_setup matches 29 if score #bastion kbt.settings matches 1 run scoreboard players add #t_spawner kbt.settings 1
 execute if score #t_spawner kbt.settings matches 2.. run scoreboard players set #t_spawner kbt.settings 0
+execute if score @s kbt.rc_setup matches 32 if score #bastion kbt.settings matches 1 run scoreboard players add #t_wall kbt.settings 1
+execute if score #t_wall kbt.settings matches 4.. run scoreboard players set #t_wall kbt.settings 0
 execute if score @s kbt.rc_setup matches 30 run scoreboard players add #floor kbt.settings 1
 execute if score #floor kbt.settings matches 4.. run scoreboard players set #floor kbt.settings 0
 execute if score @s kbt.rc_setup matches 31 if score #bastion kbt.settings matches 0 run scoreboard players add #bridge_lava kbt.settings 1

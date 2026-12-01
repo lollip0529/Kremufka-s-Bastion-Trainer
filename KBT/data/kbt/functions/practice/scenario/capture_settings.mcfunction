@@ -16,6 +16,7 @@ execute store result storage kbt:general_practice settings.s_mid_ramp int 1 run 
 execute store result storage kbt:general_practice settings.s_right_ramp int 1 run scoreboard players get #s_right_ramp kbt.settings
 execute store result storage kbt:general_practice settings.t_center int 1 run scoreboard players get #t_center kbt.settings
 execute store result storage kbt:general_practice settings.t_spawner int 1 run scoreboard players get #t_spawner kbt.settings
+execute store result storage kbt:general_practice settings.t_wall int 1 run scoreboard players get #t_wall kbt.settings
 execute store result storage kbt:general_practice settings.bridge_spawn int 1 run scoreboard players get #bridge_spawn kbt.settings
 execute store result storage kbt:general_practice settings.treasure_spawn int 1 run scoreboard players get #treasure_spawn kbt.settings
 execute store result storage kbt:general_practice settings.housing_spawn int 1 run scoreboard players get #housing_spawn kbt.settings

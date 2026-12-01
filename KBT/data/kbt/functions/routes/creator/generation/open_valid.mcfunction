@@ -14,6 +14,7 @@ execute if data storage kbt:routes draft.setup.s_mid_ramp run data modify storag
 execute if data storage kbt:routes draft.setup.s_right_ramp run data modify storage kbt:route_setup chosen.s_right_ramp set from storage kbt:routes draft.setup.s_right_ramp
 execute if data storage kbt:routes draft.setup.t_center run data modify storage kbt:route_setup chosen.t_center set from storage kbt:routes draft.setup.t_center
 execute if data storage kbt:routes draft.setup.t_spawner run data modify storage kbt:route_setup chosen.t_spawner set from storage kbt:routes draft.setup.t_spawner
+execute if data storage kbt:routes draft.setup.t_wall run data modify storage kbt:route_setup chosen.t_wall set from storage kbt:routes draft.setup.t_wall
 data modify storage kbt:route_setup chosen.bridge_lava set value 0
 execute if data storage kbt:routes draft.setup.bridge_lava run data modify storage kbt:route_setup chosen.bridge_lava set from storage kbt:routes draft.setup.bridge_lava
 function kbt:routes/setup/apply_choices

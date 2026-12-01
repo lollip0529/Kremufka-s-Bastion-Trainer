@@ -25,3 +25,5 @@ execute unless data block ~ ~ ~ Items[{Slot:22b,id:"minecraft:gilded_blackstone"
 execute if score @s kbt.page matches 1 unless data block ~ ~ ~ Items[{Slot:9b,tag:{kbt_menu:1b,kbt_action:"previous"}}] run function kbt:settings/pages/previous
 execute if score @s kbt.page matches 1 unless data block ~ ~ ~ Items[{Slot:17b,tag:{kbt_menu:1b,kbt_action:"next"}}] run function kbt:settings/pages/next
 execute if score @s kbt.page matches 1 if score #gp_bastion kbt.settings matches 0 unless data block ~ ~ ~ Items[{Slot:14b,id:"minecraft:lava_bucket",tag:{kbt_menu:1b,kbt_action:"bridge_lava"}}] run function kbt:settings/cycle_bridge_lava
+execute unless score @s kbt.tw = #t_wall kbt.settings run function kbt:settings/render
+execute if score #gp_bastion kbt.settings matches 1 unless data block ~ ~ ~ Items[{Slot:14b,id:"minecraft:firework_star",tag:{kbt_menu:1b,kbt_action:"t_wall"}}] run function kbt:settings/cycle_t_wall

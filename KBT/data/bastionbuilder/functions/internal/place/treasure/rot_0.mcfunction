@@ -1,5 +1,5 @@
 function bastionbuilder:internal/fast/init
-function bastionbuilder:internal/place/treasure/lower/lower/random_lower/rot_0
+execute positioned ~ ~ ~ run function bastionbuilder:internal/place/treasure/lower/lower/random_lower/rot_0
 scoreboard players operation #bb_slot_prev bastion.temp = #last_t_ctr kbt.settings
 execute positioned ~15 ~1 ~15 run function bastionbuilder:internal/place/treasure/bases/centers/center/center/center_controller/rot_0
 scoreboard players operation #last_t_ctr kbt.settings = #bb_cur_var bastion.temp

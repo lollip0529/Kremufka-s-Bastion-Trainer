@@ -5,6 +5,7 @@ execute unless score bridge_left_rampart bastion.settings = bridge_left_rampart 
 execute unless score bridge_right_rampart bastion.settings = bridge_right_rampart bastion.settings run scoreboard players set bridge_right_rampart bastion.settings -1
 execute unless score units_left_rampart bastion.settings = units_left_rampart bastion.settings run scoreboard players set units_left_rampart bastion.settings -1
 execute unless score treasure_center bastion.settings = treasure_center bastion.settings run scoreboard players set treasure_center bastion.settings -1
+execute unless score treasure_wall bastion.settings matches -1..2 run scoreboard players set treasure_wall bastion.settings -1
 execute unless score stables_left_gap bastion.settings = stables_left_gap bastion.settings run scoreboard players set stables_left_gap bastion.settings -1
 execute unless score stables_right_gap bastion.settings = stables_right_gap bastion.settings run scoreboard players set stables_right_gap bastion.settings -1
 execute unless score stables_left_rampart bastion.settings = stables_left_rampart bastion.settings run scoreboard players set stables_left_rampart bastion.settings -1

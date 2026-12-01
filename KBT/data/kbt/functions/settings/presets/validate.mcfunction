@@ -63,6 +63,9 @@ execute unless score #ps_value kbt.settings matches 0..4 run scoreboard players 
 execute unless data storage kbt:presets selected.settings.t_spawner run scoreboard players set #ps_valid kbt.settings 0
 execute if data storage kbt:presets selected.settings.t_spawner store result score #ps_value kbt.settings run data get storage kbt:presets selected.settings.t_spawner
 execute unless score #ps_value kbt.settings matches 0..1 run scoreboard players set #ps_valid kbt.settings 0
+scoreboard players set #ps_value kbt.settings -99
+execute if data storage kbt:presets selected.settings.t_wall store result score #ps_value kbt.settings run data get storage kbt:presets selected.settings.t_wall
+execute if data storage kbt:presets selected.settings.t_wall unless score #ps_value kbt.settings matches 0..3 run scoreboard players set #ps_valid kbt.settings 0
 execute unless data storage kbt:presets selected.settings.bridge_spawn run scoreboard players set #ps_valid kbt.settings 0
 execute if data storage kbt:presets selected.settings.bridge_spawn store result score #ps_value kbt.settings run data get storage kbt:presets selected.settings.bridge_spawn
 execute unless score #ps_value kbt.settings matches 0..10 run scoreboard players set #ps_valid kbt.settings 0

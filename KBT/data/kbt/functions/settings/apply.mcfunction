@@ -24,8 +24,13 @@ scoreboard players operation stables_right_rampart bastion.settings = #s_right_r
 execute if score #s_right_ramp kbt.settings matches 3 run scoreboard players set stables_right_rampart bastion.settings -1
 execute unless score #t_center kbt.settings matches 0..4 run scoreboard players set #t_center kbt.settings 4
 execute unless score #t_spawner kbt.settings matches 0..1 run scoreboard players set #t_spawner kbt.settings 0
+execute unless score #t_wall kbt.settings matches 0..3 run scoreboard players set #t_wall kbt.settings 0
 scoreboard players operation treasure_center bastion.settings = #t_center kbt.settings
 execute if score #t_center kbt.settings matches 4 run scoreboard players set treasure_center bastion.settings -1
+execute if score #t_wall kbt.settings matches 0 run scoreboard players set treasure_wall bastion.settings -1
+execute if score #t_wall kbt.settings matches 1 run scoreboard players set treasure_wall bastion.settings 0
+execute if score #t_wall kbt.settings matches 2 run scoreboard players set treasure_wall bastion.settings 1
+execute if score #t_wall kbt.settings matches 3 run scoreboard players set treasure_wall bastion.settings 2
 scoreboard players set treasure_spawner bastion.settings 1
 execute if score #t_spawner kbt.settings matches 1 run scoreboard players set treasure_spawner bastion.settings 0
 execute unless score #h_left kbt.settings matches 0..3 run scoreboard players set #h_left kbt.settings 3

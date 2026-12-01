@@ -9,4 +9,5 @@ scoreboard players operation stables_middle_rampart bastion.settings = s_s_middl
 scoreboard players operation stables_right_gap bastion.settings = s_s_right_gap bastion.temp
 scoreboard players operation stables_right_rampart bastion.settings = s_s_right_rampart bastion.temp
 scoreboard players operation treasure_center bastion.settings = s_t_center bastion.temp
+scoreboard players operation treasure_wall bastion.settings = s_t_wall bastion.temp
 scoreboard players operation units_left_rampart bastion.settings = s_u_left_rampart bastion.temp

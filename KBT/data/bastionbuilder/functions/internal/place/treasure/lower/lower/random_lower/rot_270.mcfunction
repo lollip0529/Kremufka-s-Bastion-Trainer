@@ -1,6 +1,13 @@
-scoreboard players set max bastion.rng 100
+execute if score treasure_wall bastion.settings matches -1 run scoreboard players set max bastion.rng 100
+execute if score treasure_wall bastion.settings matches 0 run scoreboard players set max bastion.rng 37
+execute if score treasure_wall bastion.settings matches 1 run scoreboard players set max bastion.rng 30
+execute if score treasure_wall bastion.settings matches 2 run scoreboard players set max bastion.rng 33
 function bastionbuilder:internal/utils/rng/new_int
-scoreboard players operation treasure_lower bastion.temp = out bastion.rng
+scoreboard players operation #bb_wall_pick bastion.temp = out bastion.rng
+execute if score treasure_wall bastion.settings matches -1 run scoreboard players operation treasure_lower bastion.temp = #bb_wall_pick bastion.temp
+execute if score treasure_wall bastion.settings matches 0 run function bastionbuilder:internal/fast/tr/wall_0_pick
+execute if score treasure_wall bastion.settings matches 1 run function bastionbuilder:internal/fast/tr/wall_1_pick
+execute if score treasure_wall bastion.settings matches 2 run function bastionbuilder:internal/fast/tr/wall_2_pick
 execute if score treasure_lower bastion.temp matches 1..10 run function kbt:arena/generator/lower/treasure/rot_270/group_0
 execute if score treasure_lower bastion.temp matches 11..20 run function kbt:arena/generator/lower/treasure/rot_270/group_1
 execute if score treasure_lower bastion.temp matches 21..30 run function kbt:arena/generator/lower/treasure/rot_270/group_2

@@ -1,4 +1,5 @@
 function kbt:movement/creator/button/tick
+execute if score #kbt_tick20 kbt.settings matches 0 in minecraft:the_nether as @e[type=minecraft:armor_stand,tag=kbt.mv_selector,tag=kbt.mv_selector_title] run data modify entity @s CustomName set value '{"text":"Movement Trials","color":"yellow","bold":true}'
 execute if score #kbt_tick20 kbt.settings matches 0 positioned 998.5 131.0 -996.5 if entity @a[distance=..32] unless entity @e[type=minecraft:armor_stand,tag=kbt.mv_selector,tag=kbt.rb_bridge_text,distance=..1] run function kbt:practice/movement/selector/create_at
 execute if score #kbt_tick20 kbt.settings matches 0 positioned 998.5 131.0 -996.5 if entity @a[distance=..32] if entity @e[type=minecraft:armor_stand,tag=kbt.mv_selector,tag=kbt.rb_bridge_text,distance=..1] unless entity @e[type=minecraft:pufferfish,tag=kbt.mv_selector,tag=kbt.rb_bridge,distance=..1] run function kbt:practice/movement/selector/create_at
 execute unless score #mv_pb_view kbt.settings = #mv_choice kbt.settings in minecraft:the_nether run function kbt:movement/playlist/pb/render

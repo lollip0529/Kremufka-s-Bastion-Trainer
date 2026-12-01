@@ -11,5 +11,5 @@ execute unless data storage kbt:imports runtime.current_entry{kind:"playlist"} r
 execute if data storage kbt:imports runtime.current_entry{kind:"playlist"} run data modify storage kbt:imports runtime.playlist_reserved append from storage kbt:imports runtime.reserve_entry
 execute if score #ki_reuse kbt.settings matches 0 if data storage kbt:imports runtime.current_entry{kind:"route"} run scoreboard players operation #ki_route_cursor kbt.settings = #ki_id kbt.settings
 execute if score #ki_reuse kbt.settings matches 0 if data storage kbt:imports runtime.current_entry{kind:"route"} run scoreboard players add #ki_route_cursor kbt.settings 1
-execute if score #ki_reuse kbt.settings matches 0 if data storage kbt:imports runtime.current_entry{kind:"trail"} run scoreboard players operation #ki_trail_cursor kbt.settings = #ki_id kbt.settings
-execute if score #ki_reuse kbt.settings matches 0 if data storage kbt:imports runtime.current_entry{kind:"trail"} run scoreboard players add #ki_trail_cursor kbt.settings 1
+execute if score #ki_reuse kbt.settings matches 0 if data storage kbt:imports runtime.current_entry{kind:"trial"} run scoreboard players operation #ki_trial_cursor kbt.settings = #ki_id kbt.settings
+execute if score #ki_reuse kbt.settings matches 0 if data storage kbt:imports runtime.current_entry{kind:"trial"} run scoreboard players add #ki_trial_cursor kbt.settings 1

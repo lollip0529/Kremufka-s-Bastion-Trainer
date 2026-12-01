@@ -1,3 +1,4 @@
+execute as @e[type=minecraft:armor_stand,tag=kbt.mv_selector,tag=kbt.mv_selector_title] run data modify entity @s CustomName set value '{"text":"Movement Trials","color":"yellow","bold":true}'
 execute as @e[type=minecraft:armor_stand,tag=kbt.mv_selector,tag=kbt.rb_bridge_text] run data modify entity @s CustomName set value '{"text":"[BRIDGE]","color":"gray","bold":true}'
 execute as @e[type=minecraft:armor_stand,tag=kbt.mv_selector,tag=kbt.rb_housing_text] run data modify entity @s CustomName set value '{"text":"[HOUSING]","color":"gray","bold":true}'
 execute as @e[type=minecraft:armor_stand,tag=kbt.mv_selector,tag=kbt.rb_stables_text] run data modify entity @s CustomName set value '{"text":"[STABLES]","color":"gray","bold":true}'

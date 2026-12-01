@@ -8,7 +8,7 @@ execute if data storage kbt:imports runtime.digest run data modify storage kbt:i
 data modify storage kbt:imports runtime.incoming.record.source set value 1
 data modify storage kbt:imports runtime.incoming.record.ready set value 1b
 data modify storage kbt:imports runtime.incoming.record.id set value 1
-execute if data storage kbt:imports runtime.incoming{kind:"trail"} run data modify storage kbt:imports runtime.incoming.record.id set value 80001
+execute if data storage kbt:imports runtime.incoming{kind:"trial"} run data modify storage kbt:imports runtime.incoming.record.id set value 80001
 data remove storage kbt:imports runtime.incoming.record.generation
 data modify storage kbt:imports runtime.incoming.record.import_key set from storage kbt:imports runtime.incoming.key
 data modify storage kbt:route_practice candidate set from storage kbt:imports runtime.incoming.record

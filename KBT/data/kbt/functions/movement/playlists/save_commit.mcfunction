@@ -1,7 +1,7 @@
-data modify storage kbt:movement_playlists runtime.write set value {id:0,name:"",trail_ids:[]}
+data modify storage kbt:movement_playlists runtime.write set value {id:0,name:"",trial_ids:[]}
 execute store result storage kbt:movement_playlists runtime.write.id int 1 run scoreboard players get #mpl_save_id kbt.settings
 data modify storage kbt:movement_playlists runtime.write.name set from storage kbt:movement_playlists draft.name
-data modify storage kbt:movement_playlists runtime.write.trail_ids set from storage kbt:movement_playlists runtime.checked_ids
+data modify storage kbt:movement_playlists runtime.write.trial_ids set from storage kbt:movement_playlists runtime.checked_ids
 data modify storage kbt:movement_playlists runtime.saved_queue set from storage kbt:movement_playlists records
 data modify storage kbt:movement_playlists runtime.result set value []
 scoreboard players set #mpl_save_inserted kbt.settings 0

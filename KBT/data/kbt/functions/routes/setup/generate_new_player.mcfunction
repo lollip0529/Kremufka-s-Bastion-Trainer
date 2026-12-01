@@ -16,7 +16,7 @@ execute if data storage kbt:route_setup {creator_mode:"movement"} run scoreboard
 function kbt:routes/creator/manage/new_confirmed
 scoreboard players set #rc_new_movement kbt.settings 0
 execute if score #rc_id_ok kbt.settings matches 1 if data storage kbt:route_setup {creator_mode:"movement"} run data modify storage kbt:routes draft.mode set value "movement"
-execute if score #rc_id_ok kbt.settings matches 1 if data storage kbt:route_setup {creator_mode:"movement"} run data modify storage kbt:routes draft.name set value "Untitled Movement Trail"
+execute if score #rc_id_ok kbt.settings matches 1 if data storage kbt:route_setup {creator_mode:"movement"} run data modify storage kbt:routes draft.name set value "Untitled Movement Trial"
 execute if score #rc_id_ok kbt.settings matches 1 run data modify storage kbt:routes draft.setup set from storage kbt:route_setup chosen
 execute if score #rc_id_ok kbt.settings matches 1 run data modify storage kbt:routes draft.setup.ramparts_schema set value 1
 execute if score #rc_id_ok kbt.settings matches 1 run function kbt:routes/setup/prepare_editor

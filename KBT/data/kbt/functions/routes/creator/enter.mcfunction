@@ -27,5 +27,5 @@ function kbt:routes/creator/give_wand
 function kbt:routes/creator/visuals/rebuild
 function kbt:practice/difficulty
 execute unless data storage kbt:routes draft{mode:"movement"} run tellraw @s {"text":"Route Creator: use the authoring tools to add points Block tools raycast up to 6 blocks Checkpoint opens the next stage Draft changes are stored automatically","color":"aqua"}
-execute if data storage kbt:routes draft{mode:"movement"} run tellraw @s {"text":"Use Get Tools to edit the trail, Save Trail to keep changes, or Play Trail to test from Start","color":"aqua"}
+execute if data storage kbt:routes draft{mode:"movement"} run tellraw @s {"text":"Use Get Tools to edit the trial, Save Trial to keep changes, or Play Trial to test from Start","color":"aqua"}
 function kbt:routes/creator/menu

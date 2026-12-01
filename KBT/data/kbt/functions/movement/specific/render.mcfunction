@@ -22,9 +22,9 @@ function kbt:movement/specific/header
 scoreboard players set #sj_budget kbt.settings 10
 scoreboard players set #sj_slot kbt.settings 1
 execute if data storage kbt:movement_specific page_queue[0] run function kbt:movement/specific/row
-execute unless score #sj_count kbt.settings matches 1.. run tellraw @s {"text":"No saved Movement Trails match these filters","color":"dark_red"}
+execute unless score #sj_count kbt.settings matches 1.. run tellraw @s {"text":"No saved Movement Trials match these filters","color":"dark_red"}
 tellraw @s [{"text":"[←] ","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.sj_page set 1"}},{"text":"Page ","color":"yellow"},{"score":{"name":"#sj_page","objective":"kbt.settings"},"color":"yellow"},{"text":" / ","color":"yellow"},{"score":{"name":"#sj_pages","objective":"kbt.settings"},"color":"yellow"},{"text":" [→]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.sj_page set 2"}}]
-tellraw @s {"text":"Click a trail name to start it; click its star to add/remove a favorite","color":"gray"}
+tellraw @s {"text":"Click a trial name to start it; click its star to add/remove a favorite","color":"gray"}
 data remove storage kbt:movement_specific page_queue
 data remove storage kbt:movement_specific entry
 function kbt:movement/specific/input_reset

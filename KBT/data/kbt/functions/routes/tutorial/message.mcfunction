@@ -10,5 +10,4 @@ tellraw @s [{"text":"Cyan particles: ","color":"aqua"},{"text":"Follow Point (Na
 tellraw @s [{"text":"White particles: ","color":"white"},{"text":"Finish","color":"white"}]
 tellraw @s {"text":"Throw Gold: target cells sharing a face form one area Hit any X in an area to complete it; each separate area needs its own throw","color":"gray"}
 tellraw @s {"text":"Complete all Forced tasks in the current stage before entering its Checkpoint or Finish Completed task markers disappear","color":"gray"}
-tellraw @s {"text":"Chat Message: Enter Area displays it near its placed points Stage Entry displays it automatically when its stage starts","color":"light_purple"}
 playsound minecraft:block.wooden_button.click_on master @s ~ ~ ~ 0.5 1

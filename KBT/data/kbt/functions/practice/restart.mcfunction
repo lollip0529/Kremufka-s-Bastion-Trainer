@@ -3,4 +3,4 @@ function kbt:practice/timer/abort
 function kbt:practice/reset_player
 execute in minecraft:the_nether at @s run function kbt:practice/extinguish
 function kbt:start
-execute if data storage kbt:general_practice scenario{ready:1b} run scoreboard players set #gp_replay kbt.settings 1
+execute if score #gp_loading kbt.settings matches 1.. if data storage kbt:general_practice scenario{ready:1b} run scoreboard players set #gp_replay kbt.settings 1

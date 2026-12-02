@@ -1,4 +1,5 @@
 scoreboard players set #gen_precleaned kbt.settings 0
+scoreboard players set #arena_legacy_origin kbt.settings 0
 function kbt:arena/lava_fix/cancel
 function kbt:settings/init
 function kbt:arena/invalidate

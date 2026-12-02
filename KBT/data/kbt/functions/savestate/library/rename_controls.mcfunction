@@ -1,0 +1,1 @@
+tellraw @s [{"text":"[Apply Name]","color":"green","bold":false,"clickEvent":{"action":"run_command","value":"/trigger kbt.ss_menu set 61"}},{"text":" "},{"text":"[Cancel]","color":"gray","bold":false,"clickEvent":{"action":"run_command","value":"/trigger kbt.ss_menu set 62"}}]

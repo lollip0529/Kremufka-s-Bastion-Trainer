@@ -11,3 +11,4 @@ execute as @a[scores={kbt.sa_iron=1..}] at @s run function kbt:savestate/input
 execute as @a[scores={kbt.sa_gold=1..}] at @s run function kbt:savestate/input
 execute as @a[scores={kbt.sa_diamond=1..}] at @s run function kbt:savestate/input
 execute as @a[scores={kbt.sa_nether=1..}] at @s run function kbt:savestate/input
+function kbt:savestate/library/tick

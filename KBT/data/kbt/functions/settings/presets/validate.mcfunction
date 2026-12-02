@@ -96,3 +96,5 @@ execute unless score #ps_value kbt.settings matches 0.. run scoreboard players s
 scoreboard players set #ps_value kbt.settings 0
 execute if data storage kbt:presets selected.settings.bridge_lava store result score #ps_value kbt.settings run data get storage kbt:presets selected.settings.bridge_lava
 execute unless score #ps_value kbt.settings matches 0..1 run scoreboard players set #ps_valid kbt.settings 0
+execute if data storage kbt:presets selected.settings.housing_lava unless data storage kbt:presets selected.settings{housing_lava:0} unless data storage kbt:presets selected.settings{housing_lava:1} run scoreboard players set #ps_valid kbt.settings 0
+execute if data storage kbt:presets selected.settings.housing_center unless data storage kbt:presets selected.settings{housing_center:0} unless data storage kbt:presets selected.settings{housing_center:1} unless data storage kbt:presets selected.settings{housing_center:2} unless data storage kbt:presets selected.settings{housing_center:3} run scoreboard players set #ps_valid kbt.settings 0

@@ -1,5 +1,6 @@
 execute if score #rp_finishing kbt.settings matches 1 run function kbt:arena/lava_fix/cancel
 title @a[tag=kbt.rp_owner] actionbar {"text":""}
+execute if data storage kbt:route_practice chunkborders_pending run function kbt:routes/creator/chunkborders/failed
 scoreboard players set #rp_finishing kbt.settings 0
 execute as @a[tag=kbt.rp_owner] run function kbt:routes/practice/job/restore_mode
 function kbt:movement/playlist/cancel

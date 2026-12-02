@@ -9,6 +9,7 @@ execute if data storage kbt:savestate current.player.scores.kbt_start_z store re
 execute if data storage kbt:savestate current.player.scores.kbt_jump store result score @s kbt.jump run data get storage kbt:savestate current.player.scores.kbt_jump
 execute if data storage kbt:savestate current.player.scores.kbt_climb store result score @s kbt.climb run data get storage kbt:savestate current.player.scores.kbt_climb
 execute if data storage kbt:savestate current.scores.rp_active store result score #rp_active kbt.settings run data get storage kbt:savestate current.scores.rp_active
+execute if data storage kbt:savestate current.scores.rp_no_time store result score #rp_no_time kbt.settings run data get storage kbt:savestate current.scores.rp_no_time
 execute if data storage kbt:savestate current.scores.rp_stage store result score #rp_stage kbt.settings run data get storage kbt:savestate current.scores.rp_stage
 execute if data storage kbt:savestate current.scores.rp_phase store result score #rp_phase kbt.settings run data get storage kbt:savestate current.scores.rp_phase
 execute if data storage kbt:savestate current.scores.rp_phase_total store result score #rp_phase_total kbt.settings run data get storage kbt:savestate current.scores.rp_phase_total

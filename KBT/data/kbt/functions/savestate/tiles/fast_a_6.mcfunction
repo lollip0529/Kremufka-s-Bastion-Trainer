@@ -1,9 +1,10 @@
-clone 1006 176 960 1007 176 960 1004 254 -1007 replace force
-setblock 1006 176 960 minecraft:air
-setblock 1007 176 960 minecraft:structure_block{mode:"SAVE",name:"kbt:runtime_savestate/fa_6",posX:1,posY:0,posZ:0,sizeX:48,sizeY:32,sizeZ:48,ignoreEntities:0b,powered:0b,showboundingbox:0b,integrity:1.0f}
-execute if score #ss_action kbt.settings matches 1 run data merge block 1007 176 960 {mode:"LOAD"}
-setblock 1006 176 960 minecraft:redstone_block
-setblock 1006 176 960 minecraft:air
-clone 1004 254 -1007 1005 254 -1007 1006 176 960 replace force
+clone ~70 ~48 ~24 ~71 ~48 ~24 1004 254 -1007 replace force
+setblock ~70 ~48 ~24 minecraft:air
+setblock ~71 ~48 ~24 minecraft:structure_block{mode:"SAVE",posX:1,posY:0,posZ:0,sizeX:48,sizeY:32,sizeZ:48,ignoreEntities:0b,powered:0b,showboundingbox:0b,integrity:1.0f}
+data modify block ~71 ~48 ~24 name set from storage kbt:savestate_library definition.fast[6]
+execute if score #ss_tile_load kbt.settings matches 1 run data merge block ~71 ~48 ~24 {mode:"LOAD"}
+setblock ~70 ~48 ~24 minecraft:redstone_block
+setblock ~70 ~48 ~24 minecraft:air
+clone 1004 254 -1007 1005 254 -1007 ~70 ~48 ~24 replace force
 setblock 1004 254 -1007 minecraft:air
 setblock 1005 254 -1007 minecraft:air

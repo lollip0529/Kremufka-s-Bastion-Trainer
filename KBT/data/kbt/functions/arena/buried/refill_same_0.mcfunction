@@ -1,11 +1,4 @@
-fill 1000 154 984 1007 185 991 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1000 154 992 1007 185 999 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 154 984 1019 185 991 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 154 992 1019 185 999 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1000 154 1032 1007 185 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1000 154 1040 1007 185 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 154 1032 1019 185 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 154 1040 1019 185 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 975 129 1014 975 150 1016 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 976 129 1014 977 150 1016 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 993 129 1014 995 150 1016 minecraft:netherrack replace #kbt:arena/not_netherrack
+execute if score #gen_shift kbt.settings matches 3 positioned 991 0 991 run function kbt:arena/buried/refill_same_0_relative
+execute if score #gen_shift kbt.settings matches 2 positioned 992 0 991 run function kbt:arena/buried/refill_same_0_relative
+execute if score #gen_shift kbt.settings matches 1 positioned 992 0 992 run function kbt:arena/buried/refill_same_0_relative
+execute unless score #gen_shift kbt.settings matches 1..3 positioned 1000 0 1000 run function kbt:arena/buried/refill_same_0_relative

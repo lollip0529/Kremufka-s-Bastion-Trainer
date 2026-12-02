@@ -7,7 +7,15 @@ scoreboard objectives add kbt.sa_nether minecraft.dropped:minecraft.netherite_ax
 execute in minecraft:the_nether run function kbt:savestate/cancel
 data remove storage kbt:savestate current
 data remove storage kbt:savestate draft
-scoreboard players set #ss_bank kbt.settings 0
+scoreboard objectives add kbt.ss_menu trigger
+scoreboard objectives add kbt.ss_select dummy
+scoreboard objectives add kbt.ss_rename dummy
+scoreboard objectives add kbt.ss_cd dummy
+scoreboard objectives add kbt.ss_page dummy
+function kbt:savestate/archive/init
+scoreboard players set #ss_lib_ready kbt.settings 1
+function kbt:savestate/library/definitions
+advancement revoke @a only kbt:savestate/save_start_click
 scoreboard players set #ss_wait kbt.settings 0
 scoreboard players set #ss_has_frozen kbt.settings 1
 scoreboard players set #ss_has_cell kbt.settings 1

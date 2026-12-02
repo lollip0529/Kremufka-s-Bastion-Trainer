@@ -1,0 +1,1 @@
+tellraw @s {"text":"[Select All]","color":"aqua","bold":true,"clickEvent":{"action":"run_command","value":"/trigger kbt.rc_move set 22"},"hoverEvent":{"action":"show_text","contents":{"text":"Move Start, Finish and every object in all stages together"}}}

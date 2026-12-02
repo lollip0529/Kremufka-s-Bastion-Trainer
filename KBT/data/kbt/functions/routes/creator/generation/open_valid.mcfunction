@@ -17,6 +17,10 @@ execute if data storage kbt:routes draft.setup.t_spawner run data modify storage
 execute if data storage kbt:routes draft.setup.t_wall run data modify storage kbt:route_setup chosen.t_wall set from storage kbt:routes draft.setup.t_wall
 data modify storage kbt:route_setup chosen.bridge_lava set value 0
 execute if data storage kbt:routes draft.setup.bridge_lava run data modify storage kbt:route_setup chosen.bridge_lava set from storage kbt:routes draft.setup.bridge_lava
+data modify storage kbt:route_setup chosen.housing_lava set value 0
+execute if data storage kbt:routes draft.setup{housing_lava:1} run data modify storage kbt:route_setup chosen.housing_lava set value 1
+data modify storage kbt:route_setup chosen.housing_center set value 0
+execute if data storage kbt:routes draft.setup.housing_center run data modify storage kbt:route_setup chosen.housing_center set from storage kbt:routes draft.setup.housing_center
 function kbt:routes/setup/apply_choices
 execute store result score #bastion kbt.settings run data get storage kbt:routes draft.bastion
 function kbt:routes/setup/normalize

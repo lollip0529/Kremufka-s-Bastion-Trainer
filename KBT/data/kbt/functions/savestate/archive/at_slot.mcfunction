@@ -1,0 +1,12 @@
+execute if score #ss_archive_slot kbt.settings matches 1 positioned 300000 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 2 positioned 300160 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 3 positioned 300320 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 4 positioned 300480 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 5 positioned 300640 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 6 positioned 300800 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 7 positioned 300960 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 8 positioned 301120 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 9 positioned 301280 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 10 positioned 301440 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 11 positioned 301600 128 300000 run function kbt:savestate/archive/region
+execute if score #ss_archive_slot kbt.settings matches 12 positioned 301760 128 300000 run function kbt:savestate/archive/region

@@ -1,10 +1,6 @@
 Bastion generator is taken from llama practice v3.15 with llama's consent
 Movement practice is my adaptation of azaleacolon3's idea with her consent
-NBT route sharing system was made by lollip0529
+NBT route sharing system and optimizations made by lollip0529
 https://github.com/lollip0529/Kremufka-s-Bastion-Trainer
-Full Bridge Lava Fix taken from WilbyWillBe's LBP 3.14.0 Full Lava Fix
+Full Bridge Lava Fix taken from WilbyWillBe's LBP Full Lava Fix
 https://github.com/WilbyWillBe/bastion/releases/tag/3.14.0-full_lava_fix
-Compatible reset, savestate, HUD and tick optimizations adapted from lollip0529 PR #4
-https://github.com/mrkremufka/Kremufka-s-Bastion-Trainer/pull/4
-Treasure Center Wall variant selectors adapted from LlamaPag's LBP 3.15.0
-https://github.com/LlamaPag/bastion/releases/tag/3.15.0

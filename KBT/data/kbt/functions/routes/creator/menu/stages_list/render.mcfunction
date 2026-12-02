@@ -31,4 +31,8 @@ scoreboard players operation #rsm_page_display kbt.settings = #rsm_page kbt.sett
 scoreboard players add #rsm_page_display kbt.settings 1
 scoreboard players operation #rsm_pages kbt.settings = #rsm_maxpage kbt.settings
 scoreboard players add #rsm_pages kbt.settings 1
-tellraw @s [{"text":"[<] ","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_stageui set 31"}},{"text":"Page ","color":"gray"},{"score":{"name":"#rsm_page_display","objective":"kbt.settings"},"color":"white"},{"text":" / ","color":"gray"},{"score":{"name":"#rsm_pages","objective":"kbt.settings"},"color":"white"},{"text":" [>]","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_stageui set 32"}}]
+data modify storage kbt:pagination arrows.previous set value '{"text":"[<] ","color":"dark_gray"}'
+execute if score #rsm_page kbt.settings matches 1.. run data modify storage kbt:pagination arrows.previous set value '{"text":"[<] ","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_stageui set 31"}}'
+data modify storage kbt:pagination arrows.next set value '{"text":" [>]","color":"dark_gray"}'
+execute if score #rsm_page kbt.settings < #rsm_maxpage kbt.settings run data modify storage kbt:pagination arrows.next set value '{"text":" [>]","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_stageui set 32"}}'
+tellraw @s [{"storage":"kbt:pagination","nbt":"arrows.previous","interpret":true},{"text":"Page ","color":"gray"},{"score":{"name":"#rsm_page_display","objective":"kbt.settings"},"color":"white"},{"text":" / ","color":"gray"},{"score":{"name":"#rsm_pages","objective":"kbt.settings"},"color":"white"},{"storage":"kbt:pagination","nbt":"arrows.next","interpret":true}]

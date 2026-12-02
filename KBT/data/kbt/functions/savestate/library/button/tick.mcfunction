@@ -1,0 +1,4 @@
+execute if score #kbt_tick20 kbt.settings matches 0 positioned 21 129.5 32 if entity @a[distance=..32] if entity @e[type=minecraft:armor_stand,tag=kbt.general_practice,distance=..2] unless entity @e[type=minecraft:armor_stand,tag=kbt.ss_button,distance=..0.1] run function kbt:savestate/library/button/create
+execute if score #kbt_tick20 kbt.settings matches 0 positioned 21 129.5 32 if entity @a[distance=..32] if entity @e[type=minecraft:armor_stand,tag=kbt.ss_button,distance=..0.1] unless entity @e[type=minecraft:pufferfish,tag=kbt.ss_button_hitbox,distance=..2] run function kbt:savestate/library/button/create
+execute if score #ui_clock kbt.settings matches 0 as @e[type=minecraft:pufferfish,tag=kbt.ss_button_hitbox] run data merge entity @s {Air:300s,PuffState:0,Health:1024.0f,Motion:[0.0d,0.0d,0.0d]}
+scoreboard players remove @a[scores={kbt.ss_cd=1..}] kbt.ss_cd 1

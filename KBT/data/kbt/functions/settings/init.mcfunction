@@ -67,4 +67,9 @@ execute unless score #t_spawner kbt.settings matches 0..1 run scoreboard players
 execute unless score #t_wall kbt.settings matches 0..3 run scoreboard players set #t_wall kbt.settings 0
 execute unless score #h_left kbt.settings matches 0..3 run scoreboard players set #h_left kbt.settings 3
 scoreboard objectives add kbt.blava dummy
+scoreboard objectives add kbt.hlava dummy
+scoreboard objectives add kbt.hcenter dummy
+execute unless score #housing_center kbt.settings matches 0..3 run scoreboard players set #housing_center kbt.settings 0
+execute unless score #housing_lava kbt.settings matches 0..1 run scoreboard players set #housing_lava kbt.settings 0
+execute unless score #arena_housing_lava kbt.settings matches 0..1 run scoreboard players set #arena_housing_lava kbt.settings 0
 execute unless score #bridge_lava kbt.settings matches 0..1 run scoreboard players set #bridge_lava kbt.settings 0

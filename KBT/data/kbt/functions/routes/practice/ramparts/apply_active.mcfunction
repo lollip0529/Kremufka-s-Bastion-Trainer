@@ -13,12 +13,11 @@ execute if score #rp_mob_policy kbt.settings matches 1 if score #rp_run_piglins 
 execute if score #rp_mob_policy kbt.settings matches 1 if score #rp_run_piglins kbt.settings matches 2 run scoreboard players set bastion_mobs bastion.settings 0
 scoreboard players set id_piglins bastion.settings 1
 
-execute if data storage kbt:route_practice route{bastion:0} if data storage kbt:route_practice route.setup{bridge_left:2} positioned 1002.5 154 984.5 run function kbt:routes/practice/ramparts/bridge
-execute if data storage kbt:route_practice route{bastion:0} if data storage kbt:route_practice route.setup{bridge_right:2} positioned 1002.5 154 1032.5 run function kbt:routes/practice/ramparts/bridge
-execute if data storage kbt:route_practice route{bastion:2} if data storage kbt:route_practice route.setup{h_left:3} positioned 984.5 153 1034.5 run function kbt:routes/practice/ramparts/housing
-execute if data storage kbt:route_practice route{bastion:3} if data storage kbt:route_practice route.setup{s_left_ramp:3} positioned 982.5 153 1032.5 run function kbt:routes/practice/ramparts/stables
-execute if data storage kbt:route_practice route{bastion:3} if data storage kbt:route_practice route.setup{s_mid_ramp:3} positioned 984.5 153 1016.5 run function kbt:routes/practice/ramparts/stables
-execute if data storage kbt:route_practice route{bastion:3} if data storage kbt:route_practice route.setup{s_right_ramp:3} positioned 982.5 153 1000.5 run function kbt:routes/practice/ramparts/stables
+function kbt:routes/practice/origin/read
+execute if score #rp_origin_x kbt.settings matches 0 positioned 1000 0 1000 run function kbt:routes/practice/ramparts/place
+execute if score #rp_origin_x kbt.settings matches 8 if score #rp_origin_z kbt.settings matches 8 positioned 992 0 992 run function kbt:routes/practice/ramparts/place
+execute if score #rp_origin_x kbt.settings matches 8 if score #rp_origin_z kbt.settings matches 9 positioned 992 0 991 run function kbt:routes/practice/ramparts/place
+execute if score #rp_origin_x kbt.settings matches 9 if score #rp_origin_z kbt.settings matches 9 positioned 991 0 991 run function kbt:routes/practice/ramparts/place
 
 scoreboard players operation bastion_mobs bastion.settings = #rr_mobs kbt.settings
 scoreboard players operation id_piglins bastion.settings = #rr_labels kbt.settings

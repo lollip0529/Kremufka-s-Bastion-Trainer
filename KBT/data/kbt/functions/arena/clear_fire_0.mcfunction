@@ -1,10 +1,4 @@
-fill 969 130 984 993 193 1003 air replace #kbt:arena/fire
-fill 969 130 1004 993 193 1023 air replace #kbt:arena/fire
-fill 969 130 1024 993 193 1043 air replace #kbt:arena/fire
-fill 969 130 1044 993 193 1047 air replace #kbt:arena/fire
-fill 1025 130 984 1030 193 1047 air replace #kbt:arena/fire
-fill 994 130 984 1024 193 995 air replace #kbt:arena/fire
-fill 994 130 996 1024 193 1011 air replace #kbt:arena/fire
-fill 994 130 1012 1024 193 1027 air replace #kbt:arena/fire
-fill 994 130 1028 1024 193 1043 air replace #kbt:arena/fire
-fill 994 130 1044 1024 193 1047 air replace #kbt:arena/fire
+execute if score #gen_shift kbt.settings matches 3 positioned 991 0 991 run function kbt:arena/clear_fire_0_relative
+execute if score #gen_shift kbt.settings matches 2 positioned 992 0 991 run function kbt:arena/clear_fire_0_relative
+execute if score #gen_shift kbt.settings matches 1 positioned 992 0 992 run function kbt:arena/clear_fire_0_relative
+execute unless score #gen_shift kbt.settings matches 1..3 positioned 1000 0 1000 run function kbt:arena/clear_fire_0_relative

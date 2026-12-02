@@ -30,3 +30,5 @@ execute store result storage kbt:presets selected.settings.custom_treasure int 1
 execute store result storage kbt:presets selected.settings.custom_housing int 1 run scoreboard players get #cs_b2 kbt.settings
 execute store result storage kbt:presets selected.settings.custom_stables int 1 run scoreboard players get #cs_b3 kbt.settings
 execute store result storage kbt:presets selected.settings.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings
+execute store result storage kbt:presets selected.settings.housing_lava int 1 run scoreboard players get #housing_lava kbt.settings
+execute store result storage kbt:presets selected.settings.housing_center int 1 run scoreboard players get #housing_center kbt.settings

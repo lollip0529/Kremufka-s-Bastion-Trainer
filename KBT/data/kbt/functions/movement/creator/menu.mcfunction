@@ -14,5 +14,6 @@ tellraw @s [{"text":"Run: ","color":"gray"},{"text":"[Save Trial] ","color":"gre
 tellraw @s {"text":"[Exit Editor]","color":"gray","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_menu set 9"},"hoverEvent":{"action":"show_text","contents":{"text":"Keep the draft and return to the Movement lobby"}}}
 
 tellraw @s {"text":"[Bastion Generation]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_menu set 133"},"hoverEvent":{"action":"show_text","contents":{"text":"Change the saved bastion and its variants while keeping the route points"}}}
+function kbt:routes/creator/chunkborders/option
 
 tellraw @s {"text":"[Advanced]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_menu set 122"}}

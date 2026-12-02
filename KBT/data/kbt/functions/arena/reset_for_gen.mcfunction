@@ -11,7 +11,7 @@ execute if entity @a[scores={kbt.use_lava_bkt=1..}] run function kbt:arena/mark_
 execute if entity @a[scores={kbt.use_fcharge=1..}] run scoreboard players set #arena_fire_dirty kbt.settings 1
 execute if entity @a[scores={kbt.use_flint=1..}] run scoreboard players set #arena_fire_dirty kbt.settings 1
 execute if score #arena_built_floor kbt.settings matches 2 run function kbt:arena/invalidate
-execute if score #gen_target kbt.settings matches 0..3 if score #arena_built_type kbt.settings = #gen_target kbt.settings if score #natural_mobs kbt.settings matches 0 if score #arena_outer_dirty kbt.settings matches 0 if score #arena_high_dirty kbt.settings matches 0 run scoreboard players set #bb_inplace kbt.settings 1
+execute if score #gen_target kbt.settings matches 0..3 if score #arena_built_type kbt.settings = #gen_target kbt.settings if score #arena_built_shift kbt.settings = #gen_shift kbt.settings if score #natural_mobs kbt.settings matches 0 if score #arena_outer_dirty kbt.settings matches 0 if score #arena_high_dirty kbt.settings matches 0 run scoreboard players set #bb_inplace kbt.settings 1
 execute if score #bb_inplace kbt.settings matches 1 unless entity @a[predicate=kbt:mined_since_arm] if score #arena_blocks_dirty kbt.settings matches 0 if score #arena_fire_dirty kbt.settings matches 0 if score #arena_floor_dirty kbt.settings matches 0 run scoreboard players set #bb_clean kbt.settings 1
 scoreboard players operation #bb_clean_fixed kbt.settings = #bb_clean kbt.settings
 execute if score #bb_inplace kbt.settings matches 0 run function kbt:arena/reset_last_slots

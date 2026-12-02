@@ -13,3 +13,5 @@ execute store result storage kbt:route_setup chosen.t_center int 1 run scoreboar
 execute store result storage kbt:route_setup chosen.t_spawner int 1 run scoreboard players get #t_spawner kbt.settings
 execute store result storage kbt:route_setup chosen.t_wall int 1 run scoreboard players get #t_wall kbt.settings
 execute store result storage kbt:route_setup chosen.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings
+execute store result storage kbt:route_setup chosen.housing_lava int 1 run scoreboard players get #housing_lava kbt.settings
+execute store result storage kbt:route_setup chosen.housing_center int 1 run scoreboard players get #housing_center kbt.settings

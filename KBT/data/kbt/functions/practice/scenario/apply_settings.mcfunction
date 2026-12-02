@@ -42,3 +42,7 @@ execute if data storage kbt:general_practice settings.custom_stables store resul
 scoreboard players add #cs_revision kbt.settings 1
 scoreboard players set #bridge_lava kbt.settings 0
 execute if data storage kbt:general_practice settings.bridge_lava store result score #bridge_lava kbt.settings run data get storage kbt:general_practice settings.bridge_lava
+scoreboard players set #housing_lava kbt.settings 0
+execute if data storage kbt:general_practice settings{housing_lava:1} run scoreboard players set #housing_lava kbt.settings 1
+scoreboard players set #housing_center kbt.settings 0
+execute if data storage kbt:general_practice settings.housing_center store result score #housing_center kbt.settings run data get storage kbt:general_practice settings.housing_center

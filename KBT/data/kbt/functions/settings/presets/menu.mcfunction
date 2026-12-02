@@ -23,4 +23,8 @@ scoreboard players set #ps_row kbt.settings 0
 execute if data storage kbt:presets view.queue[0] run function kbt:settings/presets/row
 execute if score #ps_count kbt.settings matches 0 run tellraw @s {"text":"No saved presets yet","color":"gray"}
 execute if data storage kbt:presets naming.id run function kbt:settings/presets/rename/menu
-tellraw @s [{"text":"[←] ","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.preset set 2"}},{"text":"Page ","color":"yellow"},{"score":{"name":"#ps_page_display","objective":"kbt.settings"}},{"text":" / "},{"score":{"name":"#ps_pages","objective":"kbt.settings"}},{"text":" [→]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.preset set 3"}}]
+data modify storage kbt:pagination arrows.previous set value '{"text":"[←] ","color":"dark_gray"}'
+execute if score @s kbt.ps_page matches 1.. run data modify storage kbt:pagination arrows.previous set value '{"text":"[←] ","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.preset set 2"}}'
+data modify storage kbt:pagination arrows.next set value '{"text":" [→]","color":"dark_gray"}'
+execute if score @s kbt.ps_page < #ps_last kbt.settings run data modify storage kbt:pagination arrows.next set value '{"text":" [→]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.preset set 3"}}'
+tellraw @s [{"storage":"kbt:pagination","nbt":"arrows.previous","interpret":true},{"text":"Page ","color":"yellow"},{"score":{"name":"#ps_page_display","objective":"kbt.settings"}},{"text":" / "},{"score":{"name":"#ps_pages","objective":"kbt.settings"}},{"storage":"kbt:pagination","nbt":"arrows.next","interpret":true}]

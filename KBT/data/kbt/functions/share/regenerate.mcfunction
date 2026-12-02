@@ -13,6 +13,8 @@ scoreboard players operation #sh_t_center kbt.settings = #t_center kbt.settings
 scoreboard players operation #sh_t_spawner kbt.settings = #t_spawner kbt.settings
 scoreboard players operation #sh_t_wall kbt.settings = #t_wall kbt.settings
 scoreboard players operation #sh_bridge_lava kbt.settings = #bridge_lava kbt.settings
+scoreboard players operation #sh_housing_lava kbt.settings = #housing_lava kbt.settings
+scoreboard players operation #sh_housing_center kbt.settings = #housing_center kbt.settings
 scoreboard players operation #sh_gp kbt.settings = #gp_generation kbt.settings
 scoreboard players set #gp_generation kbt.settings 0
 execute store result score #gold kbt.settings run data get storage kbt:share recipe.gold
@@ -31,12 +33,24 @@ execute store result score #t_spawner kbt.settings run data get storage kbt:shar
 scoreboard players set #t_wall kbt.settings 0
 execute if data storage kbt:share recipe.t_wall store result score #t_wall kbt.settings run data get storage kbt:share recipe.t_wall
 execute store result score #bridge_lava kbt.settings run data get storage kbt:share recipe.bridge_lava
+scoreboard players set #housing_lava kbt.settings 0
+execute if data storage kbt:share recipe{housing_lava:1} run scoreboard players set #housing_lava kbt.settings 1
+scoreboard players set #housing_center kbt.settings 0
+execute if data storage kbt:share recipe.housing_center store result score #housing_center kbt.settings run data get storage kbt:share recipe.housing_center
 execute store result score current bastion.rng run data get storage kbt:share recipe.seed
 execute store result score #sh_type kbt.settings run data get storage kbt:share recipe.bastion
+scoreboard players set #arena_legacy_origin kbt.settings 1
+execute if data storage kbt:share recipe{bastion_shift:1b} run scoreboard players set #arena_legacy_origin kbt.settings 0
+execute if score #sh_type kbt.settings matches 0 if data storage kbt:share recipe{bastion_shift:1b} unless data storage kbt:share recipe{bridge_z_shift:1b} run scoreboard players set #arena_legacy_origin kbt.settings 2
+execute if score #sh_type kbt.settings matches 0 if data storage kbt:share recipe{bastion_shift:1b,bridge_z_shift:1b} unless data storage kbt:share recipe{bridge_x_shift:1b} run scoreboard players set #arena_legacy_origin kbt.settings 3
+execute if score #sh_type kbt.settings matches 2 if data storage kbt:share recipe{housing_shift:1b} run scoreboard players set #arena_legacy_origin kbt.settings 0
+execute if score #sh_type kbt.settings matches 3 if data storage kbt:share recipe{bastion_shift:1b} unless data storage kbt:share recipe{stables_shift:1b} run scoreboard players set #arena_legacy_origin kbt.settings 2
+execute if score #sh_type kbt.settings matches 1 if data storage kbt:share recipe{bastion_shift:1b} unless data storage kbt:share recipe{treasure_shift:1b} run scoreboard players set #arena_legacy_origin kbt.settings 2
 execute if score #sh_type kbt.settings matches 0 in minecraft:the_nether run function kbt:arena/generate/bridge
 execute if score #sh_type kbt.settings matches 1 in minecraft:the_nether run function kbt:arena/generate/treasure
 execute if score #sh_type kbt.settings matches 2 in minecraft:the_nether run function kbt:arena/generate/housing
 execute if score #sh_type kbt.settings matches 3 in minecraft:the_nether run function kbt:arena/generate/hoglin_stables
+scoreboard players set #arena_legacy_origin kbt.settings 0
 scoreboard players operation #gold kbt.settings = #sh_gold kbt.settings
 scoreboard players operation #hoglins kbt.settings = #sh_hoglins kbt.settings
 scoreboard players operation #floor kbt.settings = #sh_floor kbt.settings
@@ -52,5 +66,7 @@ scoreboard players operation #t_center kbt.settings = #sh_t_center kbt.settings
 scoreboard players operation #t_spawner kbt.settings = #sh_t_spawner kbt.settings
 scoreboard players operation #t_wall kbt.settings = #sh_t_wall kbt.settings
 scoreboard players operation #bridge_lava kbt.settings = #sh_bridge_lava kbt.settings
+scoreboard players operation #housing_lava kbt.settings = #sh_housing_lava kbt.settings
+scoreboard players operation #housing_center kbt.settings = #sh_housing_center kbt.settings
 scoreboard players operation #gp_generation kbt.settings = #sh_gp kbt.settings
 function kbt:settings/apply

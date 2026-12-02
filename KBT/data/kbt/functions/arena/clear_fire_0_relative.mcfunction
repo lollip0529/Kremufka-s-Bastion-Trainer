@@ -1,0 +1,10 @@
+fill ~-31 130 ~-16 ~-7 193 ~3 air replace #kbt:arena/fire
+fill ~-31 130 ~4 ~-7 193 ~23 air replace #kbt:arena/fire
+fill ~-31 130 ~24 ~-7 193 ~43 air replace #kbt:arena/fire
+fill ~-31 130 ~44 ~-7 193 ~47 air replace #kbt:arena/fire
+fill ~25 130 ~-16 ~30 193 ~47 air replace #kbt:arena/fire
+fill ~-6 130 ~-16 ~24 193 ~-5 air replace #kbt:arena/fire
+fill ~-6 130 ~-4 ~24 193 ~11 air replace #kbt:arena/fire
+fill ~-6 130 ~12 ~24 193 ~27 air replace #kbt:arena/fire
+fill ~-6 130 ~28 ~24 193 ~43 air replace #kbt:arena/fire
+fill ~-6 130 ~44 ~24 193 ~47 air replace #kbt:arena/fire

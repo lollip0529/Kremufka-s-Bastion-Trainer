@@ -1,0 +1,1 @@
+tellraw @s {"text":"[Fix Chunkborders]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_menu set 143"},"hoverEvent":{"action":"show_text","contents":{"text":"For routes and trials created before v0.7. Moves the bastion and all route objects to the current chunk alignment and saves the updated layout."}}}

@@ -10,6 +10,7 @@ execute if score @s kbt.start_z = @s kbt.start_z store result storage kbt:savest
 execute if score @s kbt.jump = @s kbt.jump store result storage kbt:savestate player.scores.kbt_jump int 1 run scoreboard players get @s kbt.jump
 execute if score @s kbt.climb = @s kbt.climb store result storage kbt:savestate player.scores.kbt_climb int 1 run scoreboard players get @s kbt.climb
 execute if score #rp_active kbt.settings = #rp_active kbt.settings store result storage kbt:savestate draft.scores.rp_active int 1 run scoreboard players get #rp_active kbt.settings
+execute if score #rp_no_time kbt.settings = #rp_no_time kbt.settings store result storage kbt:savestate draft.scores.rp_no_time int 1 run scoreboard players get #rp_no_time kbt.settings
 execute if score #rp_stage kbt.settings = #rp_stage kbt.settings store result storage kbt:savestate draft.scores.rp_stage int 1 run scoreboard players get #rp_stage kbt.settings
 execute if score #rp_phase kbt.settings = #rp_phase kbt.settings store result storage kbt:savestate draft.scores.rp_phase int 1 run scoreboard players get #rp_phase kbt.settings
 execute if score #rp_phase_total kbt.settings = #rp_phase_total kbt.settings store result storage kbt:savestate draft.scores.rp_phase_total int 1 run scoreboard players get #rp_phase_total kbt.settings

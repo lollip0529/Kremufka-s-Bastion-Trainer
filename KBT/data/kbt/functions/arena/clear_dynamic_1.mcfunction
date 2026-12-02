@@ -1,2 +1,3 @@
-fill 998 129 962 1037 131 1037 air replace minecraft:lava
-setblock 1018 139 1026 air
+execute if score #gen_shift kbt.settings matches 4 positioned 991 0 992 run function kbt:arena/clear_dynamic_1_relative
+execute if score #gen_shift kbt.settings matches 1 positioned 992 0 992 run function kbt:arena/clear_dynamic_1_relative
+execute unless score #gen_shift kbt.settings matches 1..4 positioned 1000 0 1000 run function kbt:arena/clear_dynamic_1_relative

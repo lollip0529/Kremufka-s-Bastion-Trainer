@@ -7,3 +7,4 @@ tellraw @s [{"text":"Difficulty: ","color":"gray"},{"nbt":"editor_labels.difficu
 tellraw @s {"text":"[Back to Route Editor]","color":"gray","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_menu set 8"}}
 
 tellraw @s {"text":"[Bastion Generation]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_menu set 133"},"hoverEvent":{"action":"show_text","contents":{"text":"Change the saved bastion and its variants while keeping the route points"}}}
+function kbt:routes/creator/chunkborders/option

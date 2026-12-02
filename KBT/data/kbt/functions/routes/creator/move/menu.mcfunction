@@ -1,6 +1,8 @@
 scoreboard players enable @s kbt.rc_move
 execute store result score #mv_step kbt.settings run data get storage kbt:route_move session.step
 tellraw @s {"text":"--- MOVE ---","color":"light_purple","bold":true}
+execute unless data storage kbt:route_move session{all:1b} run function kbt:routes/creator/move/select_all_option
+execute if data storage kbt:route_move session{all:1b} run tellraw @s {"text":"All objects selected. Move here uses the selection's reference point.","color":"aqua"}
 data modify storage kbt:route_move display.step_10 set value '{"text":"[0.2] ","color":"gray","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_move set 10"}}'
 execute if score #mv_step kbt.settings matches 2000 run data modify storage kbt:route_move display.step_10 set value '{"text":"[0.2] ","color":"yellow","bold":true,"clickEvent":{"action":"run_command","value":"/trigger kbt.rc_move set 10"}}'
 data modify storage kbt:route_move display.step_11 set value '{"text":"[0.5] ","color":"gray","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_move set 11"}}'

@@ -1,32 +1,3 @@
-fill 980 160 1000 991 184 1007 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 980 128 1000 991 159 1007 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 980 160 1008 991 184 1023 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 980 128 1008 991 159 1023 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 980 160 1024 991 184 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 980 128 1024 991 159 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 980 160 1040 991 184 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 980 128 1040 991 159 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 992 160 1000 1007 184 1007 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 992 128 1000 1007 159 1007 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 992 160 1008 1007 184 1023 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 992 128 1008 1007 159 1023 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 992 160 1024 1007 184 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 992 128 1024 1007 159 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 992 160 1040 1007 184 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 992 128 1040 1007 159 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 160 1000 1023 184 1007 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 128 1000 1023 159 1007 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 160 1008 1023 184 1023 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 128 1008 1023 159 1023 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 160 1024 1023 184 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 128 1024 1023 159 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 160 1040 1023 184 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1008 128 1040 1023 159 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1024 160 1000 1029 184 1007 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1024 128 1000 1029 159 1007 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1024 160 1008 1029 184 1023 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1024 128 1008 1029 159 1023 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1024 160 1024 1029 184 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1024 128 1024 1029 159 1039 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1024 160 1040 1029 184 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
-fill 1024 128 1040 1029 159 1047 minecraft:netherrack replace #kbt:arena/not_netherrack
+execute if score #arena_built_shift kbt.settings matches 3 positioned 991 0 991 run function kbt:arena/buried/refill_type_3_relative
+execute if score #arena_built_shift kbt.settings matches 1 positioned 992 0 992 run function kbt:arena/buried/refill_type_3_relative
+execute unless score #arena_built_shift kbt.settings matches 1..3 positioned 1000 0 1000 run function kbt:arena/buried/refill_type_3_relative

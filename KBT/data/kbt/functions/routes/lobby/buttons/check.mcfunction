@@ -1,0 +1,4 @@
+scoreboard players set #rl_menu_ok kbt.settings 0
+execute if entity @s[tag=kbt.in_lobby,predicate=kbt:in_nether,scores={kbt.hp=1..}] unless score @s kbt.creator matches 1 unless score @s kbt.edit matches 1..3 unless score #rp_active kbt.settings matches 1 unless score #rp_job kbt.settings matches 1.. unless score #rc_generating kbt.settings matches 1 unless score #ki_busy kbt.settings matches 1 unless score #sh_booth kbt.settings matches 1.. unless score #cs_job kbt.settings matches 1.. run scoreboard players set #rl_menu_ok kbt.settings 1
+execute unless score #rl_menu_ok kbt.settings matches 1 run tellraw @s {"text":"Finish the current operation before opening this menu.","color":"yellow"}
+execute if score #rl_menu_ok kbt.settings matches 1 run playsound minecraft:block.wooden_button.click_on master @s ~ ~ ~ 0.3 1

@@ -1,32 +1,3 @@
-fill 980 160 1000 991 184 1007 air replace #kbt:arena/not_air
-fill 980 129 1000 991 159 1007 air replace #kbt:arena/not_air
-fill 980 160 1008 991 184 1023 air replace #kbt:arena/not_air
-fill 980 129 1008 991 159 1023 air replace #kbt:arena/not_air
-fill 980 160 1024 991 184 1039 air replace #kbt:arena/not_air
-fill 980 129 1024 991 159 1039 air replace #kbt:arena/not_air
-fill 980 160 1040 991 184 1047 air replace #kbt:arena/not_air
-fill 980 129 1040 991 159 1047 air replace #kbt:arena/not_air
-fill 992 160 1000 1007 184 1007 air replace #kbt:arena/not_air
-fill 992 129 1000 1007 159 1007 air replace #kbt:arena/not_air
-fill 992 160 1008 1007 184 1023 air replace #kbt:arena/not_air
-fill 992 129 1008 1007 159 1023 air replace #kbt:arena/not_air
-fill 992 160 1024 1007 184 1039 air replace #kbt:arena/not_air
-fill 992 129 1024 1007 159 1039 air replace #kbt:arena/not_air
-fill 992 160 1040 1007 184 1047 air replace #kbt:arena/not_air
-fill 992 129 1040 1007 159 1047 air replace #kbt:arena/not_air
-fill 1008 160 1000 1023 184 1007 air replace #kbt:arena/not_air
-fill 1008 129 1000 1023 159 1007 air replace #kbt:arena/not_air
-fill 1008 160 1008 1023 184 1023 air replace #kbt:arena/not_air
-fill 1008 129 1008 1023 159 1023 air replace #kbt:arena/not_air
-fill 1008 160 1024 1023 184 1039 air replace #kbt:arena/not_air
-fill 1008 129 1024 1023 159 1039 air replace #kbt:arena/not_air
-fill 1008 160 1040 1023 184 1047 air replace #kbt:arena/not_air
-fill 1008 129 1040 1023 159 1047 air replace #kbt:arena/not_air
-fill 1024 160 1000 1029 184 1007 air replace #kbt:arena/not_air
-fill 1024 129 1000 1029 159 1007 air replace #kbt:arena/not_air
-fill 1024 160 1008 1029 184 1023 air replace #kbt:arena/not_air
-fill 1024 129 1008 1029 159 1023 air replace #kbt:arena/not_air
-fill 1024 160 1024 1029 184 1039 air replace #kbt:arena/not_air
-fill 1024 129 1024 1029 159 1039 air replace #kbt:arena/not_air
-fill 1024 160 1040 1029 184 1047 air replace #kbt:arena/not_air
-fill 1024 129 1040 1029 159 1047 air replace #kbt:arena/not_air
+execute if score #arena_built_shift kbt.settings matches 3 positioned 991 0 991 run function kbt:arena/reset_type_3_relative
+execute if score #arena_built_shift kbt.settings matches 1 positioned 992 0 992 run function kbt:arena/reset_type_3_relative
+execute unless score #arena_built_shift kbt.settings matches 1..3 positioned 1000 0 1000 run function kbt:arena/reset_type_3_relative

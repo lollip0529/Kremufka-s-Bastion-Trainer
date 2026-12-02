@@ -1,4 +1,5 @@
 function kbt:arena/mutation/begin
+function kbt:routes/practice/origin/read
 data modify storage kbt:route_loot candidate set value {schema:1,id:0,bastion:-1,layout:{},setup:{}}
 data modify storage kbt:route_loot candidate.id set from storage kbt:route_practice route.id
 data modify storage kbt:route_loot candidate.bastion set from storage kbt:route_practice route.bastion

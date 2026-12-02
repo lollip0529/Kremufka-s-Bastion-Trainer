@@ -54,3 +54,5 @@ execute unless score #sh_v kbt.settings matches 0..1 run scoreboard players set 
 scoreboard players set #sh_v kbt.settings -99
 execute store result score #sh_v kbt.settings run data get storage kbt:route_practice candidate.recipe.bridge_lava
 execute unless score #sh_v kbt.settings matches 0..1 run scoreboard players set #sh_ok kbt.settings 0
+execute if data storage kbt:route_practice candidate.recipe.housing_lava unless data storage kbt:route_practice candidate.recipe{housing_lava:0} unless data storage kbt:route_practice candidate.recipe{housing_lava:1} run scoreboard players set #sh_ok kbt.settings 0
+execute if data storage kbt:route_practice candidate.recipe.housing_center unless data storage kbt:route_practice candidate.recipe{housing_center:0} unless data storage kbt:route_practice candidate.recipe{housing_center:1} unless data storage kbt:route_practice candidate.recipe{housing_center:2} unless data storage kbt:route_practice candidate.recipe{housing_center:3} run scoreboard players set #sh_ok kbt.settings 0

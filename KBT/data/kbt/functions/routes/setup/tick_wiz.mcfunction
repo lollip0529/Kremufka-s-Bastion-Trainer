@@ -1,5 +1,6 @@
 execute as @a[scores={kbt.rc_wiz=1,kbt.rc_menu=130}] run function kbt:routes/creator/drafts/list
 execute as @a[scores={kbt.rc_wiz=1,kbt.rc_menu=131..132}] at @s run function kbt:routes/creator/drafts/open
+execute as @a[scores={kbt.rc_wiz=1,kbt.rc_menu=141..142}] unless score @s kbt.creator matches 1 at @s run function kbt:routes/creator/drafts/delete
 execute as @a[scores={kbt.rc_wiz=1,kbt.rc_menu=17}] run function kbt:routes/creator/catalog/list
 execute as @a[scores={kbt.rc_wiz=1,kbt.rc_tab=1..2}] run function kbt:routes/creator/catalog/change_tab
 execute as @a[scores={kbt.rc_wiz=1,kbt.rc_setup=1..}] at @s run function kbt:routes/setup/actions

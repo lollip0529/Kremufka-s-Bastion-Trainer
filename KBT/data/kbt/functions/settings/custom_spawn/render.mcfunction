@@ -10,3 +10,4 @@ execute if score #cs_count kbt.settings matches 0 run data modify storage kbt:cu
 data modify block ~ ~ ~ Items[{Slot:24b}].tag.display.Lore set from storage kbt:custom_spawns lore
 data remove storage kbt:custom_spawns queue
 data remove storage kbt:custom_spawns lore
+data modify block ~ ~ ~ Items[{tag:{kbt_menu:1b,kbt_action:"custom_spawn"}}].Count set value 2b

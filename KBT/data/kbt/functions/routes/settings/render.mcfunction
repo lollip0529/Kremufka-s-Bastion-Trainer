@@ -7,3 +7,4 @@ scoreboard players operation @s kbt.rp_view = @s kbt.rp_page
 scoreboard players set @s kbt.rp_layout 10
 execute if score @s kbt.sat_menu matches 1 run function kbt:settings/saturation/menu/render
 function kbt:settings/glint
+scoreboard players set @s kbt.click_ui 1

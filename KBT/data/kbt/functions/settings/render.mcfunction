@@ -10,3 +10,4 @@ execute unless score @s kbt.sat_menu matches 1 if score @s kbt.page matches 4 ru
 execute unless score @s kbt.sat_menu matches 1 if score @s kbt.page matches 5 run function kbt:settings/pages/mobs/render
 function kbt:settings/glint
 execute if score @s kbt.sat_menu matches 1 run function kbt:settings/saturation/menu/render
+scoreboard players set @s kbt.click_ui 1

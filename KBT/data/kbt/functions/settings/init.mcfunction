@@ -1,4 +1,5 @@
 scoreboard objectives add kbt.settings dummy
+scoreboard objectives add kbt.click_ui dummy
 scoreboard objectives add kbt.menu dummy
 scoreboard objectives add kbt.gold dummy
 scoreboard objectives add kbt.floor dummy

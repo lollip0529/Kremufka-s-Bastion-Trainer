@@ -4,6 +4,7 @@ scoreboard objectives add kbt.sj_page trigger
 scoreboard objectives add kbt.sj_diff trigger
 scoreboard objectives add kbt.sj_view trigger
 scoreboard objectives add kbt.sj_fav trigger
+function kbt:movement/specific/loop/cancel
 function kbt:movement/specific/normalize
 scoreboard players set #sj_building kbt.settings 0
 tag @a remove kbt.sj_browser

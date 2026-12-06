@@ -5,10 +5,15 @@ data modify storage kbt:movement_playlist session set value {active:1b,kind:"sav
 data modify storage kbt:movement_playlist session.pool set from storage kbt:movement_playlists runtime.checked_ids
 data modify storage kbt:movement_playlist session.playlist_id set from storage kbt:movement_playlists runtime.selected.id
 data modify storage kbt:movement_playlist session.name set from storage kbt:movement_playlists runtime.selected.name
+data modify storage kbt:playlist_stats playlist set from storage kbt:movement_playlists runtime.selected
+function kbt:movement/playlists/stats/key
+data modify storage kbt:movement_playlist session.stats_key set from storage kbt:playlist_stats key
+data modify storage kbt:movement_playlists display_id set from storage kbt:movement_playlists runtime.selected.id
+scoreboard players operation #mpl_stats_choice kbt.settings = #mv_choice kbt.settings
 scoreboard players set #mv_playlist kbt.settings 1
 scoreboard players set #mv_total kbt.settings 0
 scoreboard players set #mv_clock_started kbt.settings 0
-scoreboard players set #mv_pb_eligible kbt.settings 0
+scoreboard players set #mv_pb_eligible kbt.settings 1
 tag @s add kbt.mv_playlist
 tag @s add kbt.mv_context
 tag @s add kbt.rp_context

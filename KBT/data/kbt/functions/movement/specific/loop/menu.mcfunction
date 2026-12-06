@@ -1,0 +1,3 @@
+scoreboard players enable @s kbt.rp_action
+execute if score #sj_loop kbt.settings matches 1 run tellraw @s {"text":"[Loop: ON]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/trigger kbt.rp_action set 7"},"hoverEvent":{"action":"show_text","contents":{"text":"Click to stop repeating this jump after completion"}}}
+execute unless score #sj_loop kbt.settings matches 1 run tellraw @s {"text":"[Loop: OFF]","color":"yellow","bold":true,"clickEvent":{"action":"run_command","value":"/trigger kbt.rp_action set 7"},"hoverEvent":{"action":"show_text","contents":{"text":"Click to repeat this jump automatically after each completion"}}}

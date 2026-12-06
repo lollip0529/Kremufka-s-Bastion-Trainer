@@ -23,6 +23,7 @@ function kbt:debug/glow/init
 function kbt:debug/info/init
 function kbt:debug/gold/init
 function kbt:practice/init
+function kbt:fake_warp/init
 function kbt:loadout/init
 function kbt:routes/creator/init
 function kbt:routes/builtin/init

@@ -54,3 +54,5 @@ execute if score #bastion kbt.settings matches 1 if score #t_wall kbt.settings m
 execute if score #bastion kbt.settings matches 1 if score #t_wall kbt.settings matches 2 run tellraw @s [{"text":"Center Wall: ","color":"gray"},{"clickEvent":{"value":"/trigger kbt.rc_gen set 32","action":"run_command"},"color":"gold","text":"[Throne]"}]
 execute if score #bastion kbt.settings matches 1 if score #t_wall kbt.settings matches 3 run tellraw @s [{"text":"Center Wall: ","color":"gray"},{"clickEvent":{"value":"/trigger kbt.rc_gen set 32","action":"run_command"},"color":"gold","text":"[Lava]"}]
 tellraw @s [{"text":"[Apply & Rebuild] ","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/trigger kbt.rc_gen set 90"}},{"text":"[Cancel]","color":"red","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_gen set 91"}}]
+
+execute if score #bastion kbt.settings matches 2 if score #housing_lava kbt.settings matches 2 run tellraw @s [{"text":"Lava Housing: ","color":"gray"},{"text":"[Random]","color":"yellow","clickEvent":{"action":"run_command","value":"/trigger kbt.rc_gen set 19"}}]

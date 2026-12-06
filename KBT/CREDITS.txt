@@ -4,3 +4,5 @@ NBT route sharing system and optimizations made by lollip0529
 https://github.com/lollip0529/Kremufka-s-Bastion-Trainer
 Full Bridge Lava Fix taken from WilbyWillBe's LBP Full Lava Fix
 https://github.com/WilbyWillBe/bastion/releases/tag/3.14.0-full_lava_fix
+Ranked Loot and Saturation selector adapted from awesome-03's LBP Extensions
+https://github.com/awesome-03/lbp-extensions

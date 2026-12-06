@@ -9,6 +9,9 @@ execute if score #mpl_ui_pick_slot kbt.settings matches 7 if data storage kbt:mo
 execute if score #mpl_ui_pick_slot kbt.settings matches 8 if data storage kbt:movement_playlists ui.choices[7] run data modify storage kbt:movement_playlists ui.pick set from storage kbt:movement_playlists ui.choices[7]
 execute if score #mpl_ui_pick_slot kbt.settings matches 9 if data storage kbt:movement_playlists ui.choices[8] run data modify storage kbt:movement_playlists ui.pick set from storage kbt:movement_playlists ui.choices[8]
 execute if score #mpl_ui_pick_slot kbt.settings matches 10 if data storage kbt:movement_playlists ui.choices[9] run data modify storage kbt:movement_playlists ui.pick set from storage kbt:movement_playlists ui.choices[9]
-execute if data storage kbt:movement_playlists ui.pick.id if score #mpl_ui_removing kbt.settings matches 0 if score #mpl_ui_tab kbt.settings matches 1 run function kbt:movement/playlists/ui/toggle
-execute if data storage kbt:movement_playlists ui.pick.id if score #mpl_ui_removing kbt.settings matches 0 if score #mpl_ui_tab kbt.settings matches 0 run function kbt:movement/playlists/ui/run
+execute if data storage kbt:movement_playlists ui.pick.id if score #mpl_ui_editing kbt.settings matches 0 if score #mpl_ui_exporting kbt.settings matches 0 if score #mpl_ui_removing kbt.settings matches 0 if score #mpl_ui_tab kbt.settings matches 1 run function kbt:movement/playlists/ui/toggle
+execute if data storage kbt:movement_playlists ui.pick.id if score #mpl_ui_editing kbt.settings matches 0 if score #mpl_ui_exporting kbt.settings matches 0 if score #mpl_ui_removing kbt.settings matches 0 if score #mpl_ui_tab kbt.settings matches 0 run function kbt:movement/playlists/ui/run
 execute if data storage kbt:movement_playlists ui.pick.id if score #mpl_ui_removing kbt.settings matches 1 if score #mpl_ui_tab kbt.settings matches 0 run function kbt:movement/playlists/ui/remove_prompt
+execute if data storage kbt:movement_playlists ui.pick.id if score #mpl_ui_exporting kbt.settings matches 1 if score #mpl_ui_tab kbt.settings matches 0 run function kbt:movement/playlists/export/request
+
+execute if data storage kbt:movement_playlists ui.pick.id if score #mpl_ui_editing kbt.settings matches 1 if score #mpl_ui_tab kbt.settings matches 0 run function kbt:movement/playlists/ui/edit

@@ -1,4 +1,6 @@
 execute store result score #bastion kbt.settings run data get storage kbt:general_practice settings.bastion
+scoreboard players set #fake_warp kbt.settings 0
+execute if data storage kbt:general_practice settings.fake_warp store result score #fake_warp kbt.settings run data get storage kbt:general_practice settings.fake_warp
 execute store result score #gold kbt.settings run data get storage kbt:general_practice settings.gold
 execute store result score #floor kbt.settings run data get storage kbt:general_practice settings.floor
 execute store result score #hoglins kbt.settings run data get storage kbt:general_practice settings.hoglins
@@ -43,6 +45,8 @@ scoreboard players add #cs_revision kbt.settings 1
 scoreboard players set #bridge_lava kbt.settings 0
 execute if data storage kbt:general_practice settings.bridge_lava store result score #bridge_lava kbt.settings run data get storage kbt:general_practice settings.bridge_lava
 scoreboard players set #housing_lava kbt.settings 0
-execute if data storage kbt:general_practice settings{housing_lava:1} run scoreboard players set #housing_lava kbt.settings 1
+execute if data storage kbt:general_practice settings.housing_lava store result score #housing_lava kbt.settings run data get storage kbt:general_practice settings.housing_lava
 scoreboard players set #housing_center kbt.settings 0
 execute if data storage kbt:general_practice settings.housing_center store result score #housing_center kbt.settings run data get storage kbt:general_practice settings.housing_center
+execute if data storage kbt:general_practice settings.ranked_loot store result score #ranked_loot kbt.settings run data get storage kbt:general_practice settings.ranked_loot
+execute if data storage kbt:general_practice settings.saturation store result score #saturation kbt.settings run data get storage kbt:general_practice settings.saturation

@@ -12,5 +12,5 @@ execute unless score #t_center kbt.settings matches 0..4 run scoreboard players 
 execute unless score #t_spawner kbt.settings matches 0..1 run scoreboard players set #t_spawner kbt.settings 0
 execute unless score #t_wall kbt.settings matches 0..3 run scoreboard players set #t_wall kbt.settings 0
 execute unless score #bridge_lava kbt.settings matches 0..1 run scoreboard players set #bridge_lava kbt.settings 0
-execute unless score #housing_lava kbt.settings matches 0..1 run scoreboard players set #housing_lava kbt.settings 0
+execute unless score #housing_lava kbt.settings matches 0..2 run scoreboard players set #housing_lava kbt.settings 0
 execute unless score #housing_center kbt.settings matches 0..3 run scoreboard players set #housing_center kbt.settings 0

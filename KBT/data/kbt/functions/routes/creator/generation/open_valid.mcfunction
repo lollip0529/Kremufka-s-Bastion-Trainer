@@ -18,7 +18,7 @@ execute if data storage kbt:routes draft.setup.t_wall run data modify storage kb
 data modify storage kbt:route_setup chosen.bridge_lava set value 0
 execute if data storage kbt:routes draft.setup.bridge_lava run data modify storage kbt:route_setup chosen.bridge_lava set from storage kbt:routes draft.setup.bridge_lava
 data modify storage kbt:route_setup chosen.housing_lava set value 0
-execute if data storage kbt:routes draft.setup{housing_lava:1} run data modify storage kbt:route_setup chosen.housing_lava set value 1
+execute if data storage kbt:routes draft.setup.housing_lava run data modify storage kbt:route_setup chosen.housing_lava set from storage kbt:routes draft.setup.housing_lava
 data modify storage kbt:route_setup chosen.housing_center set value 0
 execute if data storage kbt:routes draft.setup.housing_center run data modify storage kbt:route_setup chosen.housing_center set from storage kbt:routes draft.setup.housing_center
 function kbt:routes/setup/apply_choices

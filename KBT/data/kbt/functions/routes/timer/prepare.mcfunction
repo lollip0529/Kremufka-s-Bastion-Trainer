@@ -11,6 +11,7 @@ data modify storage kbt:route_timer session set value {route_id:0,ticks:0,splits
 data modify storage kbt:route_timer session.route_id set from storage kbt:route_practice route.id
 data modify storage kbt:route_identity input set from storage kbt:route_practice route
 function kbt:routes/identity/build
+execute unless data storage kbt:route_practice route{mode:"movement"} if score #rp_run_warp kbt.settings matches 1..3 store result storage kbt:route_identity value.fake_warp_mode int 1 run scoreboard players get #rp_run_warp kbt.settings
 data modify storage kbt:route_timer session.definition set from storage kbt:route_identity value
 data modify storage kbt:route_timer display.status set value "MOVE TO START"
 data modify storage kbt:route_timer display.status_separator set value ""

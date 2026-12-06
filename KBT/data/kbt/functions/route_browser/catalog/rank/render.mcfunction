@@ -1,0 +1,3 @@
+data modify storage kbt:route_rank view.label set value '{"text":"","bold":true,"extra":[{"text":"U","color":"#A60024"},{"text":"N","color":"#B3072A"},{"text":"R","color":"#BF0E30"},{"text":"A","color":"#CC1636"},{"text":"N","color":"#D91D3B"},{"text":"K","color":"#E62541"},{"text":"E","color":"#F22C47"},{"text":"D","color":"#FF334D"}]}'
+execute if data storage kbt:route_browser selected.rank_thresholds{enabled:1b} run function kbt:route_browser/catalog/rank/read
+execute as @e[type=minecraft:armor_stand,tag=kbt.rb_rank_text] run data modify entity @s CustomName set from storage kbt:route_rank view.label

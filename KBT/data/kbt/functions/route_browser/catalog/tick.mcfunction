@@ -15,3 +15,5 @@ execute if score #rb_pb_dirty kbt.settings matches 1 if data storage kbt:route_b
 execute if score #rb_pb_dirty kbt.settings matches 1 run function kbt:route_browser/catalog/render
 scoreboard players set #rb_pb_dirty kbt.settings 0
 function kbt:route_browser/catalog/chat/tick
+execute unless score #rb_seen_warp kbt.settings = #fake_warp kbt.settings run scoreboard players set #rb_pb_dirty kbt.settings 1
+scoreboard players operation #rb_seen_warp kbt.settings = #fake_warp kbt.settings

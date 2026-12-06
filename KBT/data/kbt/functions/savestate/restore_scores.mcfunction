@@ -20,6 +20,8 @@ execute if data storage kbt:savestate current.scores.rp_gold_group store result 
 execute if data storage kbt:savestate current.scores.rp_particle store result score #rp_particle kbt.settings run data get storage kbt:savestate current.scores.rp_particle
 execute if data storage kbt:savestate current.scores.rp_mob_policy store result score #rp_mob_policy kbt.settings run data get storage kbt:savestate current.scores.rp_mob_policy
 execute if data storage kbt:savestate current.scores.rp_run_mode store result score #rp_run_mode kbt.settings run data get storage kbt:savestate current.scores.rp_run_mode
+scoreboard players set #rp_run_warp kbt.settings 0
+execute if data storage kbt:savestate current.scores.rp_run_warp store result score #rp_run_warp kbt.settings run data get storage kbt:savestate current.scores.rp_run_warp
 execute if data storage kbt:savestate current.scores.rp_run_piglins store result score #rp_run_piglins kbt.settings run data get storage kbt:savestate current.scores.rp_run_piglins
 execute if data storage kbt:savestate current.scores.rp_run_hoglins store result score #rp_run_hoglins kbt.settings run data get storage kbt:savestate current.scores.rp_run_hoglins
 execute if data storage kbt:savestate current.scores.rp_piglin_toggled store result score #rp_piglin_toggled kbt.settings run data get storage kbt:savestate current.scores.rp_piglin_toggled

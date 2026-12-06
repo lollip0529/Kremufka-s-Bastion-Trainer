@@ -1,0 +1,3 @@
+execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.mv_rank_text]
+execute in minecraft:the_nether run summon minecraft:armor_stand 1002 131.1 -997 {Tags:["kbt.mv_rank_text"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'{"text":"","bold":true,"extra":[{"text":"U","color":"#A60024"},{"text":"N","color":"#B3072A"},{"text":"R","color":"#BF0F30"},{"text":"A","color":"#CC1636"},{"text":"N","color":"#D91D3B"},{"text":"K","color":"#E62441"},{"text":"E","color":"#F22C47"},{"text":"D","color":"#FF334D"}]}'}
+scoreboard players set #mv_pb_view kbt.settings -1

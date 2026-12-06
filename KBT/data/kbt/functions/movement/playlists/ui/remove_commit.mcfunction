@@ -1,4 +1,5 @@
 data modify storage kbt:movement_playlists records set from storage kbt:movement_playlists ui.remove_result
+scoreboard players set #mv_pb_view kbt.settings -1
 scoreboard players set #mpl_ui_remove_revision kbt.settings 0
 execute if data storage kbt:movement_playlists meta.revision store result score #mpl_ui_remove_revision kbt.settings run data get storage kbt:movement_playlists meta.revision
 scoreboard players add #mpl_ui_remove_revision kbt.settings 1

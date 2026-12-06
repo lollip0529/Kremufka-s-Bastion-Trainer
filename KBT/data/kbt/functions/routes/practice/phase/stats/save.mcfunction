@@ -11,4 +11,5 @@ data modify storage kbt:phase_stats record.recent append from storage kbt:phase_
 execute if data storage kbt:phase_stats record.recent[10] run data remove storage kbt:phase_stats record.recent[0]
 data modify storage kbt:phase_stats kept append from storage kbt:phase_stats record
 data modify storage kbt:phase_bests records set from storage kbt:phase_stats kept
-execute unless score #rp_phase_times kbt.settings matches 0 run function kbt:routes/practice/phase/stats/render
+scoreboard players set #rb_pb_dirty kbt.settings 1
+execute unless data storage kbt:route_practice route{mode:"movement"} unless score #rp_phase_times kbt.settings matches 0 run function kbt:routes/practice/phase/stats/render

@@ -1,4 +1,5 @@
 data modify storage kbt:general_practice settings set value {}
+execute store result storage kbt:general_practice settings.fake_warp int 1 run scoreboard players get #fake_warp kbt.settings
 execute store result storage kbt:general_practice settings.bastion int 1 run scoreboard players get #bastion kbt.settings
 execute store result storage kbt:general_practice settings.gold int 1 run scoreboard players get #gold kbt.settings
 execute store result storage kbt:general_practice settings.floor int 1 run scoreboard players get #floor kbt.settings
@@ -32,3 +33,5 @@ execute store result storage kbt:general_practice settings.custom_stables int 1 
 execute store result storage kbt:general_practice settings.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings
 execute store result storage kbt:general_practice settings.housing_lava int 1 run scoreboard players get #housing_lava kbt.settings
 execute store result storage kbt:general_practice settings.housing_center int 1 run scoreboard players get #housing_center kbt.settings
+execute store result storage kbt:general_practice settings.ranked_loot int 1 run scoreboard players get #ranked_loot kbt.settings
+execute store result storage kbt:general_practice settings.saturation int 1 run scoreboard players get #saturation kbt.settings

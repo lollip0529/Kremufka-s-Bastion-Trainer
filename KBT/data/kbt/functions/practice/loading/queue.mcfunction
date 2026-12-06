@@ -1,4 +1,5 @@
 scoreboard players set #gp_loading kbt.settings 1
+execute if score #rp_warp_wait kbt.settings matches 1 run function kbt:fake_warp/cancel
 scoreboard players set #gp_load_ticks kbt.settings 0
 scoreboard players set #gp_load_clock kbt.settings 3
 scoreboard players set #gp_load_seen kbt.settings -1

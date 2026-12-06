@@ -5,6 +5,9 @@ execute as @a[scores={kbt.creator=1,kbt.rc_menu=135}] run function kbt:routes/cr
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=136}] run function kbt:routes/creator/gold/select
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=137}] at @s run function kbt:routes/creator/layout_check/open
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=133}] at @s run function kbt:routes/creator/generation/open
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=144}] run function kbt:routes/creator/ranks/open
+execute as @a[scores={kbt.creator=1,kbt.rc_rank=1..}] run function kbt:routes/creator/ranks/input
+execute as @a[scores={kbt.creator=1,kbt.rc_time=0..}] run function kbt:routes/creator/ranks/time
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=143}] at @s run function kbt:routes/creator/chunkborders/start
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=134}] run function kbt:routes/creator/phase_copy/start
 execute as @a[scores={kbt.creator=1,kbt.rc_menu=139..140}] run function kbt:routes/creator/phases/request

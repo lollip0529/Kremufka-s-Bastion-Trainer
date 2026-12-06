@@ -3,6 +3,9 @@ function kbt:movement/playlist/cancel
 data modify storage kbt:movement_playlist session set value {active:1b,bastion:0,current_id:0,completed:0,round:0,remaining:[],pool:[]}
 data modify storage kbt:movement_playlist session.pool set from storage kbt:movement_playlist pool
 execute store result storage kbt:movement_playlist session.bastion int 1 run scoreboard players get #mv_bastion kbt.settings
+data remove storage kbt:movement_playlists display_id
+scoreboard players operation #mpl_stats_choice kbt.settings = #mv_choice kbt.settings
+scoreboard players set #mv_pb_view kbt.settings -1
 scoreboard players set #mv_playlist kbt.settings 1
 scoreboard players set #mv_total kbt.settings 0
 scoreboard players set #mv_clock_started kbt.settings 0

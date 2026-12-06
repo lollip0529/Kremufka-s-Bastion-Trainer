@@ -15,6 +15,6 @@ execute if data storage kbt:route_setup chosen.t_wall store result score #t_wall
 scoreboard players set #bridge_lava kbt.settings 0
 execute if data storage kbt:route_setup chosen.bridge_lava store result score #bridge_lava kbt.settings run data get storage kbt:route_setup chosen.bridge_lava
 scoreboard players set #housing_lava kbt.settings 0
-execute if data storage kbt:route_setup chosen{housing_lava:1} run scoreboard players set #housing_lava kbt.settings 1
+execute if data storage kbt:route_setup chosen.housing_lava store result score #housing_lava kbt.settings run data get storage kbt:route_setup chosen.housing_lava
 scoreboard players set #housing_center kbt.settings 0
 execute if data storage kbt:route_setup chosen.housing_center store result score #housing_center kbt.settings run data get storage kbt:route_setup chosen.housing_center

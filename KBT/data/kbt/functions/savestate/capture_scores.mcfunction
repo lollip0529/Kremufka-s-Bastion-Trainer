@@ -21,6 +21,7 @@ execute if score #rp_gold_group kbt.settings = #rp_gold_group kbt.settings store
 execute if score #rp_particle kbt.settings = #rp_particle kbt.settings store result storage kbt:savestate draft.scores.rp_particle int 1 run scoreboard players get #rp_particle kbt.settings
 execute if score #rp_mob_policy kbt.settings = #rp_mob_policy kbt.settings store result storage kbt:savestate draft.scores.rp_mob_policy int 1 run scoreboard players get #rp_mob_policy kbt.settings
 execute if score #rp_run_mode kbt.settings = #rp_run_mode kbt.settings store result storage kbt:savestate draft.scores.rp_run_mode int 1 run scoreboard players get #rp_run_mode kbt.settings
+execute if score #rp_run_warp kbt.settings matches 0..3 store result storage kbt:savestate draft.scores.rp_run_warp int 1 run scoreboard players get #rp_run_warp kbt.settings
 execute if score #rp_run_piglins kbt.settings = #rp_run_piglins kbt.settings store result storage kbt:savestate draft.scores.rp_run_piglins int 1 run scoreboard players get #rp_run_piglins kbt.settings
 execute if score #rp_run_hoglins kbt.settings = #rp_run_hoglins kbt.settings store result storage kbt:savestate draft.scores.rp_run_hoglins int 1 run scoreboard players get #rp_run_hoglins kbt.settings
 execute if score #rp_piglin_toggled kbt.settings = #rp_piglin_toggled kbt.settings store result storage kbt:savestate draft.scores.rp_piglin_toggled int 1 run scoreboard players get #rp_piglin_toggled kbt.settings

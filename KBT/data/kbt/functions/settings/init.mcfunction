@@ -11,6 +11,11 @@ scoreboard objectives add kbt.hspawn dummy
 scoreboard objectives add kbt.sspawn dummy
 scoreboard objectives add kbt.debug dummy
 scoreboard objectives add kbt.natural dummy
+scoreboard objectives add kbt.ranked dummy
+scoreboard objectives add kbt.saturation dummy
+scoreboard objectives add kbt.sat_menu dummy
+execute unless score #ranked_loot kbt.settings matches 0..1 run scoreboard players set #ranked_loot kbt.settings 1
+execute unless score #saturation kbt.settings matches 0..20 run scoreboard players set #saturation kbt.settings 5
 scoreboard objectives add kbt.origin dummy
 scoreboard objectives add kbt.page dummy
 scoreboard objectives add kbt.gp_layout dummy
@@ -70,6 +75,6 @@ scoreboard objectives add kbt.blava dummy
 scoreboard objectives add kbt.hlava dummy
 scoreboard objectives add kbt.hcenter dummy
 execute unless score #housing_center kbt.settings matches 0..3 run scoreboard players set #housing_center kbt.settings 0
-execute unless score #housing_lava kbt.settings matches 0..1 run scoreboard players set #housing_lava kbt.settings 0
+execute unless score #housing_lava kbt.settings matches 0..2 run scoreboard players set #housing_lava kbt.settings 0
 execute unless score #arena_housing_lava kbt.settings matches 0..1 run scoreboard players set #arena_housing_lava kbt.settings 0
 execute unless score #bridge_lava kbt.settings matches 0..1 run scoreboard players set #bridge_lava kbt.settings 0

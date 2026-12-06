@@ -1,6 +1,10 @@
 scoreboard players set @a kbt.rc_use 0
 scoreboard players set @a kbt.rc_carrot 0
 scoreboard players set @a kbt.rc_menu 0
+scoreboard players set @a kbt.rc_rank 0
+scoreboard players set @a kbt.rc_time -1
+scoreboard players enable @a kbt.rc_rank
+scoreboard players enable @a kbt.rc_time
 scoreboard players set @a kbt.rc_head 0
 scoreboard players enable @a kbt.rc_head
 scoreboard players set @a kbt.rc_tab 0

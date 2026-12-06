@@ -2,6 +2,8 @@ data modify storage kbt:route_rank view set value {phase:1,count:0,sum_ticks:0,a
 scoreboard players set #rank_phase kbt.settings 1
 scoreboard players set #rank_count kbt.settings 0
 scoreboard players set #rank_sum kbt.settings 0
+scoreboard players set #rank_average_cs kbt.settings 0
+scoreboard players set #rank_5 kbt.settings 5
 scoreboard players set #rank_found kbt.settings 0
 data modify storage kbt:route_rank stages set value []
 execute if data storage kbt:route_browser selected.stages run data modify storage kbt:route_rank stages set from storage kbt:route_browser selected.stages
@@ -9,6 +11,7 @@ execute if data storage kbt:route_rank stages[0] run function kbt:route_browser/
 execute store result storage kbt:route_rank view.phase int 1 run scoreboard players get #rank_phase kbt.settings
 data modify storage kbt:route_identity input set from storage kbt:route_browser selected
 function kbt:routes/identity/build
+execute unless data storage kbt:route_browser selected{mode:"movement"} if score #fake_warp kbt.settings matches 1..3 store result storage kbt:route_identity value.fake_warp_mode int 1 run scoreboard players get #fake_warp kbt.settings
 data modify storage kbt:route_rank key set value {route_id:0,phase:1,piglins:0,hoglins:0,mode:0,definition:{}}
 scoreboard players set #rank_mode kbt.settings 0
 execute store result storage kbt:route_rank key.mode int 1 run scoreboard players get #rank_mode kbt.settings
@@ -27,6 +30,9 @@ execute if data storage kbt:route_rank samples[0] run function kbt:route_browser
 execute store result storage kbt:route_rank view.count int 1 run scoreboard players get #rank_count kbt.settings
 execute store result storage kbt:route_rank view.sum_ticks int 1 run scoreboard players get #rank_sum kbt.settings
 execute if score #rank_count kbt.settings matches 1..10 run function kbt:route_browser/catalog/rank/average
+data modify storage kbt:route_rank thresholds set value {}
+execute if data storage kbt:route_browser selected.rank_thresholds run data modify storage kbt:route_rank thresholds set from storage kbt:route_browser selected.rank_thresholds
+function kbt:route_browser/catalog/rank/classify
 data remove storage kbt:route_rank stages
 data remove storage kbt:route_rank stage
 data remove storage kbt:route_rank queue

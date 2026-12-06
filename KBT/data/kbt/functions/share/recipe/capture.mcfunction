@@ -33,5 +33,5 @@ execute if data storage kbt:share arena{t_center:-1} run data modify storage kbt
 execute store result storage kbt:share arena.t_spawner int 1 run scoreboard players get #t_spawner kbt.settings
 execute store result storage kbt:share arena.t_wall int 1 run scoreboard players get #t_wall kbt.settings
 execute store result storage kbt:share arena.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings
-execute if data storage kbt:share arena{bastion:2} if score #housing_lava kbt.settings matches 1 run data modify storage kbt:share arena.housing_lava set value 1
+execute if data storage kbt:share arena{bastion:2} if score #run_housing_lava kbt.settings matches 1 run data modify storage kbt:share arena.housing_lava set value 1
 execute if data storage kbt:share arena{bastion:2} if score #housing_center kbt.settings matches 1..3 store result storage kbt:share arena.housing_center int 1 run scoreboard players get #housing_center kbt.settings

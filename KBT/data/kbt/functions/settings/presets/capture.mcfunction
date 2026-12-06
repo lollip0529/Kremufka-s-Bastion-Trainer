@@ -1,4 +1,5 @@
 execute store result storage kbt:presets selected.settings.bastion int 1 run scoreboard players get #gp_bastion kbt.settings
+execute store result storage kbt:presets selected.settings.fake_warp int 1 run scoreboard players get #fake_warp kbt.settings
 execute store result storage kbt:presets selected.settings.gold int 1 run scoreboard players get #gold kbt.settings
 execute store result storage kbt:presets selected.settings.floor int 1 run scoreboard players get #floor kbt.settings
 execute store result storage kbt:presets selected.settings.hoglins int 1 run scoreboard players get #hoglins kbt.settings

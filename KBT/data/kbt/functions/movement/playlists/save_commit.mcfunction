@@ -2,6 +2,10 @@ data modify storage kbt:movement_playlists runtime.write set value {id:0,name:""
 execute store result storage kbt:movement_playlists runtime.write.id int 1 run scoreboard players get #mpl_save_id kbt.settings
 data modify storage kbt:movement_playlists runtime.write.name set from storage kbt:movement_playlists draft.name
 data modify storage kbt:movement_playlists runtime.write.trial_ids set from storage kbt:movement_playlists runtime.checked_ids
+execute if data storage kbt:movement_playlists draft.rank_thresholds run data modify storage kbt:movement_playlists runtime.write.rank_thresholds set from storage kbt:movement_playlists draft.rank_thresholds
+execute store result storage kbt:movement_playlists display_id int 1 run scoreboard players get #mpl_save_id kbt.settings
+scoreboard players operation #mpl_stats_choice kbt.settings = #mv_choice kbt.settings
+scoreboard players set #mv_pb_view kbt.settings -1
 data modify storage kbt:movement_playlists runtime.saved_queue set from storage kbt:movement_playlists records
 data modify storage kbt:movement_playlists runtime.result set value []
 scoreboard players set #mpl_save_inserted kbt.settings 0

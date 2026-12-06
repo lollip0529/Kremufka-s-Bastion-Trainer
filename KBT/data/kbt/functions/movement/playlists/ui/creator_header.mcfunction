@@ -1,4 +1,5 @@
 function kbt:movement/playlists/ui/filters
+tellraw @s {"text":"[Rank Thresholds]","color":"red","clickEvent":{"action":"run_command","value":"/trigger kbt.mpl_action set 9"}}
 execute if data storage kbt:movement_playlists draft.id run tellraw @s [{"text":"Editing playlist #","color":"gray"},{"nbt":"draft.id","storage":"kbt:movement_playlists","color":"gold"}]
 execute unless data storage kbt:movement_playlists draft.id run tellraw @s {"text":"New playlist","color":"gold"}
 tellraw @s [{"text":"Name: ","color":"gray"},{"nbt":"draft.name","storage":"kbt:movement_playlists","color":"aqua"},{"text":" [Name] ","color":"gold","clickEvent":{"action":"run_command","value":"/trigger kbt.mpl_action set 3"}},{"text":"[Apply Name]","color":"green","clickEvent":{"action":"run_command","value":"/trigger kbt.mpl_action set 4"}}]

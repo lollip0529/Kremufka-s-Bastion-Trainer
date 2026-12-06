@@ -1,4 +1,5 @@
 schedule clear kbt:practice/generate
+function kbt:fake_warp/cancel
 schedule clear kbt:practice/loading/tick
 title @a[tag=kbt.gp_loading] actionbar {"text":""}
 execute unless score #rp_job kbt.settings matches 1.. unless score #rc_generating kbt.settings matches 1 unless score #cs_job kbt.settings matches 1..2 as @a[tag=kbt.gp_loading,gamemode=spectator] run function kbt:practice/loading/restore_mode

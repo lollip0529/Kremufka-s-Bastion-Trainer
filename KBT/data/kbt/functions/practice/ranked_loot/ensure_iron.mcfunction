@@ -1,0 +1,2 @@
+execute as @e[type=minecraft:area_effect_cloud,tag=kbt.ranked_chest,tag=!kbt.rl_stable,tag=!kbt.rl_locked,sort=random,limit=1] at @s positioned ~ ~1 ~ run function kbt:practice/ranked_loot/start_iron
+execute if score total_iron kbt.settings matches ..26 if entity @e[type=minecraft:area_effect_cloud,tag=kbt.ranked_chest,tag=!kbt.rl_stable,tag=!kbt.rl_locked] run function kbt:practice/ranked_loot/ensure_iron

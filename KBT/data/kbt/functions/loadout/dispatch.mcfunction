@@ -6,5 +6,8 @@ execute if score @s kbt.loadout matches 5 run function kbt:loadout/choose/2
 execute if score @s kbt.loadout matches 6 run function kbt:loadout/choose/3
 execute if score @s kbt.loadout matches 7 run function kbt:loadout/save
 execute if score @s kbt.loadout matches 8 run function kbt:loadout/menu
+execute if score @s kbt.loadout matches 9 run scoreboard players set #reverse_pickaxe kbt.settings 0
+execute if score @s kbt.loadout matches 10 run scoreboard players set #reverse_pickaxe kbt.settings 1
+execute if score @s kbt.loadout matches 9..10 run function kbt:loadout/menu
 scoreboard players set @s kbt.loadout 0
 scoreboard players enable @s kbt.loadout

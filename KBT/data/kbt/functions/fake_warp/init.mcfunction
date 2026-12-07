@@ -4,6 +4,8 @@ scoreboard objectives add kbt.fw_parent dummy
 scoreboard objectives add kbt.fw_g dummy
 scoreboard objectives add kbt.fw_h dummy
 scoreboard objectives add kbt.fw_f dummy
+scoreboard objectives add kbt.fw_cum_t dummy
+scoreboard objectives add kbt.fw_haz dummy
 scoreboard objectives add kbt.fw_ai dummy
 scoreboard objectives add kbt.fw_grav dummy
 scoreboard objectives add kbt.fw_inv dummy

@@ -1,0 +1,3 @@
+scoreboard players set #fw_stand_ok kbt.settings 0
+execute if block ~0 ~0 ~0 #kbt:fake_warp/passable if block ~0 ~0 ~-1 #kbt:fake_warp/passable if block ~-1 ~0 ~0 #kbt:fake_warp/passable if block ~-1 ~0 ~-1 #kbt:fake_warp/passable if block ~0 ~1 ~0 #kbt:fake_warp/passable if block ~0 ~1 ~-1 #kbt:fake_warp/passable if block ~-1 ~1 ~0 #kbt:fake_warp/passable if block ~-1 ~1 ~-1 #kbt:fake_warp/passable run scoreboard players set #fw_stand_ok kbt.settings 1
+execute if score #fw_stand_ok kbt.settings matches 1 unless block ~0 ~-1 ~0 #kbt:fake_warp/support unless block ~0 ~-1 ~-1 #kbt:fake_warp/support unless block ~-1 ~-1 ~0 #kbt:fake_warp/support unless block ~-1 ~-1 ~-1 #kbt:fake_warp/support run scoreboard players set #fw_stand_ok kbt.settings 0

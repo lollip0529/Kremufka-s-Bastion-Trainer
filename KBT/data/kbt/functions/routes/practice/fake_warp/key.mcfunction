@@ -1,4 +1,4 @@
-data modify storage kbt:route_warp key set value {route_id:0,phase:1,warp:0,piglins:0,hoglins:0,definition:{}}
+data modify storage kbt:route_warp key set value {v:2,route_id:0,phase:1,warp:0,piglins:0,hoglins:0,definition:{}}
 data modify storage kbt:route_warp key.route_id set from storage kbt:route_practice route.id
 execute store result storage kbt:route_warp key.warp int 1 run scoreboard players get #rp_run_warp kbt.settings
 execute store result storage kbt:route_warp key.piglins int 1 run scoreboard players get #rp_run_piglins kbt.settings

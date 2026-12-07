@@ -1,0 +1,1 @@
+execute in minecraft:the_end as @e[type=minecraft:armor_stand,tag=kbt.fw_node,distance=..4] if score @s kbt.fw_id = #fw_trace_id kbt.settings at @s in minecraft:the_nether run function kbt:fake_warp/backtrack_step

@@ -1,7 +1,5 @@
 scoreboard players set #fw_best kbt.settings 2147483647
-scoreboard players set #fw_best_h kbt.settings 2147483647
-scoreboard players operation #fw_best kbt.settings < @e[tag=kbt.fw_open] kbt.fw_f
-execute as @e[tag=kbt.fw_open] if score @s kbt.fw_f = #fw_best kbt.settings run scoreboard players operation #fw_best_h kbt.settings < @s kbt.fw_h
-tag @e[tag=kbt.fw_selected] remove kbt.fw_selected
-execute as @e[tag=kbt.fw_open] if score @s kbt.fw_f = #fw_best kbt.settings if score @s kbt.fw_h = #fw_best_h kbt.settings run tag @s add kbt.fw_selected
-execute as @e[tag=kbt.fw_selected,limit=1] at @s run function kbt:fake_warp/expand
+scoreboard players operation #fw_best kbt.settings < @e[type=minecraft:armor_stand,tag=kbt.fw_open,distance=..16] kbt.fw_f
+scoreboard players set #fw_popped kbt.settings 0
+execute as @e[type=minecraft:armor_stand,tag=kbt.fw_open,distance=..16] if score @s kbt.fw_f = #fw_best kbt.settings if score #fw_popped kbt.settings matches 0 at @s in minecraft:the_nether run function kbt:fake_warp/expand
+execute if score #fw_popped kbt.settings matches 0 run function kbt:fake_warp/search_end

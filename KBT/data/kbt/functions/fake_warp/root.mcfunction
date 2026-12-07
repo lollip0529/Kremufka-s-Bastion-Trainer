@@ -1,9 +1,31 @@
-execute store result score #fw_gx kbt.settings run data get entity @e[tag=kbt.fw_goal,limit=1] Pos[0]
-execute store result score #fw_gy kbt.settings run data get entity @e[tag=kbt.fw_goal,limit=1] Pos[1]
-execute store result score #fw_gz kbt.settings run data get entity @e[tag=kbt.fw_goal,limit=1] Pos[2]
-scoreboard players set #fw_serial kbt.settings 0
+execute if score #fw_mob_kind kbt.settings matches 0..1 run function kbt:fake_warp/hazard_check_1x1
+execute if score #fw_mob_kind kbt.settings matches 2 run function kbt:fake_warp/hazard_check_2x2
+scoreboard players operation #fw_cur_haz kbt.settings = #fw_haz kbt.settings
+scoreboard players set #fw_lo_x kbt.settings 936
+execute if score #fw_mob_kind kbt.settings matches 2 run scoreboard players set #fw_lo_x kbt.settings 937
+scoreboard players operation #fw_lo_z kbt.settings = #fw_lo_x kbt.settings
+scoreboard players operation #fw_lo_x kbt.settings -= #fw_gx kbt.settings
+scoreboard players set #fw_hi_x kbt.settings 1063
+scoreboard players operation #fw_hi_x kbt.settings -= #fw_gx kbt.settings
+scoreboard players set #fw_lo_y kbt.settings 129
+scoreboard players operation #fw_lo_y kbt.settings -= #fw_gy kbt.settings
+scoreboard players set #fw_hi_y kbt.settings 253
+scoreboard players operation #fw_hi_y kbt.settings -= #fw_gy kbt.settings
+scoreboard players operation #fw_lo_z kbt.settings -= #fw_gz kbt.settings
+scoreboard players set #fw_hi_z kbt.settings 1063
+scoreboard players operation #fw_hi_z kbt.settings -= #fw_gz kbt.settings
+scoreboard players set #fw_serial kbt.settings -1
 scoreboard players set #fw_parent kbt.settings -1
-scoreboard players set #fw_cost kbt.settings 0
-function kbt:fake_warp/new_node
-scoreboard players set #fw_expanded kbt.settings 0
-scoreboard players set #fw_state kbt.settings 2
+scoreboard players set #fw_step_g kbt.settings 0
+scoreboard players set #fw_parent_cum_t kbt.settings 0
+scoreboard players set #fw_cand_step_t kbt.settings 0
+scoreboard players operation #fw_nx kbt.settings = #fw_sx kbt.settings
+scoreboard players operation #fw_nx kbt.settings -= #fw_gx kbt.settings
+scoreboard players operation #fw_ny kbt.settings = #fw_sy kbt.settings
+scoreboard players operation #fw_ny kbt.settings -= #fw_gy kbt.settings
+scoreboard players operation #fw_nz kbt.settings = #fw_sz kbt.settings
+scoreboard players operation #fw_nz kbt.settings -= #fw_gz kbt.settings
+scoreboard players set #fw_closest_id kbt.settings 0
+scoreboard players set #fw_is_flat_or_drop kbt.settings 0
+function kbt:fake_warp/candidate_accept
+execute in minecraft:the_end as @e[type=minecraft:armor_stand,tag=kbt.fw_node,distance=..0.05,limit=1] run function kbt:fake_warp/root_finish

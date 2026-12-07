@@ -1,4 +1,2 @@
-data modify storage kbt:fake_warp path set value []
-scoreboard players operation #fw_trace_id kbt.settings = @s kbt.fw_id
-function kbt:fake_warp/trace
-scoreboard players set #fw_state kbt.settings 3
+execute if score @s kbt.fw_id matches 1.. run function kbt:fake_warp/finish_walk
+execute if score @s kbt.fw_id matches 0 run function kbt:fake_warp/solve_zero

@@ -1,3 +1,5 @@
+scoreboard players set #fw_ready kbt.settings 0
+execute in minecraft:the_end run forceload add 936 936 1063 1063
 scoreboard players set #fw_active kbt.settings 1
 scoreboard players set #fw_state kbt.settings 0
 scoreboard players set #fw_clock kbt.settings 0
@@ -13,13 +15,17 @@ execute if score #fw_context kbt.settings matches 1 if data storage kbt:route_pr
 scoreboard players set #fw_mod kbt.settings 65536
 scoreboard players set #fw_mul kbt.settings 25173
 scoreboard players set #fw_add kbt.settings 13849
+scoreboard players set #fw_shift kbt.settings 16
 scoreboard players set #fw_neg kbt.settings -1
-scoreboard players set #fw_ten kbt.settings 10
+scoreboard players set #fw_six kbt.settings 6
+scoreboard players set #fw_four kbt.settings 4
+scoreboard players set #fw_two kbt.settings 2
+scoreboard players set #fw_c_h kbt.settings 12289
 scoreboard players operation #fw_rng kbt.settings %= #fw_mod kbt.settings
 execute if score #fw_rng kbt.settings matches ..-1 run scoreboard players operation #fw_rng kbt.settings += #fw_mod kbt.settings
 data modify storage kbt:fake_warp results set value []
-execute as @e[type=minecraft:piglin,tag=bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:fake_warp/freeze
-summon minecraft:armor_stand 1000 200 1000 {Tags:["kbt.fw_helper","kbt.fw_goal"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b}
-summon minecraft:armor_stand 1000 200 1000 {Tags:["kbt.fw_helper","kbt.fw_cursor"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b}
+execute as @e[type=#kbt:fake_warp/mobs,tag=bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:fake_warp/freeze
 execute if score #fw_total kbt.settings matches 0 run function kbt:fake_warp/finish
 execute if score #fw_active kbt.settings matches 1 run schedule function kbt:fake_warp/tick 1t replace
+execute if score #fw_active kbt.settings matches 1 run schedule function kbt:fake_warp/tick_2 1t replace
+execute if score #fw_active kbt.settings matches 1 run schedule function kbt:fake_warp/tick_3 1t replace

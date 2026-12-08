@@ -1,4 +1,3 @@
-# Exported 1.16.1 layout tile. Includes air and block-entity NBT, excludes mobs.
 execute store success score #rp_copy kbt.settings run fill 936 128 984 951 255 999 minecraft:air replace
 fill 936 128 984 951 128 984 minecraft:netherrack replace
 fill 936 128 985 951 128 985 minecraft:netherrack replace

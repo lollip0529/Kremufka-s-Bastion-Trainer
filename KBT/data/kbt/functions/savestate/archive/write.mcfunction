@@ -7,7 +7,7 @@ function kbt:savestate/clear_helper_drops
 function kbt:savestate/rules_end
 setblock ~-4 ~ ~ minecraft:bedrock
 function kbt:savestate/library/commit
-tellraw @a[tag=kbt.ss_archive_user] [{"text":"Savestate saved. ","color":"green"},{"text":"Shift + drop any axe to restore, or use Save Start in the lobby.","color":"gray"}]
+tellraw @a[tag=kbt.ss_archive_user] [{"text":"Savestate saved. ","color":"green"},{"text":"Shift + drop your selected savestate tool to restore, or use Save Start in the lobby.","color":"gray"}]
 execute as @a[tag=kbt.ss_archive_user] at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.5 1.5
 function kbt:savestate/archive/unload
 function kbt:savestate/archive/finish

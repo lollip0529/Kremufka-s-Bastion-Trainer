@@ -4,3 +4,9 @@ scoreboard players set @a kbt.sa_iron 0
 scoreboard players set @a kbt.sa_gold 0
 scoreboard players set @a kbt.sa_diamond 0
 scoreboard players set @a kbt.sa_nether 0
+scoreboard players set @a kbt.sh_wood 0
+scoreboard players set @a kbt.sh_stone 0
+scoreboard players set @a kbt.sh_iron 0
+scoreboard players set @a kbt.sh_gold 0
+scoreboard players set @a kbt.sh_diamond 0
+scoreboard players set @a kbt.sh_nether 0

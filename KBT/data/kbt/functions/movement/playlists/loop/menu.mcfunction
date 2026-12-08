@@ -1,0 +1,3 @@
+scoreboard players enable @s kbt.rp_action
+execute if score #mpl_loop kbt.settings matches 1 run tellraw @s {"text":"[Loop: ON]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/trigger kbt.rp_action set 8"},"hoverEvent":{"action":"show_text","contents":{"text":"Click to stop repeating this playlist after completion"}}}
+execute unless score #mpl_loop kbt.settings matches 1 run tellraw @s {"text":"[Loop: OFF]","color":"yellow","bold":true,"clickEvent":{"action":"run_command","value":"/trigger kbt.rp_action set 8"},"hoverEvent":{"action":"show_text","contents":{"text":"Click to repeat the whole playlist after completion"}}}

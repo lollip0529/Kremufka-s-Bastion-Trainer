@@ -18,6 +18,7 @@ execute as @a[scores={kbt.rp_action=3}] at @s run function kbt:routes/practice/p
 execute as @a[scores={kbt.rp_action=4}] run function kbt:routes/practice/phase/stats/show
 execute as @a[scores={kbt.rp_action=5..6}] at @s run function kbt:routes/practice/phase/navigation/request
 execute as @a[scores={kbt.rp_action=7}] at @s run function kbt:movement/specific/loop/toggle
+execute as @a[scores={kbt.rp_action=8}] at @s run function kbt:movement/playlists/loop/toggle
 execute if score #rp_job kbt.settings matches 1.. in minecraft:the_nether run function kbt:routes/practice/job/tick
 execute if score #rp_active kbt.settings matches 1 if score #rp_mob_policy kbt.settings matches 1 in minecraft:the_nether run function kbt:routes/practice/mobs/policy/enforce
 execute if score #rp_active kbt.settings matches 1 in minecraft:the_nether run function kbt:routes/practice/progress/tick

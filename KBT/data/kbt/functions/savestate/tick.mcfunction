@@ -5,10 +5,17 @@ execute in minecraft:the_nether unless score #ss_wait kbt.settings matches 1 if 
 execute in minecraft:the_nether if score #ss_player_job kbt.settings matches 1 as @a[tag=kbt.ss_player_job] at @s run function kbt:savestate/player/fire/tick
 execute in minecraft:the_nether unless score #ss_player_job kbt.settings matches 1 if score #ss_has_cell kbt.settings matches 1 run function kbt:savestate/check_cell
 execute as @a[tag=kbt.ss_waiting,tag=!kbt.ss_player_job,tag=!kbt.ss_health_job] at @s run function kbt:savestate/wait
-execute as @a[scores={kbt.sa_wood=1..}] at @s run function kbt:savestate/input
-execute as @a[scores={kbt.sa_stone=1..}] at @s run function kbt:savestate/input
-execute as @a[scores={kbt.sa_iron=1..}] at @s run function kbt:savestate/input
-execute as @a[scores={kbt.sa_gold=1..}] at @s run function kbt:savestate/input
-execute as @a[scores={kbt.sa_diamond=1..}] at @s run function kbt:savestate/input
-execute as @a[scores={kbt.sa_nether=1..}] at @s run function kbt:savestate/input
+execute unless score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sa_wood=1..}] at @s run function kbt:savestate/input
+execute if score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sh_wood=1..}] at @s run function kbt:savestate/input
+execute unless score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sa_stone=1..}] at @s run function kbt:savestate/input
+execute if score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sh_stone=1..}] at @s run function kbt:savestate/input
+execute unless score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sa_iron=1..}] at @s run function kbt:savestate/input
+execute if score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sh_iron=1..}] at @s run function kbt:savestate/input
+execute unless score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sa_gold=1..}] at @s run function kbt:savestate/input
+execute if score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sh_gold=1..}] at @s run function kbt:savestate/input
+execute unless score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sa_diamond=1..}] at @s run function kbt:savestate/input
+execute if score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sh_diamond=1..}] at @s run function kbt:savestate/input
+execute unless score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sa_nether=1..}] at @s run function kbt:savestate/input
+execute if score #savestate_tool kbt.settings matches 1 as @a[scores={kbt.sh_nether=1..}] at @s run function kbt:savestate/input
 function kbt:savestate/library/tick
+function kbt:savestate/reset_drops

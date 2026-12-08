@@ -7,6 +7,9 @@ scoreboard objectives add kbt.rp_ptimes dummy
 scoreboard objectives add kbt.rp_layout dummy
 scoreboard objectives add kbt.rp_page dummy
 scoreboard objectives add kbt.rp_view dummy
+scoreboard objectives add kbt.rp_hint dummy
+scoreboard objectives add kbt.rp_hview dummy
+execute unless score #rp_highlights kbt.settings matches 0..5 run scoreboard players set #rp_highlights kbt.settings 0
 scoreboard objectives add kbt.rp_sound dummy
 scoreboard objectives add kbt.rp_msgsnd dummy
 execute unless score #rp_message_sound kbt.settings matches 0..1 run scoreboard players set #rp_message_sound kbt.settings 1

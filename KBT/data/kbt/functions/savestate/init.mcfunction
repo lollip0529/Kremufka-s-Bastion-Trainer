@@ -1,3 +1,9 @@
+scoreboard objectives add kbt.sh_wood minecraft.dropped:minecraft.wooden_shovel
+scoreboard objectives add kbt.sh_stone minecraft.dropped:minecraft.stone_shovel
+scoreboard objectives add kbt.sh_iron minecraft.dropped:minecraft.iron_shovel
+scoreboard objectives add kbt.sh_gold minecraft.dropped:minecraft.golden_shovel
+scoreboard objectives add kbt.sh_diamond minecraft.dropped:minecraft.diamond_shovel
+scoreboard objectives add kbt.sh_nether minecraft.dropped:minecraft.netherite_shovel
 scoreboard objectives add kbt.sa_wood minecraft.dropped:minecraft.wooden_axe
 scoreboard objectives add kbt.sa_stone minecraft.dropped:minecraft.stone_axe
 scoreboard objectives add kbt.sa_iron minecraft.dropped:minecraft.iron_axe

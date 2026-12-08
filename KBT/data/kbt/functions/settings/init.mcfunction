@@ -1,5 +1,7 @@
 scoreboard objectives add kbt.settings dummy
 scoreboard objectives add kbt.click_ui dummy
+scoreboard objectives add kbt.open_chest minecraft.custom:minecraft.open_chest
+scoreboard players set @a kbt.open_chest 0
 scoreboard objectives add kbt.menu dummy
 scoreboard objectives add kbt.gold dummy
 scoreboard objectives add kbt.floor dummy

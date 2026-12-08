@@ -31,3 +31,4 @@ function kbt:routes/practice/phase/capture
 function kbt:routes/practice/stage/begin
 execute if score #rp_active kbt.settings matches 1 run function kbt:routes/practice/hooks/start
 execute if score #rp_active kbt.settings matches 1 if entity @s[tag=kbt.sj_practice] run function kbt:movement/specific/loop/menu
+execute if score #rp_active kbt.settings matches 1 if score #mv_playlist kbt.settings matches 1 if data storage kbt:movement_playlist session{kind:"saved"} run function kbt:movement/playlists/loop/menu

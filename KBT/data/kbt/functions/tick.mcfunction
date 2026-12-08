@@ -1,6 +1,7 @@
 scoreboard players add #ui_clock kbt.settings 1
 execute if score #ui_clock kbt.settings matches 10.. run scoreboard players set #ui_clock kbt.settings 0
 function kbt:practice/respawn/tick
+function kbt:settings/open/tick
 execute if score #lava_wait kbt.settings matches 1.. run scoreboard players remove #lava_wait kbt.settings 1
 scoreboard players add #kbt_tick2 kbt.settings 1
 execute if score #kbt_tick2 kbt.settings matches 2.. run scoreboard players set #kbt_tick2 kbt.settings 0

@@ -1,0 +1,1 @@
+execute if score #rp_active kbt.settings matches 1 if score #mv_playlist kbt.settings matches 1 unless score #rp_job kbt.settings matches 1.. if entity @s[tag=kbt.mv_playlist,tag=kbt.rp_runner] if data storage kbt:movement_playlist session{kind:"saved"} run function kbt:movement/playlists/loop/change

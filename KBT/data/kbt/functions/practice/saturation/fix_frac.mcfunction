@@ -7,8 +7,9 @@ execute if score #sat_food kbt.settings matches 20 run scoreboard players operat
 scoreboard players set #sat_cost_max kbt.settings 20
 scoreboard players operation #sat_cost_max kbt.settings -= @s kbt.saturation
 execute if score #sat_food kbt.settings matches 20 if score #sat_cost_zero kbt.settings < #sat_cost_max kbt.settings run scoreboard players set #sat_drain_zero kbt.settings 1
-execute if score #sat_drain_zero kbt.settings matches 1 if score #sat_int kbt.settings matches 0 if score @s kbt.saturation matches 0 run function kbt:practice/saturation/hunger_one
-execute if score #sat_drain_zero kbt.settings matches 1 unless score #sat_int kbt.settings matches 0 run effect give @s minecraft:hunger 1 255 true
-execute if score #sat_drain_zero kbt.settings matches 1 if score #sat_int kbt.settings matches 0 unless score @s kbt.saturation matches 0 run effect give @s minecraft:hunger 1 255 true
-execute if score #sat_drain_zero kbt.settings matches 0 run effect clear @s minecraft:hunger
+execute if score #sat_drain_zero kbt.settings matches 1 run effect give @s minecraft:hunger 1 255 true
 execute if score #sat_drain_zero kbt.settings matches 0 run effect give @s minecraft:saturation 1 19 true
+execute if score #sat_drain_zero kbt.settings matches 0 if score @s kbt.saturation matches 20 run effect clear @s minecraft:hunger
+execute if score #sat_drain_zero kbt.settings matches 0 if score @s kbt.saturation matches 20 run scoreboard players set #sat_done_instant kbt.settings 1
+execute if score #sat_drain_zero kbt.settings matches 0 if score @s kbt.saturation matches 20 if entity @s[tag=kbt.sat_pending] run function kbt:practice/saturation/ready
+execute if score #sat_drain_zero kbt.settings matches 0 if score @s kbt.saturation matches ..19 run effect give @s minecraft:hunger 1 255 true

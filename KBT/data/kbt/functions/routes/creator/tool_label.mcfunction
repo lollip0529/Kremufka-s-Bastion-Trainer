@@ -19,3 +19,4 @@ execute if score #rc_tool kbt.settings matches 18 run data modify storage kbt:ro
 execute if score #rc_tool kbt.settings matches 19 run data modify storage kbt:routes draft.tool_name set value "Edit"
 execute if score #rc_tool kbt.settings matches 20 run data modify storage kbt:routes draft.tool_name set value "Move"
 execute if score #rc_tool kbt.settings matches 21 run data modify storage kbt:routes draft.tool_name set value "Throw Gold"
+execute if score #rc_tool kbt.settings matches 23 run data modify storage kbt:routes draft.tool_name set value "Loot Chest"

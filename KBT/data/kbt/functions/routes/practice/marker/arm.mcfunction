@@ -7,3 +7,4 @@ execute if score @s kbt.rp_type matches 7 store result score @s kbt.rp_radius ru
 execute if score @s kbt.rp_type matches 12 store result score @s kbt.rp_radius run data get entity @s ArmorItems[0].tag.element.radius 1000
 execute if score @s kbt.rp_type matches 15 store result score @s kbt.rp_radius run data get entity @s ArmorItems[0].tag.element.radius 1000
 execute if score @s kbt.rp_type matches 17 store result score @s kbt.rp_radius run data get entity @s ArmorItems[0].tag.element.radius 1000
+execute if score @s kbt.rp_type matches 23 run function kbt:routes/practice/loot/arm

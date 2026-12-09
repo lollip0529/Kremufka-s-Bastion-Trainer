@@ -1,0 +1,3 @@
+execute if score #loot_arming kbt.settings matches 1 if entity @e[type=minecraft:armor_stand,tag=kbt.rp_marker,tag=!kbt.loot_new,scores={kbt.rp_type=23,kbt.rp_done=0},distance=..0.1] run scoreboard players set #loot_duplicate kbt.settings 1
+execute unless score #loot_arming kbt.settings matches 1 as @e[type=minecraft:armor_stand,tag=kbt.rp_marker,scores={kbt.rp_type=23,kbt.rp_done=0},distance=..0.1] run function kbt:routes/practice/progress/task_done
+execute unless score #loot_arming kbt.settings matches 1 run tag @e[type=minecraft:armor_stand,tag=kbt.rp_marker,tag=kbt.loot_duplicate,scores={kbt.rp_type=23},distance=..0.1] remove kbt.loot_duplicate

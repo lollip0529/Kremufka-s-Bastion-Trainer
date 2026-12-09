@@ -8,3 +8,4 @@ execute if score @s kbt.rp_type matches 7 run particle minecraft:end_rod ~ ~0.3 
 execute if score @s kbt.rp_type matches 10 run function kbt:routes/practice/preview/optional_place_outline
 execute if score @s kbt.rp_type matches 11 run function kbt:routes/practice/preview/optional_break_outline
 execute if score @s kbt.rp_type matches 21 run function kbt:routes/practice/preview/throw_gold_x
+execute if score @s kbt.rp_type matches 23 run function kbt:routes/practice/preview/chest_outline

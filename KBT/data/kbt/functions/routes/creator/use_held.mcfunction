@@ -16,3 +16,5 @@ execute unless data storage kbt:route_text pending if score #rc_tool kbt.setting
 execute unless data storage kbt:route_text pending if score #rc_tool kbt.settings matches 21 store result storage kbt:routes draft.tool int 1 run scoreboard players get #rc_tool kbt.settings
 execute unless data storage kbt:route_text pending if score #rc_tool kbt.settings matches 21 run function kbt:routes/creator/use
 execute if score #rc_tool kbt.settings matches 22 run function kbt:routes/creator/stages/navigation/use
+execute unless data storage kbt:route_text pending if score #rc_tool kbt.settings matches 23 store result storage kbt:routes draft.tool int 1 run scoreboard players get #rc_tool kbt.settings
+execute unless data storage kbt:route_text pending if score #rc_tool kbt.settings matches 23 run function kbt:routes/creator/use

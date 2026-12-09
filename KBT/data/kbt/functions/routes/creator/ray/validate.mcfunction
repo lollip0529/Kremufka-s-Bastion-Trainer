@@ -1,3 +1,4 @@
+execute if score #rc_tool kbt.settings matches 23 if block ~ ~ ~ #kbt:routes/loot_chests run scoreboard players set #rc_valid kbt.settings 1
 execute if score #rc_tool kbt.settings matches 2..3 if data storage kbt:route_runtime previous if block ~ ~ ~ #kbt:routes/empty run scoreboard players set #rc_valid kbt.settings 1
 execute if score #rc_tool kbt.settings matches 4 run function kbt:routes/creator/blocks/identify
 execute if score #rc_tool kbt.settings matches 4 if data storage kbt:route_runtime element.initial_block run scoreboard players set #rc_valid kbt.settings 1

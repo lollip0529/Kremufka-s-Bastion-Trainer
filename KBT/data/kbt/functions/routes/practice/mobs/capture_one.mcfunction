@@ -8,4 +8,8 @@ data modify storage kbt:route_mobs current.data.IsBaby set from entity @s IsBaby
 data modify storage kbt:route_mobs current.data.CanPickUpLoot set from entity @s CanPickUpLoot
 data modify storage kbt:route_mobs current.data.CustomName set from entity @s CustomName
 data modify storage kbt:route_mobs current.data.CustomNameVisible set from entity @s CustomNameVisible
+execute if entity @s[type=minecraft:piglin] if data entity @s Brain.memories."minecraft:angry_at" run data modify storage kbt:route_mobs current.data.Brain set from entity @s Brain
+execute if entity @s[type=minecraft:piglin] unless data storage kbt:route_mobs current.data.Brain if data entity @s Brain.memories."minecraft:admiring_disabled" run data modify storage kbt:route_mobs current.data.Brain set from entity @s Brain
+execute if entity @s[type=minecraft:piglin] unless data storage kbt:route_mobs current.data.Brain if data entity @s Brain.memories."minecraft:admiring_item" run data modify storage kbt:route_mobs current.data.Brain set from entity @s Brain
+execute if entity @s[type=minecraft:piglin] unless data storage kbt:route_mobs current.data.Brain if data entity @s Brain.memories."minecraft:universal_anger" run data modify storage kbt:route_mobs current.data.Brain set from entity @s Brain
 data modify storage kbt:route_mobs captured append from storage kbt:route_mobs current

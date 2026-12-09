@@ -28,8 +28,8 @@ scoreboard players set #rp_elapsed kbt.settings 0
 scoreboard players set #rp_wait kbt.settings 0
 
 function kbt:routes/practice/job/select_bank
-execute unless data storage kbt:route_practice job_record.layout{mode:"builtin"} run function kbt:routes/practice/job/position
 execute in minecraft:the_nether run forceload add 936 936 1063 1063
+execute unless data storage kbt:route_practice job_record.layout{mode:"builtin"} run function kbt:routes/practice/job/position
 execute unless data storage kbt:route_practice job_record.layout{mode:"builtin"} at @e[type=minecraft:armor_stand,tag=kbt.rp_snapshot,limit=1] run forceload add ~ ~ ~127 ~127
 scoreboard players set #rp_in_place kbt.settings 0
 execute if score #rp_job kbt.settings matches 2 if entity @s[predicate=kbt:in_nether] run scoreboard players set #rp_in_place kbt.settings 1

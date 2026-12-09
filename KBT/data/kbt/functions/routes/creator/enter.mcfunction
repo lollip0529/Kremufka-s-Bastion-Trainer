@@ -16,6 +16,10 @@ execute if entity @s[gamemode=spectator] run scoreboard players set @s kbt.rc_mo
 scoreboard players set @s kbt.creator 1
 scoreboard players set @s kbt.rc_use 0
 scoreboard players set @s kbt.rc_carrot 0
+scoreboard players set @s kbt.rc_chest 0
+scoreboard players set @s kbt.rc_barrel 0
+scoreboard players set @s kbt.rc_trapped 0
+scoreboard players set @s kbt.rc_shulker 0
 scoreboard players set @s kbt.rc_cd 0
 gamemode creative @s
 function kbt:arena/mark_creative_dirty

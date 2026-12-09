@@ -6,3 +6,4 @@ data modify entity @s CustomName set from storage kbt:route_mobs current.data.Cu
 data modify entity @s CustomNameVisible set from storage kbt:route_mobs current.data.CustomNameVisible
 data modify entity @s Rotation set from storage kbt:route_mobs current.data.Rotation
 data modify entity @s Pos set from storage kbt:route_mobs current.data.Pos
+execute if entity @s[type=minecraft:piglin] if data storage kbt:route_mobs current.data.Brain run function kbt:routes/practice/mobs/apply_brain

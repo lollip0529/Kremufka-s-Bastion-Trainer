@@ -8,6 +8,7 @@ execute store result storage kbt:savestate draft.slot int 1 run scoreboard playe
 execute store result storage kbt:savestate draft.difficulty int 1 run difficulty
 execute store result storage kbt:savestate draft.run_type int 1 run scoreboard players get #run_type kbt.settings
 execute store result storage kbt:savestate draft.run_floor int 1 run scoreboard players get #run_floor kbt.settings
+execute if data storage kbt:share arena run data modify storage kbt:savestate draft.recipe set from storage kbt:share arena
 data modify storage kbt:savestate draft.pos set from entity @s Pos
 data modify storage kbt:savestate draft.rotation set from entity @s Rotation
 data modify storage kbt:savestate draft.inventory set from entity @s Inventory

@@ -9,6 +9,6 @@ execute unless block 1005 255 -1007 minecraft:air run scoreboard players set #ss
 execute unless score #rc_loaded kbt.settings matches 1 run scoreboard players set #ss_allowed kbt.settings 0
 execute unless score #arena_ready kbt.settings matches 1 run scoreboard players set #ss_allowed kbt.settings 0
 execute if entity @s[tag=kbt.mv_context] run scoreboard players set #ss_allowed kbt.settings 0
-execute unless score @s kbt.gp_timer matches 1..2 unless entity @s[tag=kbt.rp_runner] run scoreboard players set #ss_allowed kbt.settings 0
+execute unless score @s kbt.gp_timer matches 1..2 unless entity @s[tag=kbt.rp_runner] unless data storage kbt:general_practice scenario run scoreboard players set #ss_allowed kbt.settings 0
 execute if entity @s[tag=kbt.rp_context] unless score #rp_active kbt.settings matches 1 run scoreboard players set #ss_allowed kbt.settings 0
 execute if score #ss_allowed kbt.settings matches 1 unless score #ss_wait kbt.settings matches 1 run function kbt:savestate/control

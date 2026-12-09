@@ -51,13 +51,16 @@ function kbt:routes/creator/points/capture
 data modify storage kbt:route_runtime element.rotation set from storage kbt:savestate current.rotation
 data modify storage kbt:route_runtime element.captured_world_pos set from storage kbt:savestate current.pos
 data modify storage kbt:routes draft.start set from storage kbt:route_runtime element
+data remove storage kbt:routes draft.start_inventory
+execute if data storage kbt:savestate current.inventory[0] run data modify storage kbt:routes draft.start_inventory set from storage kbt:savestate current.inventory
 function kbt:routes/practice/mobs/capture
 data modify storage kbt:routes draft.mobs set from storage kbt:route_mobs captured
 scoreboard players set #rc_mob_total kbt.settings 0
 execute store result score #rc_mob_total kbt.settings run data get storage kbt:route_mobs captured
 scoreboard players set #rc_aggro_total kbt.settings 0
 execute as @e[type=minecraft:piglin,tag=bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127,nbt={Brain:{memories:{"minecraft:angry_at":{}}}}] run scoreboard players add #rc_aggro_total kbt.settings 1
-tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins)","color":"aqua"}]
+execute unless data storage kbt:routes draft.start_inventory[0] run tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins)","color":"aqua"}]
+execute if data storage kbt:routes draft.start_inventory[0] run tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins, ","color":"aqua"},{"text":"start inventory captured","color":"green"},{"text":")","color":"aqua"}]
 data modify storage kbt:route_practice candidate set from storage kbt:routes draft
 execute store result score #rp_id kbt.settings run data get storage kbt:routes draft.id
 scoreboard players set #rp_request kbt.settings 1

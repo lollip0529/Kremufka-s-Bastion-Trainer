@@ -19,6 +19,8 @@ clear @s minecraft:carrot_on_a_stick{kbtRouteWand:1b}
 clear @s minecraft:snowball{kbtRouteControl:1}
 clear @s minecraft:egg{kbtRouteControl:2}
 clear @s minecraft:splash_potion{kbtRouteControl:3}
+execute if score @s kbt.rc_invedit matches 1 run clear @s
+scoreboard players set @s kbt.rc_invedit 0
 scoreboard players set @s kbt.rc_exit 0
 scoreboard players set @s kbt.rc_splash 0
 scoreboard players set @s kbt.creator 0

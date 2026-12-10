@@ -12,6 +12,4 @@ execute if score #sat_pred kbt.settings matches 21.. run scoreboard players set 
 scoreboard players remove #sat_k kbt.settings 1
 function kbt:practice/saturation/give_sat
 execute if score #sat_pred kbt.settings = @s kbt.saturation run effect clear @s minecraft:hunger
-execute if score #sat_pred kbt.settings = @s kbt.saturation run scoreboard players set #sat_done_instant kbt.settings 1
-execute if score #sat_pred kbt.settings = @s kbt.saturation if entity @s[tag=kbt.sat_pending] run function kbt:practice/saturation/ready
 execute if score #sat_pred kbt.settings > @s kbt.saturation run effect give @s minecraft:hunger 1 255 true

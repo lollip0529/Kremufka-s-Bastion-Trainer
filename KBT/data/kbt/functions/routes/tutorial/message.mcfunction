@@ -3,6 +3,7 @@ tellraw @s [{"text":"Blue outline: ","color":"blue"},{"text":"Place a block here
 tellraw @s [{"text":"Red outline: ","color":"red"},{"text":"Break this block (Forced)","color":"white"}]
 tellraw @s [{"text":"Yellow outline: ","color":"yellow"},{"text":"Place a gold block here (Forced)","color":"white"}]
 tellraw @s [{"text":"Yellow X on the ground: ","color":"yellow"},{"text":"Throw a gold ingot here (Forced)","color":"white"}]
+tellraw @s [{"text":"Orange outline: ","color":"#FFA61A"},{"text":"Open this chest (Loot Chest, Forced)","color":"white"}]
 tellraw @s [{"text":"Light blue: ","color":"aqua"},{"text":"Place a block here (Optional)","color":"white"}]
 tellraw @s [{"text":"Light red: ","color":"#FF9E9E"},{"text":"Break this block (Optional)","color":"white"}]
 tellraw @s [{"text":"Green sparkles: ","color":"green"},{"text":"Checkpoint","color":"white"}]

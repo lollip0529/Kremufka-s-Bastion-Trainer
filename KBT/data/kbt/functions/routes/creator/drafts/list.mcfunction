@@ -1,3 +1,4 @@
+scoreboard players set @s kbt.rc_menu 0
 scoreboard players enable @s kbt.rc_menu
 data modify storage kbt:route_runtime draft_choices set value []
 data modify storage kbt:route_runtime draft_slots set value []

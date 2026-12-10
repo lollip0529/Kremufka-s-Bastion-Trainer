@@ -9,6 +9,7 @@ function kbt:routes/creator/naming/clear
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_preview]
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_preview_origin]
 execute in minecraft:the_nether run kill @e[type=minecraft:armor_stand,tag=kbt.rc_ray]
+execute in minecraft:the_nether run kill @e[type=minecraft:item,tag=kbt.rp_saved_item,x=936,y=128,z=936,dx=127,dy=127,dz=127]
 data remove storage kbt:route_runtime preview_queue
 data remove storage kbt:routes editor.pending
 scoreboard players set #rc_confirm kbt.settings 0

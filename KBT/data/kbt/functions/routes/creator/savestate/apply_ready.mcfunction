@@ -18,6 +18,7 @@ execute if data storage kbt:savestate current{full:0b} positioned 936 128 936 ru
 execute unless data storage kbt:savestate current{full:0b} positioned 936 128 936 run function kbt:savestate/tiles/a
 scoreboard players set #ss_action kbt.settings 1
 function kbt:savestate/entities
+function kbt:savestate/clear_restore_drops
 scoreboard players operation #ss_max_e kbt.settings > #ss_n kbt.settings
 scoreboard players set #ss_action kbt.settings 2
 function kbt:savestate/entities
@@ -25,9 +26,9 @@ scoreboard players set #ss_has_frozen kbt.settings 0
 tag @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_frozen] remove kbt.ss_frozen
 tag @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_gravity] remove kbt.ss_gravity
 tag @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_invulnerable] remove kbt.ss_invulnerable
+execute as @e[type=minecraft:magma_cube,x=936,y=128,z=936,dx=127,dy=127,dz=127] run tag @s add bastion_mob
 execute as @e[tag=bastion_mob,type=!minecraft:player,x=936,y=128,z=936,dx=127,dy=127,dz=127] run data merge entity @s {NoAI:1b,Silent:1b,Motion:[0.0d,0.0d,0.0d]}
-kill @e[type=!minecraft:player,tag=!bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127]
-function kbt:savestate/clear_restore_drops
+kill @e[type=!minecraft:player,type=!minecraft:item,tag=!bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127]
 function kbt:savestate/rules_end
 function kbt:arena/invalidate
 execute if data storage kbt:savestate current{full:0b} run scoreboard players set #arena_outer_dirty kbt.settings 0
@@ -53,16 +54,25 @@ data modify storage kbt:route_runtime element.captured_world_pos set from storag
 data modify storage kbt:routes draft.start set from storage kbt:route_runtime element
 data remove storage kbt:routes draft.start_inventory
 execute if data storage kbt:savestate current.inventory[0] run data modify storage kbt:routes draft.start_inventory set from storage kbt:savestate current.inventory
+data modify storage kbt:routes draft.savestate_start set value 1b
+data remove storage kbt:routes draft.start_items
+function kbt:routes/practice/items/capture
+execute if data storage kbt:route_items captured[0] run data modify storage kbt:routes draft.start_items set from storage kbt:route_items captured
+execute as @e[type=minecraft:item,x=936,y=128,z=936,dx=127,dy=127,dz=127] run tag @s add kbt.rp_saved_item
+execute as @e[type=minecraft:item,tag=kbt.rp_saved_item,x=936,y=128,z=936,dx=127,dy=127,dz=127] run data merge entity @s {NoGravity:1b,Invulnerable:1b,Age:-32768s,PickupDelay:32767s,Motion:[0.0d,0.0d,0.0d]}
 function kbt:routes/practice/mobs/capture
 data modify storage kbt:routes draft.mobs set from storage kbt:route_mobs captured
 scoreboard players set #rc_mob_total kbt.settings 0
 execute store result score #rc_mob_total kbt.settings run data get storage kbt:route_mobs captured
+scoreboard players set #rc_item_total kbt.settings 0
+execute store result score #rc_item_total kbt.settings run data get storage kbt:route_items captured
 scoreboard players set #rc_aggro_total kbt.settings 0
 execute as @e[type=minecraft:piglin,tag=bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127,nbt={Brain:{memories:{"minecraft:angry_at":{}}}}] run scoreboard players add #rc_aggro_total kbt.settings 1
-execute unless data storage kbt:routes draft.start_inventory[0] run tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins)","color":"aqua"}]
-execute if data storage kbt:routes draft.start_inventory[0] run tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins, ","color":"aqua"},{"text":"start inventory captured","color":"green"},{"text":")","color":"aqua"}]
+execute unless data storage kbt:routes draft.start_inventory[0] run tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins, ","color":"aqua"},{"score":{"name":"#rc_item_total","objective":"kbt.settings"},"color":"yellow"},{"text":" ground items)","color":"aqua"}]
+execute if data storage kbt:routes draft.start_inventory[0] run tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins, ","color":"aqua"},{"score":{"name":"#rc_item_total","objective":"kbt.settings"},"color":"yellow"},{"text":" ground items, ","color":"aqua"},{"text":"start inventory captured","color":"green"},{"text":")","color":"aqua"}]
 data modify storage kbt:route_practice candidate set from storage kbt:routes draft
 execute store result score #rp_id kbt.settings run data get storage kbt:routes draft.id
+scoreboard players set #rp_items_captured kbt.settings 1
 scoreboard players set #rp_request kbt.settings 1
 scoreboard players set #rp_restart kbt.settings 0
 function kbt:routes/practice/job/begin

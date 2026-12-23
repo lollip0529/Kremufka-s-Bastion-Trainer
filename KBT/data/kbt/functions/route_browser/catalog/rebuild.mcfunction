@@ -1,3 +1,7 @@
+execute unless score #rb_seen_type kbt.settings = #rb_choice kbt.settings run scoreboard players set #rb_page kbt.settings 1
+execute unless score #rb_seen_diff kbt.settings = #rb_diff kbt.settings run scoreboard players set #rb_page kbt.settings 1
+execute unless score #rb_seen_source kbt.settings = #rb_source kbt.settings run scoreboard players set #rb_page kbt.settings 1
+execute unless score #rb_seen_fav kbt.settings = #rb_fav_filter kbt.settings run scoreboard players set #rb_page kbt.settings 1
 scoreboard players set #rb_dirty kbt.settings 0
 scoreboard players set #rb_keep_id kbt.settings 0
 execute if data storage kbt:route_browser selected store result score #rb_keep_id kbt.settings run data get storage kbt:route_browser selected.id

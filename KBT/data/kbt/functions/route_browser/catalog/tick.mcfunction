@@ -14,6 +14,8 @@ execute if score #rb_building kbt.settings matches 1 unless data storage kbt:rou
 execute if score #rb_pb_dirty kbt.settings matches 1 if data storage kbt:route_browser selected run function kbt:route_browser/catalog/pb
 execute if score #rb_pb_dirty kbt.settings matches 1 run function kbt:route_browser/catalog/render
 scoreboard players set #rb_pb_dirty kbt.settings 0
-function kbt:route_browser/catalog/chat/tick
+execute positioned -1002.5 129 1001.5 as @p[distance=..8] run function kbt:route_browser/catalog/chest/tick
+execute as @a[scores={kbt.rb_info=11..12}] run function kbt:route_browser/catalog/info/navigate
+scoreboard players set @a[scores={kbt.rb_info=1..}] kbt.rb_info 0
 execute unless score #rb_seen_warp kbt.settings = #fake_warp kbt.settings run scoreboard players set #rb_pb_dirty kbt.settings 1
 scoreboard players operation #rb_seen_warp kbt.settings = #fake_warp kbt.settings

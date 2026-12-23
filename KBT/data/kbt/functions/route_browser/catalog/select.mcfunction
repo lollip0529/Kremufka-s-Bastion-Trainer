@@ -10,3 +10,4 @@ execute if data storage kbt:route_browser selected.import_key if data storage kb
 function kbt:route_browser/catalog/pb
 function kbt:route_browser/catalog/rows/prepare
 function kbt:route_browser/catalog/render
+scoreboard players set #rb_redraw kbt.settings 1

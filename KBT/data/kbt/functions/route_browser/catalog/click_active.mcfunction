@@ -6,5 +6,5 @@ execute if entity @s[tag=kbt.rb_builtin] run scoreboard players set #rb_dirty kb
 execute if entity @s[tag=kbt.rb_custom] run scoreboard players set #rb_dirty kbt.settings 1
 function kbt:route_browser/catalog/filters
 playsound minecraft:block.wooden_button.click_on master @a[distance=..8] ~ ~ ~ 0.5 1
-execute if entity @s[tag=kbt.rb_builtin] run tag @p[distance=..8] add kbt.rb_chat_wait
-execute if entity @s[tag=kbt.rb_custom] run tag @p[distance=..8] add kbt.rb_chat_wait
+scoreboard players set #rb_page kbt.settings 1
+title @p[distance=..8] actionbar {"text":"Open the chest below to choose a route","color":"gold"}

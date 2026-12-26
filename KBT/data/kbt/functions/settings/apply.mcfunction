@@ -25,6 +25,10 @@ execute if score #s_right_ramp kbt.settings matches 3 run scoreboard players set
 execute unless score #t_center kbt.settings matches 0..4 run scoreboard players set #t_center kbt.settings 4
 execute unless score #t_spawner kbt.settings matches 0..1 run scoreboard players set #t_spawner kbt.settings 0
 execute unless score #t_wall kbt.settings matches 0..3 run scoreboard players set #t_wall kbt.settings 0
+execute unless score #t_left_wall kbt.settings matches 0..3 run scoreboard players set #t_left_wall kbt.settings 0
+execute unless score #t_back_wall kbt.settings matches 0..3 run scoreboard players set #t_back_wall kbt.settings 0
+execute unless score #t_decay kbt.settings matches 0..2 run scoreboard players set #t_decay kbt.settings 1
+execute unless score #t_right_wall kbt.settings matches 0..3 run scoreboard players set #t_right_wall kbt.settings 0
 scoreboard players operation treasure_center bastion.settings = #t_center kbt.settings
 execute if score #t_center kbt.settings matches 4 run scoreboard players set treasure_center bastion.settings -1
 execute if score #t_wall kbt.settings matches 0 run scoreboard players set treasure_wall bastion.settings -1

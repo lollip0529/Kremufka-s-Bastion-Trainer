@@ -15,6 +15,10 @@ scoreboard players operation #sh_t_wall kbt.settings = #t_wall kbt.settings
 scoreboard players operation #sh_bridge_lava kbt.settings = #bridge_lava kbt.settings
 scoreboard players operation #sh_housing_lava kbt.settings = #housing_lava kbt.settings
 scoreboard players operation #sh_housing_center kbt.settings = #housing_center kbt.settings
+scoreboard players operation #sh_t_left_wall kbt.settings = #t_left_wall kbt.settings
+scoreboard players operation #sh_t_back_wall kbt.settings = #t_back_wall kbt.settings
+scoreboard players operation #sh_t_decay kbt.settings = #t_decay kbt.settings
+scoreboard players operation #sh_t_right_wall kbt.settings = #t_right_wall kbt.settings
 scoreboard players operation #sh_gp kbt.settings = #gp_generation kbt.settings
 scoreboard players set #gp_generation kbt.settings 0
 execute store result score #gold kbt.settings run data get storage kbt:share recipe.gold
@@ -36,7 +40,15 @@ execute store result score #bridge_lava kbt.settings run data get storage kbt:sh
 scoreboard players set #housing_lava kbt.settings 0
 execute if data storage kbt:share recipe{housing_lava:1} run scoreboard players set #housing_lava kbt.settings 1
 scoreboard players set #housing_center kbt.settings 0
+scoreboard players set #t_left_wall kbt.settings 0
+scoreboard players set #t_back_wall kbt.settings 0
+scoreboard players set #t_decay kbt.settings 1
+scoreboard players set #t_right_wall kbt.settings 0
 execute if data storage kbt:share recipe.housing_center store result score #housing_center kbt.settings run data get storage kbt:share recipe.housing_center
+execute if data storage kbt:share recipe.t_left_wall store result score #t_left_wall kbt.settings run data get storage kbt:share recipe.t_left_wall
+execute if data storage kbt:share recipe.t_back_wall store result score #t_back_wall kbt.settings run data get storage kbt:share recipe.t_back_wall
+execute if data storage kbt:share recipe.t_decay store result score #t_decay kbt.settings run data get storage kbt:share recipe.t_decay
+execute if data storage kbt:share recipe.t_right_wall store result score #t_right_wall kbt.settings run data get storage kbt:share recipe.t_right_wall
 execute store result score current bastion.rng run data get storage kbt:share recipe.seed
 execute store result score #sh_type kbt.settings run data get storage kbt:share recipe.bastion
 scoreboard players set #arena_legacy_origin kbt.settings 1
@@ -68,5 +80,9 @@ scoreboard players operation #t_wall kbt.settings = #sh_t_wall kbt.settings
 scoreboard players operation #bridge_lava kbt.settings = #sh_bridge_lava kbt.settings
 scoreboard players operation #housing_lava kbt.settings = #sh_housing_lava kbt.settings
 scoreboard players operation #housing_center kbt.settings = #sh_housing_center kbt.settings
+scoreboard players operation #t_left_wall kbt.settings = #sh_t_left_wall kbt.settings
+scoreboard players operation #t_back_wall kbt.settings = #sh_t_back_wall kbt.settings
+scoreboard players operation #t_decay kbt.settings = #sh_t_decay kbt.settings
+scoreboard players operation #t_right_wall kbt.settings = #sh_t_right_wall kbt.settings
 scoreboard players operation #gp_generation kbt.settings = #sh_gp kbt.settings
 function kbt:settings/apply

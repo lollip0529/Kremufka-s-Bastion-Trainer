@@ -32,7 +32,7 @@ public class CheckShowcaseJson {
             JsonObject click = component.getAsJsonObject("clickEvent");
             if (!click.get("action").getAsString().equals("open_url") || !click.get("value").getAsString().equals(url)) throw new AssertionError("URL changed or action injected");
         }
-        JsonObject missing = strict("{\"text\":\" [Showcase]\",\"color\":\"dark_gray\"}");
+        JsonObject missing = strict("{\"text\":\" [Showcase]\",\"color\":\"yellow\"}");
         if (missing.has("clickEvent")) throw new AssertionError("Missing URL must not be clickable");
         if(args.length>0) {
             int count=0;

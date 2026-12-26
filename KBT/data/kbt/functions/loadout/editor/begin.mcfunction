@@ -6,6 +6,8 @@ execute if entity @s[gamemode=spectator] run data modify storage kbt:editor_load
 scoreboard players set @s kbt.el_edit 1
 scoreboard players set @s kbt.edit 1
 scoreboard players set @s kbt.el_menu 0
+scoreboard players set @s kbt.el_prompt 0
+scoreboard players set @s kbt.loadout 0
 gamemode creative @s
 clear @s
 function kbt:loadout/editor/apply

@@ -2,6 +2,8 @@ scoreboard objectives add kbt.loadout trigger
 scoreboard objectives add kbt.edit dummy
 scoreboard objectives add kbt.el_edit dummy
 scoreboard objectives add kbt.el_menu trigger
+scoreboard objectives add kbt.el_prompt dummy
+scoreboard players set @a kbt.el_prompt 0
 scoreboard objectives add kbt.lo_rename dummy
 execute unless data storage kbt:loadouts slots.slot1.name run data modify storage kbt:loadouts slots.slot1.name set value "Loadout 1"
 execute unless data storage kbt:loadouts slots.slot2.name run data modify storage kbt:loadouts slots.slot2.name set value "Loadout 2"
@@ -12,3 +14,6 @@ execute unless score #reverse_pickaxe kbt.settings matches 0..1 run scoreboard p
 execute unless score #reverse_savestate kbt.settings matches 0..1 run scoreboard players set #reverse_savestate kbt.settings 0
 execute unless score #savestate_tool kbt.settings matches 0..1 run scoreboard players set #savestate_tool kbt.settings 0
 scoreboard players enable @a kbt.loadout
+function kbt:loadout/sign/bind
+function kbt:loadout/sign/route_lobby
+function kbt:loadout/sign/movement_lobby

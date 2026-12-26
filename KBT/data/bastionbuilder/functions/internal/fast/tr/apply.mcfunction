@@ -85,6 +85,9 @@ scoreboard players operation #bb_ch bastion.temp = #bb_lo0 bastion.temp
 scoreboard players operation #bb_ch bastion.temp %= #bb_rad_3 bastion.temp
 scoreboard players operation #bb_lo0 bastion.temp /= #bb_rad_3 bastion.temp
 scoreboard players set #bb_same bastion.temp 0
+execute if score #t_right_wall kbt.settings matches 1 run scoreboard players set #bb_ch bastion.temp 2
+execute if score #t_right_wall kbt.settings matches 2 run scoreboard players set #bb_ch bastion.temp 1
+execute if score #t_right_wall kbt.settings matches 3 run scoreboard players set #bb_ch bastion.temp 0
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_ch bastion.temp = #last_tr_4 kbt.settings run scoreboard players set #bb_same bastion.temp 1
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 0 positioned ~2 ~16 ~7 run function bastionbuilder:internal/fast/tr/p/walls_mid_wall_2_0
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 1 positioned ~2 ~16 ~7 run function bastionbuilder:internal/fast/tr/pc/walls_mid_wall_2_0
@@ -107,6 +110,9 @@ scoreboard players operation #bb_ch bastion.temp = #bb_lo0 bastion.temp
 scoreboard players operation #bb_ch bastion.temp %= #bb_rad_3 bastion.temp
 scoreboard players operation #bb_lo0 bastion.temp /= #bb_rad_3 bastion.temp
 scoreboard players set #bb_same bastion.temp 0
+execute if score #t_back_wall kbt.settings matches 1 run scoreboard players set #bb_ch bastion.temp 0
+execute if score #t_back_wall kbt.settings matches 2 run scoreboard players set #bb_ch bastion.temp 2
+execute if score #t_back_wall kbt.settings matches 3 run scoreboard players set #bb_ch bastion.temp 1
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_ch bastion.temp = #last_tr_12 kbt.settings run scoreboard players set #bb_same bastion.temp 1
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 0 positioned ~7 ~16 ~35 run function bastionbuilder:internal/fast/tr/p/walls_mid_wall_0_3
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 1 positioned ~7 ~16 ~35 run function bastionbuilder:internal/fast/tr/pc/walls_mid_wall_0_3
@@ -141,6 +147,9 @@ scoreboard players operation #bb_ch bastion.temp = #bb_lo0 bastion.temp
 scoreboard players operation #bb_ch bastion.temp %= #bb_rad_3 bastion.temp
 scoreboard players operation #bb_lo0 bastion.temp /= #bb_rad_3 bastion.temp
 scoreboard players set #bb_same bastion.temp 0
+execute if score #t_left_wall kbt.settings matches 1 run scoreboard players set #bb_ch bastion.temp 0
+execute if score #t_left_wall kbt.settings matches 2 run scoreboard players set #bb_ch bastion.temp 1
+execute if score #t_left_wall kbt.settings matches 3 run scoreboard players set #bb_ch bastion.temp 2
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_ch bastion.temp = #last_tr_18 kbt.settings run scoreboard players set #bb_same bastion.temp 1
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 0 positioned ~35 ~16 ~30 run function bastionbuilder:internal/fast/tr/p/walls_mid_wall_0_2
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 1 positioned ~35 ~16 ~30 run function bastionbuilder:internal/fast/tr/pc/walls_mid_wall_0_2

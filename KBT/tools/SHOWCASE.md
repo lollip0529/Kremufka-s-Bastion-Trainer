@@ -1,10 +1,10 @@
-Showcase uses a serialized JSON string in `record.showcase_json`, interpreted in the Route Browser row. It opens the URL directly through `open_url`; there is no intermediate chat URL message. A route without a link receives an inactive gray label.
+Showcase uses a serialized JSON string in `record.showcase_json`, interpreted in the Route Browser row. It opens the URL directly through `open_url`; there is no intermediate chat URL message. A route without a link receives an inactive yellow label.
 
 Minecraft 1.16.1 interprets NBT text through a strict JSON reader. A compound's SNBT representation (`{text:...}`) is not valid JSON. The earlier Gson test incorrectly accepted it through a lenient reader; the revised test uses the strict adapter and explicitly rejects that representation.
 
 The editor supplies a writable book containing a ready-made JSON component. Replace only the URL, leaving quotes and brackets intact, click Done without signing, then Apply Showcase. A temporary sign resolves the component before it is saved; an empty page removes it. Showcase metadata changes update the saved Custom Route without committing unrelated draft edits.
 
-Active Showcase buttons use yellow, matching Info; missing links remain gray. Existing plain-URL metadata remains untouched. `legacy.mcfunction` supplies yellow components for known existing URLs, including the current saved YouTube link, and display overrides for saved aqua components found in the snapshot. To compile other legacy URLs from a world storage snapshot:
+Showcase labels use yellow, matching Info, including routes without links. Existing plain-URL metadata remains untouched. `legacy.mcfunction` supplies yellow components for known existing URLs, including the current saved YouTube link, and display overrides for saved aqua components found in the snapshot. To compile other legacy URLs from a world storage snapshot:
 
 ```powershell
 java tools/ArchiveBridgeBackups.java --compile-showcase '<world>/data/command_storage_kbt.dat' data/kbt/functions/route_browser/catalog/showcase/legacy.mcfunction

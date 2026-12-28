@@ -23,4 +23,6 @@ execute if data storage kbt:routes records[{source:1,share:[I;762385533,-1460909
 execute if data storage kbt:routes records[{source:1,share:[I;18357344,1443188324,-1888356138,1185927058]}] run scoreboard players set #bi_promote_needed kbt.settings 1
 execute if data storage kbt:routes records[{source:1,share:[I;-1325816929,861488044,-1425720478,161427189]}] run scoreboard players set #bi_promote_needed kbt.settings 1
 execute if data storage kbt:routes records[{source:1,share:[I;794318482,1995784780,-1913519684,-677162683]}] run scoreboard players set #bi_promote_needed kbt.settings 1
+execute if data storage kbt:routes records[{source:1,share:[I;1483557885,829051784,-1663120184,534960527]}] run scoreboard players set #bi_promote_needed kbt.settings 1
+execute if data storage kbt:routes records[{source:1,share:[I;1105900142,1627740561,-1521586649,-1505957395]}] run scoreboard players set #bi_promote_needed kbt.settings 1
 execute if score #bi_promote_needed kbt.settings matches 1 run function kbt:routes/builtin/promote_batch_apply

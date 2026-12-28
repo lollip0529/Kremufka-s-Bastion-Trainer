@@ -48,6 +48,10 @@ data modify storage kbt:routes records[{source:1,share:[I;-1325816929,861488044,
 data modify storage kbt:routes records[{source:1,share:[I;-1325816929,861488044,-1425720478,161427189]}].source set value 0
 data modify storage kbt:routes records[{source:1,share:[I;794318482,1995784780,-1913519684,-677162683]}].promoted set value 1b
 data modify storage kbt:routes records[{source:1,share:[I;794318482,1995784780,-1913519684,-677162683]}].source set value 0
+data modify storage kbt:routes records[{source:1,share:[I;1483557885,829051784,-1663120184,534960527]}].promoted set value 1b
+data modify storage kbt:routes records[{source:1,share:[I;1483557885,829051784,-1663120184,534960527]}].source set value 0
+data modify storage kbt:routes records[{source:1,share:[I;1105900142,1627740561,-1521586649,-1505957395]}].promoted set value 1b
+data modify storage kbt:routes records[{source:1,share:[I;1105900142,1627740561,-1521586649,-1505957395]}].source set value 0
 data modify storage kbt:route_builtin promotion_favorites_queue set value []
 execute if data storage kbt:route_favorites records run data modify storage kbt:route_builtin promotion_favorites_queue set from storage kbt:route_favorites records
 data modify storage kbt:route_builtin promotion_favorites_result set value []

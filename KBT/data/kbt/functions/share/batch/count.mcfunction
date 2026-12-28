@@ -1,1 +1,1 @@
-scoreboard players set #batch_count kbt.settings 24
+scoreboard players set #batch_count kbt.settings 26

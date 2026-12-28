@@ -1,24 +1,52 @@
-execute if score #batch_cursor kbt.settings matches 0 run function kbt:share/batch/route_0
-execute if score #batch_cursor kbt.settings matches 1 run function kbt:share/batch/route_1
-execute if score #batch_cursor kbt.settings matches 2 run function kbt:share/batch/route_2
-execute if score #batch_cursor kbt.settings matches 3 run function kbt:share/batch/route_3
-execute if score #batch_cursor kbt.settings matches 4 run function kbt:share/batch/route_4
-execute if score #batch_cursor kbt.settings matches 5 run function kbt:share/batch/route_5
-execute if score #batch_cursor kbt.settings matches 6 run function kbt:share/batch/route_6
-execute if score #batch_cursor kbt.settings matches 7 run function kbt:share/batch/route_7
-execute if score #batch_cursor kbt.settings matches 8 run function kbt:share/batch/route_8
-execute if score #batch_cursor kbt.settings matches 9 run function kbt:share/batch/route_9
-execute if score #batch_cursor kbt.settings matches 10 run function kbt:share/batch/route_10
-execute if score #batch_cursor kbt.settings matches 11 run function kbt:share/batch/route_11
-execute if score #batch_cursor kbt.settings matches 12 run function kbt:share/batch/route_12
-execute if score #batch_cursor kbt.settings matches 13 run function kbt:share/batch/route_13
-execute if score #batch_cursor kbt.settings matches 14 run function kbt:share/batch/route_14
-execute if score #batch_cursor kbt.settings matches 15 run function kbt:share/batch/route_15
-execute if score #batch_cursor kbt.settings matches 16 run function kbt:share/batch/route_16
-execute if score #batch_cursor kbt.settings matches 17 run function kbt:share/batch/route_17
-execute if score #batch_cursor kbt.settings matches 18 run function kbt:share/batch/route_18
-execute if score #batch_cursor kbt.settings matches 19 run function kbt:share/batch/route_19
-execute if score #batch_cursor kbt.settings matches 20 run function kbt:share/batch/route_20
-execute if score #batch_cursor kbt.settings matches 21 run function kbt:share/batch/route_21
-execute if score #batch_cursor kbt.settings matches 22 run function kbt:share/batch/route_22
-execute if score #batch_cursor kbt.settings matches 23 run function kbt:share/batch/route_23
+execute if score #batch_cursor kbt.settings matches 0 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-1233500592,-2030484092,-1693317649,-450139343],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 0 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-1233500592,-2030484092,-1693317649,-450139343],layout:{schema:1}}] run function kbt:share/batch/route_0
+execute if score #batch_cursor kbt.settings matches 1 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-964002324,756501358,-1175699344,-580772380],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 1 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-964002324,756501358,-1175699344,-580772380],layout:{schema:1}}] run function kbt:share/batch/route_1
+execute if score #batch_cursor kbt.settings matches 2 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1602049667,525552665,-1794639017,-1821369936],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 2 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1602049667,525552665,-1794639017,-1821369936],layout:{schema:1}}] run function kbt:share/batch/route_2
+execute if score #batch_cursor kbt.settings matches 3 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-597496026,-884193934,-1955141011,1345284658],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 3 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-597496026,-884193934,-1955141011,1345284658],layout:{schema:1}}] run function kbt:share/batch/route_3
+execute if score #batch_cursor kbt.settings matches 4 if data storage kbt:routes records[{source:0,ready:1b,share:[I;650970155,928794610,-1700990890,774149169],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 4 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;650970155,928794610,-1700990890,774149169],layout:{schema:1}}] run function kbt:share/batch/route_4
+execute if score #batch_cursor kbt.settings matches 5 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1476968716,-758692068,-1395682429,-799683045],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 5 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1476968716,-758692068,-1395682429,-799683045],layout:{schema:1}}] run function kbt:share/batch/route_5
+execute if score #batch_cursor kbt.settings matches 6 if data storage kbt:routes records[{source:0,ready:1b,share:[I;975761190,1208959485,-1349496746,785830384],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 6 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;975761190,1208959485,-1349496746,785830384],layout:{schema:1}}] run function kbt:share/batch/route_6
+execute if score #batch_cursor kbt.settings matches 7 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-1591389001,-1724299480,-1700882214,-712042749],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 7 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-1591389001,-1724299480,-1700882214,-712042749],layout:{schema:1}}] run function kbt:share/batch/route_7
+execute if score #batch_cursor kbt.settings matches 8 if data storage kbt:routes records[{source:0,ready:1b,share:[I;277539348,-1677046020,-1674641057,173040739],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 8 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;277539348,-1677046020,-1674641057,173040739],layout:{schema:1}}] run function kbt:share/batch/route_8
+execute if score #batch_cursor kbt.settings matches 9 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-2076893323,-1990768792,-1773101229,-842551730],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 9 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-2076893323,-1990768792,-1773101229,-842551730],layout:{schema:1}}] run function kbt:share/batch/route_9
+execute if score #batch_cursor kbt.settings matches 10 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1338948701,-955497925,-1764438398,29054694],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 10 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1338948701,-955497925,-1764438398,29054694],layout:{schema:1}}] run function kbt:share/batch/route_10
+execute if score #batch_cursor kbt.settings matches 11 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-1410179015,-219526446,-1920087641,-523813656],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 11 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-1410179015,-219526446,-1920087641,-523813656],layout:{schema:1}}] run function kbt:share/batch/route_11
+execute if score #batch_cursor kbt.settings matches 12 if data storage kbt:routes records[{source:0,ready:1b,share:[I;385898012,-956873392,-1975071565,1351909326],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 12 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;385898012,-956873392,-1975071565,1351909326],layout:{schema:1}}] run function kbt:share/batch/route_12
+execute if score #batch_cursor kbt.settings matches 13 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1784077143,36785851,-1324980248,-1305751047],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 13 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1784077143,36785851,-1324980248,-1305751047],layout:{schema:1}}] run function kbt:share/batch/route_13
+execute if score #batch_cursor kbt.settings matches 14 if data storage kbt:routes records[{source:0,ready:1b,share:[I;432402835,-777565911,-1649907268,539787919],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 14 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;432402835,-777565911,-1649907268,539787919],layout:{schema:1}}] run function kbt:share/batch/route_14
+execute if score #batch_cursor kbt.settings matches 15 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1751622472,1349472246,-1205197639,-46546350],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 15 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1751622472,1349472246,-1205197639,-46546350],layout:{schema:1}}] run function kbt:share/batch/route_15
+execute if score #batch_cursor kbt.settings matches 16 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1625434082,1301367763,-1633512514,-1283248488],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 16 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1625434082,1301367763,-1633512514,-1283248488],layout:{schema:1}}] run function kbt:share/batch/route_16
+execute if score #batch_cursor kbt.settings matches 17 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1614310416,868762771,-1200535191,-1525281861],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 17 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1614310416,868762771,-1200535191,-1525281861],layout:{schema:1}}] run function kbt:share/batch/route_17
+execute if score #batch_cursor kbt.settings matches 18 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-193681016,634995438,-1376113914,-1621847827],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 18 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-193681016,634995438,-1376113914,-1621847827],layout:{schema:1}}] run function kbt:share/batch/route_18
+execute if score #batch_cursor kbt.settings matches 19 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-929166014,1840202833,-1957157573,133357505],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 19 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-929166014,1840202833,-1957157573,133357505],layout:{schema:1}}] run function kbt:share/batch/route_19
+execute if score #batch_cursor kbt.settings matches 20 if data storage kbt:routes records[{source:0,ready:1b,share:[I;762385533,-1460909206,-1308767690,-1520683038],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 20 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;762385533,-1460909206,-1308767690,-1520683038],layout:{schema:1}}] run function kbt:share/batch/route_20
+execute if score #batch_cursor kbt.settings matches 21 if data storage kbt:routes records[{source:0,ready:1b,share:[I;18357344,1443188324,-1888356138,1185927058],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 21 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;18357344,1443188324,-1888356138,1185927058],layout:{schema:1}}] run function kbt:share/batch/route_21
+execute if score #batch_cursor kbt.settings matches 22 if data storage kbt:routes records[{source:0,ready:1b,share:[I;-1325816929,861488044,-1425720478,161427189],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 22 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;-1325816929,861488044,-1425720478,161427189],layout:{schema:1}}] run function kbt:share/batch/route_22
+execute if score #batch_cursor kbt.settings matches 23 if data storage kbt:routes records[{source:0,ready:1b,share:[I;794318482,1995784780,-1913519684,-677162683],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 23 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;794318482,1995784780,-1913519684,-677162683],layout:{schema:1}}] run function kbt:share/batch/route_23
+execute if score #batch_cursor kbt.settings matches 24 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1483557885,829051784,-1663120184,534960527],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 24 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1483557885,829051784,-1663120184,534960527],layout:{schema:1}}] run function kbt:share/batch/route_24
+execute if score #batch_cursor kbt.settings matches 25 if data storage kbt:routes records[{source:0,ready:1b,share:[I;1105900142,1627740561,-1521586649,-1505957395],layout:{schema:1}}] run data modify storage kbt:route_batch state.result set value 2
+execute if score #batch_cursor kbt.settings matches 25 unless data storage kbt:routes records[{source:0,ready:1b,share:[I;1105900142,1627740561,-1521586649,-1505957395],layout:{schema:1}}] run function kbt:share/batch/route_25

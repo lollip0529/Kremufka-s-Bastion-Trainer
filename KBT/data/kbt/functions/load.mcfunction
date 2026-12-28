@@ -43,6 +43,7 @@ function kbt:movement/playlists/init
 function kbt:movement/playlists/ui/init
 function kbt:share/init
 function kbt:imports/init
+function kbt:routes/builtin/promote_batch
 function kbt:practice/difficulty
 function kbt:maintenance/reset_requested_pbs
 execute in minecraft:the_nether run function kbt:debug/apply

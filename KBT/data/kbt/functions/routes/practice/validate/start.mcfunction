@@ -25,7 +25,7 @@ execute unless data storage kbt:route_practice candidate.anchor{dimension:"minec
 execute unless data storage kbt:route_practice candidate.anchor.pos[2] run scoreboard players set #rc_save_valid kbt.settings 0
 execute store result score #rc_id kbt.settings run data get storage kbt:route_practice candidate.id
 execute unless score #rc_id kbt.settings matches 1.. run scoreboard players set #rc_save_valid kbt.settings 0
-execute if data storage kbt:route_practice candidate{source:0} unless score #rc_id kbt.settings matches 1000001..1999999 run scoreboard players set #rc_save_valid kbt.settings 0
+execute if data storage kbt:route_practice candidate{source:0} unless data storage kbt:route_practice candidate{promoted:1b} unless score #rc_id kbt.settings matches 1000001..1999999 run scoreboard players set #rc_save_valid kbt.settings 0
 execute store result score #rc_type_check kbt.settings run data get storage kbt:route_practice candidate.bastion
 execute unless score #rc_type_check kbt.settings matches 0..3 run scoreboard players set #rc_save_valid kbt.settings 0
 execute store result score #rc_diff kbt.settings run data get storage kbt:route_practice candidate.difficulty

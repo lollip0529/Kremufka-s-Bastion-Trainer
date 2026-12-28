@@ -1,5 +1,7 @@
 scoreboard objectives add kbt.settings dummy
 scoreboard objectives add kbt.click_ui dummy
+scoreboard objectives add kbt.ab_timer dummy
+execute unless score #actionbar_timer kbt.settings matches 0..1 run scoreboard players set #actionbar_timer kbt.settings 1
 scoreboard objectives add kbt.open_chest minecraft.custom:minecraft.open_chest
 scoreboard players set @a kbt.open_chest 0
 scoreboard objectives add kbt.menu dummy

@@ -1,4 +1,3 @@
-# One snapshot, one stage and one result. Combine only mandatory gold-break tasks.
 data modify storage kbt:route_runtime found.practice_all set value 1b
 data modify storage kbt:route_runtime found.gold_mode set value 1
 data modify storage kbt:gold_backups work set value {routes:[]}

@@ -1,4 +1,3 @@
-# Direct compact payload; all fields and NBT numeric types are retained.
 data remove storage kbt:share blocks_loaded
 data remove storage kbt:share blocks_name
 data modify storage kbt:share payload set value {}

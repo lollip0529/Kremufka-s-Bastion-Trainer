@@ -1,4 +1,3 @@
-# Private runtime identities: never add these records to kbt:routes records.
 execute if score #rc_target kbt.settings matches 2000001 if data storage kbt:gold_backups bridge[{id:22}] run data modify storage kbt:route_runtime found set from storage kbt:gold_backups bridge[{id:22}]
 execute if score #rc_target kbt.settings matches 2000002 if data storage kbt:gold_backups bridge[{id:24}] run data modify storage kbt:route_runtime found set from storage kbt:gold_backups bridge[{id:24}]
 execute if score #rc_target kbt.settings matches 2000003 if data storage kbt:gold_backups bridge[{id:25}] run data modify storage kbt:route_runtime found set from storage kbt:gold_backups bridge[{id:25}]

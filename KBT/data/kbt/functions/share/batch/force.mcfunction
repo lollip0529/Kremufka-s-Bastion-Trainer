@@ -1,4 +1,3 @@
-# Explicit manual restart of the batch. Never reset a currently running importer.
 scoreboard players set #batch_force_ok kbt.settings 1
 execute if score #sh_work kbt.settings matches 1.. run scoreboard players set #batch_force_ok kbt.settings 0
 execute if score #sh_booth kbt.settings matches 1.. run scoreboard players set #batch_force_ok kbt.settings 0

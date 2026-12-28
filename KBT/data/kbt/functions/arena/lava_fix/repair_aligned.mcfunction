@@ -1,4 +1,3 @@
-# Generated from Lava Fix head placement functions, including adjacent movement cells.
 execute positioned ^1 ^25 ^19 run function kbt:arena/lava_fix/repair_cell
 execute positioned ^1 ^26 ^19 run function kbt:arena/lava_fix/repair_cell
 execute positioned ^1 ^27 ^19 run function kbt:arena/lava_fix/repair_cell

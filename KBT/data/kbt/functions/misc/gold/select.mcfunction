@@ -1,4 +1,3 @@
-# Each selection must have its own archived backups.
 scoreboard players set #gb_available kbt.settings 0
 execute if score #misc_bastion kbt.settings matches 0 if data storage kbt:gold_backups bridge[3] run scoreboard players set #gb_available kbt.settings 1
 execute if score #misc_bastion kbt.settings matches 2 if data storage kbt:gold_backups housing[2] run scoreboard players set #gb_available kbt.settings 1

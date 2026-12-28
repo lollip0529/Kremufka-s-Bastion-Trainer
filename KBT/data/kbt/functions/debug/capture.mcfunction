@@ -1,4 +1,3 @@
-# Generator-assigned scores are authoritative; names are only a legacy fallback.
 execute unless score @s kbt.origin matches 1..22 run scoreboard players set @s kbt.origin 0
 data modify storage kbt:debug name set value ""
 data modify storage kbt:debug name set from entity @s CustomName

@@ -1,4 +1,3 @@
-# Entity random selection supplies a permutation without replacement in Minecraft 1.16.
 kill @e[type=minecraft:armor_stand,tag=kbt.gb_shuffle]
 summon minecraft:armor_stand ~ ~ ~ {Tags:["kbt.gb_shuffle","kbt.gb_one"],Invisible:1b,Marker:1b,NoGravity:1b}
 summon minecraft:armor_stand ~ ~ ~ {Tags:["kbt.gb_shuffle","kbt.gb_two"],Invisible:1b,Marker:1b,NoGravity:1b}

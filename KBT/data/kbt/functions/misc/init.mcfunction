@@ -1,5 +1,3 @@
-# Shared selection for Chest Practice, Backup Gold Practice and Failed Scenario.
-# Bastion IDs: 0 = Bridge, 1 = Treasure, 2 = Housing, 3 = Stables.
 scoreboard objectives add kbt.gb_pick trigger
 scoreboard objectives add kbt.gb_bastion dummy
 scoreboard objectives add kbt.gb_mode dummy

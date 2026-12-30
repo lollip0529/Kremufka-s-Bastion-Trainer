@@ -9,3 +9,4 @@ data modify storage kbt:route_chest entry.key set from storage kbt:route_favorit
 execute store result storage kbt:route_chest entry.tag int 1 run scoreboard players get #rb_tag kbt.settings
 execute if score #rb_tag kbt.settings matches 1..3 run data modify storage kbt:route_chest kept append from storage kbt:route_chest entry
 data modify storage kbt:route_chest tags set from storage kbt:route_chest kept
+scoreboard players set #rb_book_redraw kbt.settings 1

@@ -45,6 +45,7 @@ execute if score #rb_slot kbt.settings matches 16 run data modify storage kbt:ro
 execute if score #rb_slot kbt.settings matches 8 store result score #rb_pick kbt.settings run data get storage kbt:route_chest choices[8].id
 execute if score #rb_slot kbt.settings matches 17 run data modify storage kbt:route_favorites input set from storage kbt:route_chest choices[8]
 execute if score #rb_slot kbt.settings matches 0..8 if data storage kbt:route_chest choices[0] run function kbt:route_browser/catalog/rows/pick
+execute if score #rb_slot kbt.settings matches 0..8 if data storage kbt:route_chest choices[0] run scoreboard players set #rb_book_page kbt.settings 0
 execute if score #rb_slot kbt.settings matches 9..17 run function kbt:route_browser/catalog/favorites/toggle_valid
 execute if score #rb_slot kbt.settings matches 18 run scoreboard players remove #rb_page kbt.settings 1
 execute if score #rb_slot kbt.settings matches 19 run scoreboard players set #rb_source kbt.settings 0

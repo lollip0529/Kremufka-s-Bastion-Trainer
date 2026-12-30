@@ -38,6 +38,7 @@ function kbt:movement/migrate_legacy
 function kbt:movement/playlist/pb/sync
 function kbt:route_browser/test/init
 function kbt:route_browser/catalog/init
+function kbt:routes/lobby/editor/init
 function kbt:movement/specific/init
 function kbt:movement/playlists/init
 function kbt:movement/playlists/ui/init

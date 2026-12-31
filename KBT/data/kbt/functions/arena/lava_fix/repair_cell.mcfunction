@@ -1,0 +1,1 @@
+execute unless block ~1 ~ ~ minecraft:lava unless block ~-1 ~ ~ minecraft:lava unless block ~ ~1 ~ minecraft:lava unless block ~ ~-1 ~ minecraft:lava unless block ~ ~ ~1 minecraft:lava unless block ~ ~ ~-1 minecraft:lava run function kbt:arena/lava_fix/repair_dry_cell

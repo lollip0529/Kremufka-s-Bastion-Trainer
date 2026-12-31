@@ -1,7 +1,7 @@
 execute store result score #led_rev kbt.settings run data get storage kbt:routes meta.revision
 execute unless score #led_seen_rev kbt.settings = #led_rev kbt.settings run scoreboard players set #led_dirty kbt.settings 1
-execute unless block -996 129 999 minecraft:chest run scoreboard players set #led_dirty kbt.settings 1
-execute unless block -996 129 1003 minecraft:lectern[has_book=true] run scoreboard players set #led_dirty kbt.settings 1
+execute unless block ~ 129 999 minecraft:chest run scoreboard players set #led_dirty kbt.settings 1
+execute unless block ~ 129 1003 minecraft:lectern[has_book=true] run scoreboard players set #led_dirty kbt.settings 1
 scoreboard players enable @a[distance=..8] kbt.led_book
 execute as @a[distance=..8,scores={kbt.led_book=1..}] at @s run function kbt:routes/lobby/editor/book/click
 scoreboard players set @a[scores={kbt.led_book=1..}] kbt.led_book 0

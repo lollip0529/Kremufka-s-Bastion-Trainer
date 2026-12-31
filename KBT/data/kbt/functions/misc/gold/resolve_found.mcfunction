@@ -1,4 +1,3 @@
-# The physical snapshots retain their original location; runtime/PB identities are separate.
 data modify storage kbt:route_runtime found.layout.snapshot_id set from storage kbt:route_runtime found.id
 execute store result storage kbt:route_runtime found.id int 1 run scoreboard players get #rc_target kbt.settings
 data modify storage kbt:route_runtime found.gold_backup set value 1b

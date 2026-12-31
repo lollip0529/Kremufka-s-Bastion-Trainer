@@ -1,5 +1,7 @@
 scoreboard objectives add kbt.settings dummy
 scoreboard objectives add kbt.click_ui dummy
+scoreboard objectives add kbt.ab_timer dummy
+execute unless score #actionbar_timer kbt.settings matches 0..1 run scoreboard players set #actionbar_timer kbt.settings 1
 scoreboard objectives add kbt.open_chest minecraft.custom:minecraft.open_chest
 scoreboard players set @a kbt.open_chest 0
 scoreboard objectives add kbt.menu dummy
@@ -77,7 +79,15 @@ execute unless score #h_left kbt.settings matches 0..3 run scoreboard players se
 scoreboard objectives add kbt.blava dummy
 scoreboard objectives add kbt.hlava dummy
 scoreboard objectives add kbt.hcenter dummy
+scoreboard objectives add kbt.tlw dummy
+scoreboard objectives add kbt.tbw dummy
+scoreboard objectives add kbt.tdec dummy
+scoreboard objectives add kbt.trw dummy
 execute unless score #housing_center kbt.settings matches 0..3 run scoreboard players set #housing_center kbt.settings 0
+execute unless score #t_left_wall kbt.settings matches 0..3 run scoreboard players set #t_left_wall kbt.settings 0
+execute unless score #t_back_wall kbt.settings matches 0..3 run scoreboard players set #t_back_wall kbt.settings 0
+execute unless score #t_decay kbt.settings matches 0..2 run scoreboard players set #t_decay kbt.settings 1
+execute unless score #t_right_wall kbt.settings matches 0..3 run scoreboard players set #t_right_wall kbt.settings 0
 execute unless score #housing_lava kbt.settings matches 0..2 run scoreboard players set #housing_lava kbt.settings 0
 execute unless score #arena_housing_lava kbt.settings matches 0..1 run scoreboard players set #arena_housing_lava kbt.settings 0
 execute unless score #bridge_lava kbt.settings matches 0..1 run scoreboard players set #bridge_lava kbt.settings 0

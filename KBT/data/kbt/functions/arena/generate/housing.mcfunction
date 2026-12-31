@@ -19,8 +19,9 @@ scoreboard players set #bb_clean_fixed kbt.settings 0
 scoreboard players set #bb_buried_same kbt.settings 0
 execute in minecraft:the_nether run function kbt:arena/seed_chests
 execute in minecraft:the_nether run function kbt:arena/floor
-execute if score #run_housing_lava kbt.settings matches 1 in minecraft:the_nether run setblock 989 165 1011 minecraft:lava[level=0]
-execute if score #run_housing_lava kbt.settings matches 0 in minecraft:the_nether if block 989 165 1011 minecraft:lava run setblock 989 165 1011 minecraft:air
+execute in minecraft:the_nether if block 989 165 1011 minecraft:lava run setblock 989 165 1011 minecraft:air
+execute if score #run_housing_lava kbt.settings matches 1 in minecraft:the_nether run setblock 986 174 1017 minecraft:lava[level=0]
+execute if score #run_housing_lava kbt.settings matches 0 in minecraft:the_nether if block 986 174 1017 minecraft:lava run setblock 986 174 1017 minecraft:air
 execute in minecraft:the_nether run function kbt:debug/initialize
 scoreboard players set #arena_type kbt.settings 2
 scoreboard players set #arena_built_type kbt.settings 2

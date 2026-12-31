@@ -20,7 +20,15 @@ execute if data storage kbt:routes draft.setup.bridge_lava run data modify stora
 data modify storage kbt:route_setup chosen.housing_lava set value 0
 execute if data storage kbt:routes draft.setup.housing_lava run data modify storage kbt:route_setup chosen.housing_lava set from storage kbt:routes draft.setup.housing_lava
 data modify storage kbt:route_setup chosen.housing_center set value 0
+data modify storage kbt:route_setup chosen.t_left_wall set value 0
+data modify storage kbt:route_setup chosen.t_back_wall set value 0
+data modify storage kbt:route_setup chosen.t_decay set value 1
+data modify storage kbt:route_setup chosen.t_right_wall set value 0
 execute if data storage kbt:routes draft.setup.housing_center run data modify storage kbt:route_setup chosen.housing_center set from storage kbt:routes draft.setup.housing_center
+execute if data storage kbt:routes draft.setup.t_left_wall run data modify storage kbt:route_setup chosen.t_left_wall set from storage kbt:routes draft.setup.t_left_wall
+execute if data storage kbt:routes draft.setup.t_back_wall run data modify storage kbt:route_setup chosen.t_back_wall set from storage kbt:routes draft.setup.t_back_wall
+execute if data storage kbt:routes draft.setup.t_decay run data modify storage kbt:route_setup chosen.t_decay set from storage kbt:routes draft.setup.t_decay
+execute if data storage kbt:routes draft.setup.t_right_wall run data modify storage kbt:route_setup chosen.t_right_wall set from storage kbt:routes draft.setup.t_right_wall
 function kbt:routes/setup/apply_choices
 execute store result score #bastion kbt.settings run data get storage kbt:routes draft.bastion
 function kbt:routes/setup/normalize

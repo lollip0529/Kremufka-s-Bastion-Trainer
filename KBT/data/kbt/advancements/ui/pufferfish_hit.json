@@ -1,1 +1,14 @@
-{"criteria":{"hit":{"trigger":"minecraft:player_hurt_entity","conditions":{"entity":{"type":"minecraft:pufferfish"}}}},"rewards":{"function":"kbt:ui/pufferfish_hit"}}
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": [
+          {"condition":"minecraft:entity_properties","entity":"this","predicate":{"type":"minecraft:pufferfish"}},
+          {"condition":"minecraft:inverted","term":{"condition":"minecraft:entity_properties","entity":"this","predicate":{"nbt":"{Tags:[\"kbt.loadout_hitbox\"]}"}}}
+        ]
+      }
+    }
+  },
+  "rewards": {"function":"kbt:ui/pufferfish_hit"}
+}

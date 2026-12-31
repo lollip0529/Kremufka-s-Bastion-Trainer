@@ -1,0 +1,1 @@
+execute unless data storage kbt:route_showcase input.showcase_json if data storage kbt:route_showcase input{showcase:"https://www.youtube.com/watch?v=v0FBtMrkcjo"} run data modify storage kbt:route_showcase row set value "{\"text\":\" [Showcase]\",\"color\":\"yellow\",\"clickEvent\":{\"action\":\"open_url\",\"value\":\"https://www.youtube.com/watch?v=v0FBtMrkcjo\"}}"

@@ -15,3 +15,7 @@ execute store result storage kbt:route_setup chosen.t_wall int 1 run scoreboard 
 execute store result storage kbt:route_setup chosen.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings
 execute store result storage kbt:route_setup chosen.housing_lava int 1 run scoreboard players get #housing_lava kbt.settings
 execute store result storage kbt:route_setup chosen.housing_center int 1 run scoreboard players get #housing_center kbt.settings
+execute store result storage kbt:route_setup chosen.t_left_wall int 1 run scoreboard players get #t_left_wall kbt.settings
+execute store result storage kbt:route_setup chosen.t_back_wall int 1 run scoreboard players get #t_back_wall kbt.settings
+execute store result storage kbt:route_setup chosen.t_decay int 1 run scoreboard players get #t_decay kbt.settings
+execute store result storage kbt:route_setup chosen.t_right_wall int 1 run scoreboard players get #t_right_wall kbt.settings

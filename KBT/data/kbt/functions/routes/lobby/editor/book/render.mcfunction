@@ -9,6 +9,6 @@ execute if data storage kbt:lobby_editor selected.import_key run data modify sto
 function kbt:routes/lobby/editor/book/list
 data modify storage kbt:lobby_editor book set value {id:"minecraft:written_book",Count:1b,tag:{title:"Route Editor",author:"Kremufka",kbt_menu:1b,kbt_route_menu:1b}}
 data modify storage kbt:lobby_editor book.tag.pages set from storage kbt:lobby_editor pages
-data modify block -996 129 1003 Book set from storage kbt:lobby_editor book
-execute if score #led_book_page kbt.settings matches 0.. store result block -996 129 1003 Page int 1 run scoreboard players get #led_book_page kbt.settings
+data modify block ~ 129 1003 Book set from storage kbt:lobby_editor book
+execute if score #led_book_page kbt.settings matches 0.. store result block ~ 129 1003 Page int 1 run scoreboard players get #led_book_page kbt.settings
 scoreboard players set #led_book_page kbt.settings -1

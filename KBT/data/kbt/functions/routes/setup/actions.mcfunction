@@ -28,10 +28,19 @@ execute if score @s kbt.rc_setup matches 30 run scoreboard players add #floor kb
 execute if score #floor kbt.settings matches 4.. run scoreboard players set #floor kbt.settings 0
 execute if score @s kbt.rc_setup matches 31 if score #bastion kbt.settings matches 0 run scoreboard players add #bridge_lava kbt.settings 1
 execute if score #bridge_lava kbt.settings matches 2.. run scoreboard players set #bridge_lava kbt.settings 0
-execute if score @s kbt.rc_setup matches 19 if score #bastion kbt.settings matches 2 run scoreboard players add #housing_lava kbt.settings 1
+execute if score @s kbt.rc_setup matches 19 if score #bastion kbt.settings matches 2 run scoreboard players remove #housing_lava kbt.settings 1
 execute if score #housing_lava kbt.settings matches 3.. run scoreboard players set #housing_lava kbt.settings 0
+execute if score #housing_lava kbt.settings matches ..-1 run scoreboard players set #housing_lava kbt.settings 2
 execute if score @s kbt.rc_setup matches 18 if score #bastion kbt.settings matches 2 run scoreboard players add #housing_center kbt.settings 1
+execute if score @s kbt.rc_setup matches 33 if score #bastion kbt.settings matches 1 run scoreboard players add #t_left_wall kbt.settings 1
+execute if score @s kbt.rc_setup matches 35 if score #bastion kbt.settings matches 1 run scoreboard players add #t_back_wall kbt.settings 1
+execute if score @s kbt.rc_setup matches 36 if score #bastion kbt.settings matches 1 run scoreboard players add #t_decay kbt.settings 1
+execute if score @s kbt.rc_setup matches 34 if score #bastion kbt.settings matches 1 run scoreboard players add #t_right_wall kbt.settings 1
 execute if score #housing_center kbt.settings matches 4.. run scoreboard players set #housing_center kbt.settings 0
+execute if score #t_left_wall kbt.settings matches 4.. run scoreboard players set #t_left_wall kbt.settings 0
+execute if score #t_back_wall kbt.settings matches 4.. run scoreboard players set #t_back_wall kbt.settings 0
+execute if score #t_decay kbt.settings matches 3.. run scoreboard players set #t_decay kbt.settings 0
+execute if score #t_right_wall kbt.settings matches 4.. run scoreboard players set #t_right_wall kbt.settings 0
 execute if score @s kbt.rc_setup matches 90 run function kbt:routes/setup/prepare
 execute if score @s kbt.rc_setup matches 91 run scoreboard players set @s kbt.rc_wiz 0
 execute if score @s kbt.rc_setup matches 91 run tellraw @s {"text":"Route setup closed Arena and draft were not replaced","color":"gray"}

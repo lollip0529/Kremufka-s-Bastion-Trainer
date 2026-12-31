@@ -1,2 +1,4 @@
 execute if score #kbt_tick20 kbt.settings matches 0 positioned -997.5 129 1004.5 if block ~ ~ ~ minecraft:chest[type=single] unless entity @e[type=minecraft:armor_stand,tag=kbt.rp_settings_chest,distance=..0.1] run function kbt:routes/settings/bind_here
 execute positioned -997.5 129 1004.5 if entity @a[distance=..8] as @e[type=minecraft:armor_stand,tag=kbt.rp_settings_chest,distance=..0.5] at @s run function kbt:routes/settings/check
+execute if score #kbt_tick20 kbt.settings matches 0 positioned 1003.5 129 -997.5 if block ~ ~ ~ minecraft:chest[type=single] unless entity @e[type=minecraft:armor_stand,tag=kbt.rp_settings_chest,distance=..0.1] run function kbt:movement/settings/bind_here
+execute positioned 1003.5 129 -997.5 if entity @a[distance=..8] as @e[type=minecraft:armor_stand,tag=kbt.rp_settings_chest,distance=..0.5] at @s run function kbt:routes/settings/check

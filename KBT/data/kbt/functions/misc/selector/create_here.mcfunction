@@ -1,4 +1,3 @@
-# Keep direct creation idempotent as well as scheduled creation.
 kill @e[tag=kbt.misc_selector]
 summon minecraft:armor_stand ~ ~0.1 ~ {Tags:["kbt.misc_selector","kbt.misc_selector_title"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b,Silent:1b,CustomName:'{"text":"","bold":true,"extra":[{"text":"M","color":"#AA7900"},{"text":"i","color":"#B18400"},{"text":"s","color":"#B88F00"},{"text":"c","color":"#BF9A00"},{"text":" ","color":"#C6A600"},{"text":"P","color":"#CDB100"},{"text":"r","color":"#D4BC00"},{"text":"a","color":"#DCC700"},{"text":"c","color":"#E3D200"},{"text":"t","color":"#EADE00"},{"text":"i","color":"#F1E900"},{"text":"c","color":"#F8F400"},{"text":"e","color":"#FFFF00"}]}',CustomNameVisible:1b}
 summon minecraft:armor_stand ~ ~-0.3 ~ {Tags:["kbt.misc_selector","kbt.misc_bastion_text","kbt.misc_bridge_text"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b,Silent:1b,CustomName:'{"text":"[BRIDGE]","color":"gray","bold":true}',CustomNameVisible:1b}

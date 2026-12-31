@@ -1,0 +1,5 @@
+data modify block ~ ~ ~ Items[{tag:{kbt_menu:1b,kbt_action:"rp_title"}}].tag.display.Name set value '{"text":"Movement Practice Settings","color":"yellow","bold":true,"italic":false}'
+data modify block ~ ~ ~ Items[{tag:{kbt_menu:1b,kbt_action:"rp_piglins"}}].tag.display.Lore[0] set value '{"text":"Trial set","color":"gray","italic":false}'
+execute if score #rp_piglins kbt.settings matches 0 run data modify block ~ ~ ~ Items[{tag:{kbt_menu:1b,kbt_action:"rp_piglins"}}].tag.display.Lore[0] set value '{"text":"Trial set","color":"gold","italic":false}'
+data modify block ~ ~ ~ Items[{tag:{kbt_menu:1b,kbt_action:"rp_hoglins"}}].tag.display.Lore[0] set value '{"text":"Trial set","color":"gray","italic":false}'
+execute if score #rp_hoglins kbt.settings matches 0 run data modify block ~ ~ ~ Items[{tag:{kbt_menu:1b,kbt_action:"rp_hoglins"}}].tag.display.Lore[0] set value '{"text":"Trial set","color":"gold","italic":false}'

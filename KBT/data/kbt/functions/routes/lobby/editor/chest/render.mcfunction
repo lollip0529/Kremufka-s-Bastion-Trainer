@@ -38,5 +38,5 @@ execute if data storage kbt:lobby_editor items[{Slot:24b}] run data modify stora
 execute if data storage kbt:lobby_editor items[{Slot:25b}] run data modify storage kbt:lobby_editor items[{Slot:25b}].tag.display.Lore prepend from block -1004 255 1003 Text1
 setblock -1004 255 1003 minecraft:air
 setblock -1004 254 1003 minecraft:air
-data modify block -996 129 999 Items set from storage kbt:lobby_editor items
-data modify storage kbt:lobby_editor observed set from block -996 129 999 Items
+data modify block ~ 129 999 Items set from storage kbt:lobby_editor items
+data modify storage kbt:lobby_editor observed set from block ~ 129 999 Items

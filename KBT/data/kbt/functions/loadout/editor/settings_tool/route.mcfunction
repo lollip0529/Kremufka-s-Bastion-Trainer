@@ -1,0 +1,3 @@
+data modify storage kbt:loadouts runtime.items[{tag:{kbtRouteWand:1b,kbtRouteTool:9}}].id set value "minecraft:carrot_on_a_stick"
+data modify storage kbt:loadouts runtime.items[{tag:{kbtRouteWand:1b,kbtRouteTool:9}}].tag.display.Name set value '{"text":"Route Settings","color":"gold","italic":false}'
+data modify storage kbt:loadouts runtime.items[{tag:{kbtRouteWand:1b,kbtRouteTool:9}}].tag.display.Lore set value ['{"text":"Right-click to open route settings on chat","color":"gray","italic":false}','{"text":"Edit the route, change difficulty and name","color":"gray","italic":false}','{"text":"Save your route using Save Route","color":"yellow","italic":false}']

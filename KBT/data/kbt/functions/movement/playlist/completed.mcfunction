@@ -1,3 +1,4 @@
+scoreboard players set #mv_clock_started kbt.settings 0
 execute unless score #rt_finished kbt.settings matches 1 run scoreboard players set #mv_pb_eligible kbt.settings 0
 execute unless score #rt_eligible kbt.settings matches 1 run scoreboard players set #mv_pb_eligible kbt.settings 0
 execute store result score #mv_completed kbt.settings run data get storage kbt:movement_playlist session.completed

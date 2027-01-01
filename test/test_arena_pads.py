@@ -55,6 +55,27 @@ class ArenaPads(unittest.TestCase):
                        for line in lines if f"forceload {verb} " in line]
             self.assertCountEqual(tickets, cells)
 
+    def test_fortress_preload_covers_neighbors_and_respects_existing_tickets(self):
+        room = nbtlib.load(DATA / "kbt/structures/fortpie.nbt")
+        width, _, depth = map(int, room["size"])
+        folder = DATA / "kbt/functions/fortpie"
+        self.assertIn("run function kbt:fortpie/prime_room", (folder / "hold.mcfunction").read_text())
+        source = (folder / "prime_room.mcfunction").read_text().splitlines()
+        lines = [s for s in source if s and not s.startswith("#")]
+        points = []
+        for i in range(0, len(lines), 2):
+            add, remove = lines[i:i + 2]
+            prefix = "execute store success score #fort_edge kbt.settings run forceload add "
+            self.assertTrue(add.startswith(prefix))
+            pos = add[len(prefix):]
+            self.assertEqual(remove, "execute if score #fort_edge kbt.settings matches 1 run forceload remove " + pos)
+            points.append(tuple(map(relative, pos.split())))
+        for x, z in product(range(16), repeat=2):
+            touched = {((x + dx) // 16, (z + dz) // 16) for dx, dz in points}
+            expected = {(i // 16, j // 16) for i in range(x - 1, x + width + 1)
+                        for j in range(z - 1, z + depth + 1)}
+            self.assertEqual(touched, expected, (x, z))
+
     def test_fortress_cleanup_covers_the_room_and_stops_at_the_edge(self):
         room = nbtlib.load(DATA / "kbt/structures/fortpie.nbt")
         self.assertEqual(tuple(room["size"]), (7, 6, 8))

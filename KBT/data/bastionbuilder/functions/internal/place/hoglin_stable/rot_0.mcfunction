@@ -1,5 +1,6 @@
 function bastionbuilder:internal/fast/init
 function bastionbuilder:internal/place/hoglin_stable/lower/lower/random_lower/rot_0
+execute if score #run_floor kbt.settings matches 2 run function bastionbuilder:internal/fast/hs/carve_buried
 function bastionbuilder:internal/fast/hs/wall_base
 scoreboard players add current bastion.rng 3
 execute positioned ~-16 ~-1 ~16 run function bastionbuilder:internal/extensions/hoglin_stable/walls/wall_base/rot_0

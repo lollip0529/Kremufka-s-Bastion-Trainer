@@ -40,6 +40,6 @@ scoreboard players set @a kbt.use_fcharge 0
 scoreboard players set @a kbt.use_flint 0
 execute as @a[predicate=kbt:mined_since_arm] run function kbt:practice/movement/mining/reset
 execute if score #bb_inplace kbt.settings matches 0 run scoreboard players set #arena_fire_dirty kbt.settings 0
-kill @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,type=!player]
+kill @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,type=!player,tag=!kbt.fortpie]
 execute if score #piglin_glow kbt.settings matches 0 if score #hoglin_glow kbt.settings matches 0 run scoreboard players set #glow_dirty kbt.settings 0
 function kbt:arena/mutation/end

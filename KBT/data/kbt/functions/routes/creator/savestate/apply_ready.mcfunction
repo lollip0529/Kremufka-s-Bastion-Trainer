@@ -1,3 +1,4 @@
+execute if score #arena_pad kbt.settings matches 1 run function kbt:arena/pad/home
 data modify storage kbt:savestate current set from storage kbt:savestate_library pending
 execute store result score #ss_slot kbt.settings run data get storage kbt:savestate current.slot
 function kbt:savestate/library/definition
@@ -44,13 +45,14 @@ function kbt:routes/creator/history/push
 execute if data storage kbt:savestate current.run_type run data modify storage kbt:routes draft.bastion set from storage kbt:savestate current.run_type
 summon minecraft:armor_stand 1000 250 1000 {Tags:["kbt.rc_ss_start"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
 data modify entity @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1] Pos set from storage kbt:savestate current.pos
+execute if data storage kbt:savestate current{pad:1b} as @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1] at @s run tp @s ~-1024 ~ ~
 data modify entity @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1] Rotation set from storage kbt:savestate current.rotation
 tp @s @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1]
 kill @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start]
 data modify storage kbt:route_runtime element set value {type:1,stage:1,pos:[0.0d,0.0d,0.0d]}
 function kbt:routes/creator/points/capture
 data modify storage kbt:route_runtime element.rotation set from storage kbt:savestate current.rotation
-data modify storage kbt:route_runtime element.captured_world_pos set from storage kbt:savestate current.pos
+data modify storage kbt:route_runtime element.captured_world_pos set from entity @s Pos
 data modify storage kbt:routes draft.start set from storage kbt:route_runtime element
 data remove storage kbt:routes draft.start_inventory
 execute if data storage kbt:savestate current.inventory[0] run data modify storage kbt:routes draft.start_inventory set from storage kbt:savestate current.inventory
@@ -63,11 +65,10 @@ execute as @e[type=minecraft:item,tag=kbt.rp_saved_item,x=936,y=128,z=936,dx=127
 function kbt:routes/practice/mobs/capture
 data modify storage kbt:routes draft.mobs set from storage kbt:route_mobs captured
 scoreboard players set #rc_mob_total kbt.settings 0
-execute store result score #rc_mob_total kbt.settings run data get storage kbt:route_mobs captured
+execute store result score #rc_mob_total kbt.settings run execute if data storage kbt:route_mobs captured[]
 scoreboard players set #rc_item_total kbt.settings 0
-execute store result score #rc_item_total kbt.settings run data get storage kbt:route_items captured
-scoreboard players set #rc_aggro_total kbt.settings 0
-execute as @e[type=minecraft:piglin,tag=bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127,nbt={Brain:{memories:{"minecraft:angry_at":{}}}}] run scoreboard players add #rc_aggro_total kbt.settings 1
+execute store result score #rc_item_total kbt.settings run execute if data storage kbt:route_items captured[]
+execute store result score #rc_aggro_total kbt.settings run execute if entity @e[type=minecraft:piglin,tag=bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127,nbt={Brain:{memories:{"minecraft:angry_at":{}}}}]
 execute unless data storage kbt:routes draft.start_inventory[0] run tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins, ","color":"aqua"},{"score":{"name":"#rc_item_total","objective":"kbt.settings"},"color":"yellow"},{"text":" ground items)","color":"aqua"}]
 execute if data storage kbt:routes draft.start_inventory[0] run tellraw @s [{"text":"Binding savestate start (","color":"aqua"},{"score":{"name":"#rc_mob_total","objective":"kbt.settings"},"color":"gold"},{"text":" mobs, ","color":"aqua"},{"score":{"name":"#rc_aggro_total","objective":"kbt.settings"},"color":"red"},{"text":" angry piglins, ","color":"aqua"},{"score":{"name":"#rc_item_total","objective":"kbt.settings"},"color":"yellow"},{"text":" ground items, ","color":"aqua"},{"text":"start inventory captured","color":"green"},{"text":")","color":"aqua"}]
 data modify storage kbt:route_practice candidate set from storage kbt:routes draft

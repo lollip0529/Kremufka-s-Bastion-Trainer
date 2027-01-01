@@ -1,32 +1,32 @@
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_224] run function kbt:savestate/entities/224
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_225] run function kbt:savestate/entities/225
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_226] run function kbt:savestate/entities/226
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_227] run function kbt:savestate/entities/227
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_228] run function kbt:savestate/entities/228
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_229] run function kbt:savestate/entities/229
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_230] run function kbt:savestate/entities/230
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_231] run function kbt:savestate/entities/231
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_232] run function kbt:savestate/entities/232
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_233] run function kbt:savestate/entities/233
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_234] run function kbt:savestate/entities/234
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_235] run function kbt:savestate/entities/235
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_236] run function kbt:savestate/entities/236
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_237] run function kbt:savestate/entities/237
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_238] run function kbt:savestate/entities/238
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_239] run function kbt:savestate/entities/239
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_240] run function kbt:savestate/entities/240
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_241] run function kbt:savestate/entities/241
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_242] run function kbt:savestate/entities/242
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_243] run function kbt:savestate/entities/243
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_244] run function kbt:savestate/entities/244
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_245] run function kbt:savestate/entities/245
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_246] run function kbt:savestate/entities/246
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_247] run function kbt:savestate/entities/247
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_248] run function kbt:savestate/entities/248
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_249] run function kbt:savestate/entities/249
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_250] run function kbt:savestate/entities/250
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_251] run function kbt:savestate/entities/251
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_252] run function kbt:savestate/entities/252
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_253] run function kbt:savestate/entities/253
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_254] run function kbt:savestate/entities/254
-execute if entity @e[x=936,y=128,z=936,dx=127,dy=127,dz=127,tag=kbt.ss_e_255] run function kbt:savestate/entities/255
+execute if score #ss_n kbt.settings matches 225.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_224,limit=1] run function kbt:savestate/entities/224
+execute if score #ss_n kbt.settings matches 226.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_225,limit=1] run function kbt:savestate/entities/225
+execute if score #ss_n kbt.settings matches 227.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_226,limit=1] run function kbt:savestate/entities/226
+execute if score #ss_n kbt.settings matches 228.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_227,limit=1] run function kbt:savestate/entities/227
+execute if score #ss_n kbt.settings matches 229.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_228,limit=1] run function kbt:savestate/entities/228
+execute if score #ss_n kbt.settings matches 230.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_229,limit=1] run function kbt:savestate/entities/229
+execute if score #ss_n kbt.settings matches 231.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_230,limit=1] run function kbt:savestate/entities/230
+execute if score #ss_n kbt.settings matches 232.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_231,limit=1] run function kbt:savestate/entities/231
+execute if score #ss_n kbt.settings matches 233.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_232,limit=1] run function kbt:savestate/entities/232
+execute if score #ss_n kbt.settings matches 234.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_233,limit=1] run function kbt:savestate/entities/233
+execute if score #ss_n kbt.settings matches 235.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_234,limit=1] run function kbt:savestate/entities/234
+execute if score #ss_n kbt.settings matches 236.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_235,limit=1] run function kbt:savestate/entities/235
+execute if score #ss_n kbt.settings matches 237.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_236,limit=1] run function kbt:savestate/entities/236
+execute if score #ss_n kbt.settings matches 238.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_237,limit=1] run function kbt:savestate/entities/237
+execute if score #ss_n kbt.settings matches 239.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_238,limit=1] run function kbt:savestate/entities/238
+execute if score #ss_n kbt.settings matches 240.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_239,limit=1] run function kbt:savestate/entities/239
+execute if score #ss_n kbt.settings matches 241.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_240,limit=1] run function kbt:savestate/entities/240
+execute if score #ss_n kbt.settings matches 242.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_241,limit=1] run function kbt:savestate/entities/241
+execute if score #ss_n kbt.settings matches 243.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_242,limit=1] run function kbt:savestate/entities/242
+execute if score #ss_n kbt.settings matches 244.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_243,limit=1] run function kbt:savestate/entities/243
+execute if score #ss_n kbt.settings matches 245.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_244,limit=1] run function kbt:savestate/entities/244
+execute if score #ss_n kbt.settings matches 246.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_245,limit=1] run function kbt:savestate/entities/245
+execute if score #ss_n kbt.settings matches 247.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_246,limit=1] run function kbt:savestate/entities/246
+execute if score #ss_n kbt.settings matches 248.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_247,limit=1] run function kbt:savestate/entities/247
+execute if score #ss_n kbt.settings matches 249.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_248,limit=1] run function kbt:savestate/entities/248
+execute if score #ss_n kbt.settings matches 250.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_249,limit=1] run function kbt:savestate/entities/249
+execute if score #ss_n kbt.settings matches 251.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_250,limit=1] run function kbt:savestate/entities/250
+execute if score #ss_n kbt.settings matches 252.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_251,limit=1] run function kbt:savestate/entities/251
+execute if score #ss_n kbt.settings matches 253.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_252,limit=1] run function kbt:savestate/entities/252
+execute if score #ss_n kbt.settings matches 254.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_253,limit=1] run function kbt:savestate/entities/253
+execute if score #ss_n kbt.settings matches 255.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_254,limit=1] run function kbt:savestate/entities/254
+execute if score #ss_n kbt.settings matches 256.. as @e[dx=127,dy=127,dz=127,tag=kbt.ss_e_255,limit=1] run function kbt:savestate/entities/255

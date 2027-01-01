@@ -1,5 +1,6 @@
 title @s actionbar {"text":"Saving savestate","color":"aqua"}
 data modify storage kbt:savestate draft set value {entities:[],scores:{},mode:0}
+execute if score #arena_pad kbt.settings matches 1 run data modify storage kbt:savestate draft.pad set value 1b
 execute if entity @s[tag=kbt.rp_context] run data modify storage kbt:savestate draft.mode set value 1
 data modify storage kbt:savestate draft.owner set from entity @s UUID
 execute store result score #ss_slot kbt.settings run data get storage kbt:savestate_library free[0]
@@ -23,7 +24,8 @@ function kbt:savestate/capture_scores
 function kbt:savestate/labels
 scoreboard players set #ss_index kbt.settings 0
 scoreboard players set #ss_action kbt.settings 0
-execute as @e[type=!minecraft:player,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/capture_entity
+execute unless score #arena_pad kbt.settings matches 1 as @e[type=!minecraft:player,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/capture_entity
+execute if score #arena_pad kbt.settings matches 1 as @e[type=!minecraft:player,x=1960,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/capture_entity
 scoreboard players operation #ss_max_e kbt.settings > #ss_index kbt.settings
 function kbt:savestate/rules_begin
 scoreboard players set #ss_fast kbt.settings 0
@@ -34,7 +36,8 @@ execute if score #ss_fast kbt.settings matches 1 store result storage kbt:savest
 execute unless score #ss_fast kbt.settings matches 1 run data modify storage kbt:savestate draft.full set value 1b
 scoreboard players set #ss_tile_load kbt.settings 0
 execute if score #ss_fast kbt.settings matches 1 positioned 936 128 936 run function kbt:savestate/tiles/fast_a
-execute unless score #ss_fast kbt.settings matches 1 positioned 936 128 936 run function kbt:savestate/tiles/a
+execute unless score #arena_pad kbt.settings matches 1 unless score #ss_fast kbt.settings matches 1 positioned 936 128 936 run function kbt:savestate/tiles/a
+execute if score #arena_pad kbt.settings matches 1 unless score #ss_fast kbt.settings matches 1 positioned 1960 128 936 run function kbt:savestate/tiles/a
 function kbt:savestate/clear_restore_drops
 function kbt:savestate/entities
 function kbt:savestate/rules_end

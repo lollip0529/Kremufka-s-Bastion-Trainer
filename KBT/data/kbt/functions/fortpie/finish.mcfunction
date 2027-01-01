@@ -1,2 +1,2 @@
-execute in minecraft:the_nether as @e[type=minecraft:armor_stand,tag=kbt.fortpie] at @s run setblock ~ ~ ~ minecraft:air
-execute in minecraft:the_nether as @e[type=minecraft:armor_stand,tag=kbt.fortpie] at @s run setblock ~ ~-1 ~ minecraft:air
+execute in minecraft:the_nether as @e[type=minecraft:armor_stand,tag=kbt.fortpie,tag=kbt.fort_center] at @s positioned ~-3 ~ ~-4 if block ~ ~ ~ minecraft:structure_block{name:"kbt:fortpie"} run function kbt:fortpie/finish_here
+execute in minecraft:the_nether as @e[type=minecraft:armor_stand,tag=kbt.fortpie,tag=!kbt.fort_center] at @s if block ~ ~ ~ minecraft:structure_block{name:"kbt:fortpie"} run function kbt:fortpie/finish_here

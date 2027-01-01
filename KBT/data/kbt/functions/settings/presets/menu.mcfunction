@@ -1,4 +1,4 @@
-execute store result score #ps_count kbt.settings run data get storage kbt:presets records
+execute store result score #ps_count kbt.settings run execute if data storage kbt:presets records[]
 scoreboard players set #ps_five kbt.settings 5
 scoreboard players set #ps_last kbt.settings 0
 execute if score #ps_count kbt.settings matches 1.. run scoreboard players operation #ps_last kbt.settings = #ps_count kbt.settings

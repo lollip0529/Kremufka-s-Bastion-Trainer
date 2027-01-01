@@ -1,21 +1,13 @@
 schedule clear kbt:practice/loading/tick
-function kbt:practice/scenario/capture_settings
-data modify storage kbt:general_practice menu set from storage kbt:general_practice settings
-data modify storage kbt:general_practice settings set from storage kbt:general_practice loading.settings
-function kbt:practice/scenario/apply_settings
-execute store result score #run_type kbt.settings run data get storage kbt:general_practice loading.bastion
-execute store result score #run_floor kbt.settings run data get storage kbt:general_practice loading.floor
-execute store result score #gp_replay kbt.settings run data get storage kbt:general_practice loading.replay
+execute if data storage kbt:general_practice loading.settings run function kbt:practice/loading/resume
 scoreboard players set #gp_loading kbt.settings 0
 title @a[tag=kbt.gp_loading] actionbar {"text":""}
 tag @a remove kbt.gp_loading
 gamemode survival @a[tag=kbt.start_player]
 effect give @a[tag=kbt.start_player] minecraft:instant_health 1 10 true
 execute as @a[tag=kbt.start_player] run function kbt:loadout/apply
-execute if score #run_type kbt.settings matches 0 in minecraft:the_nether run function kbt:practice/spawn/bridge
-execute if score #run_type kbt.settings matches 1 in minecraft:the_nether run function kbt:practice/spawn/treasure
-execute if score #run_type kbt.settings matches 2 in minecraft:the_nether run function kbt:practice/spawn/housing
-execute if score #run_type kbt.settings matches 3 in minecraft:the_nether run function kbt:practice/spawn/stables
+execute unless score #arena_pad kbt.settings matches 1 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/selected
+execute if score #arena_pad kbt.settings matches 1 in minecraft:the_nether positioned 2024 0 1000 run function kbt:practice/spawn/selected
 execute unless score #gp_replay kbt.settings matches 1 run function kbt:practice/scenario/capture_result
 data modify storage kbt:general_practice settings set from storage kbt:general_practice menu
 function kbt:practice/scenario/apply_settings

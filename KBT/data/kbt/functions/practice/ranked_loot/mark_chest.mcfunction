@@ -1,3 +1,4 @@
+execute if entity @s[tag=bastion_chest] store result score @s kbt.settings run data get block ~ ~ ~ LootTableSeed
 execute if data block ~ ~ ~ {LootTable:"minecraft:chests/bastion_other"} run tag @s add kbt.rl_other
 execute if data block ~ ~ ~ {LootTable:"minecraft:chests/bastion_bridge"} run tag @s add kbt.rl_bridge
 execute if data block ~ ~ ~ {LootTable:"minecraft:chests/bastion_treasure"} run tag @s add kbt.rl_treasure

@@ -9,10 +9,8 @@ execute if score #blaze kbt.settings matches 0 run scoreboard players set #fort_
 execute if score #blaze kbt.settings matches 0 run scoreboard players operation #fort_distance kbt.settings %= #fort_four kbt.settings
 execute if score #blaze kbt.settings matches 0 if score #fort_distance kbt.settings matches ..-1 run scoreboard players add #fort_distance kbt.settings 4
 execute if score #blaze kbt.settings matches 0 run scoreboard players add #fort_distance kbt.settings 1
-execute if score #fort_distance kbt.settings matches 1 at @s run tp @s ^ ^ ^64
-execute if score #fort_distance kbt.settings matches 2 at @s run tp @s ^ ^ ^128
-execute if score #fort_distance kbt.settings matches 3 at @s run tp @s ^ ^ ^192
-execute if score #fort_distance kbt.settings matches 4 at @s run tp @s ^ ^ ^256
-execute at @s align xz run tp @s ~ ~ ~ 0 0
-execute at @s run forceload add ~ ~ ~47 ~47
+execute if score #fort_distance kbt.settings matches 1 at @s positioned ^ ^ ^64 align xz run function kbt:fortpie/hold
+execute if score #fort_distance kbt.settings matches 2 at @s positioned ^ ^ ^128 align xz run function kbt:fortpie/hold
+execute if score #fort_distance kbt.settings matches 3 at @s positioned ^ ^ ^192 align xz run function kbt:fortpie/hold
+execute if score #fort_distance kbt.settings matches 4 at @s positioned ^ ^ ^256 align xz run function kbt:fortpie/hold
 schedule function kbt:fortpie/prepare 2t replace

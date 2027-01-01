@@ -1,0 +1,30 @@
+setblock ~1 ~12 ~-8 chiseled_polished_blackstone
+setblock ~1 ~13 ~-8 chiseled_polished_blackstone
+setblock ~2 ~8 ~-8 chiseled_polished_blackstone
+setblock ~2 ~8 ~-7 chiseled_polished_blackstone
+setblock ~2 ~9 ~-8 chiseled_polished_blackstone
+setblock ~2 ~9 ~-7 chiseled_polished_blackstone
+setblock ~4 ~9 ~-7 chiseled_polished_blackstone
+setblock ~5 ~5 ~-11 chiseled_polished_blackstone
+setblock ~5 ~17 ~-15 chiseled_polished_blackstone
+setblock ~8 ~8 ~-11 chiseled_polished_blackstone
+setblock ~10 ~6 ~-11 chiseled_polished_blackstone
+setblock ~10 ~6 ~-9 chiseled_polished_blackstone
+setblock ~11 ~5 ~-11 chiseled_polished_blackstone
+setblock ~11 ~5 ~-10 chiseled_polished_blackstone
+setblock ~11 ~5 ~-9 chiseled_polished_blackstone
+setblock ~11 ~6 ~-11 chiseled_polished_blackstone
+setblock ~11 ~6 ~-7 chiseled_polished_blackstone
+setblock ~11 ~7 ~-6 chiseled_polished_blackstone
+setblock ~11 ~8 ~-12 chiseled_polished_blackstone
+setblock ~12 ~6 ~-11 chiseled_polished_blackstone
+setblock ~12 ~6 ~-10 chiseled_polished_blackstone
+setblock ~12 ~6 ~-8 chiseled_polished_blackstone
+setblock ~12 ~6 ~-7 chiseled_polished_blackstone
+setblock ~12 ~7 ~-8 chiseled_polished_blackstone
+setblock ~12 ~7 ~-7 chiseled_polished_blackstone
+setblock ~13 ~9 ~-9 chiseled_polished_blackstone
+setblock ~ ~ ~-2 structure_block{mode:"LOAD",rotation:"NONE",posX:0,posY:0,posZ:-13,integrity:0.01f,name:"bastionbuilder:fast/hs/sw/sw1_gr"}
+execute store result block ~ ~ ~-2 seed long 1 run scoreboard players get #bb_slot_rng bastion.temp
+setblock ~ ~1 ~-2 redstone_block
+fill ~ ~ ~-2 ~ ~1 ~-2 air

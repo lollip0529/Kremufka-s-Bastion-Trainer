@@ -1,3 +1,4 @@
+function bastionbuilder:internal/fast/un/begin_lower
 execute if score units_lower bastion.temp matches 41 if score #bb_u_same bastion.temp matches 0 run function bastionbuilder:internal/fast/un/l_40
 execute if score units_lower bastion.temp matches 41 if score #bb_u_same bastion.temp matches 1 run function bastionbuilder:internal/fast/un/lc_40
 execute if score units_lower bastion.temp matches 42 if score #bb_u_same bastion.temp matches 0 run function bastionbuilder:internal/fast/un/l_41
@@ -18,3 +19,4 @@ execute if score units_lower bastion.temp matches 49 if score #bb_u_same bastion
 execute if score units_lower bastion.temp matches 49 if score #bb_u_same bastion.temp matches 1 run function bastionbuilder:internal/fast/un/lc_48
 execute if score units_lower bastion.temp matches 50 if score #bb_u_same bastion.temp matches 0 run function bastionbuilder:internal/fast/un/l_49
 execute if score units_lower bastion.temp matches 50 if score #bb_u_same bastion.temp matches 1 run function bastionbuilder:internal/fast/un/lc_49
+function bastionbuilder:internal/fast/un/end_lower

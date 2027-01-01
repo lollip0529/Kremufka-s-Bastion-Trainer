@@ -1,3 +1,6 @@
+# Buried stairs share these air cells across all five variants of each slot.
+execute if score #run_floor kbt.settings matches 2 unless score #bb_clean_fixed kbt.settings matches 1 run setblock ~ ~ ~20 structure_block{mode:"LOAD",rotation:"NONE",posX:0,posY:0,posZ:-4,name:"bastionbuilder:fast/hs/stair_air"}
+execute if score #run_floor kbt.settings matches 2 unless score #bb_clean_fixed kbt.settings matches 1 run setblock ~ ~1 ~20 redstone_block
 scoreboard players set #bb_rad_4 bastion.temp 4
 scoreboard players set #bb_rad_5 bastion.temp 5
 execute unless score #bb_clean_fixed kbt.settings matches 1 positioned ~14 ~ ~6 run function bastionbuilder:internal/fast/hs/p/posts_stair_post_0
@@ -340,6 +343,7 @@ scoreboard players operation #bb_ch bastion.temp %= #bb_rad_5 bastion.temp
 scoreboard players operation #bb_lo1 bastion.temp /= #bb_rad_5 bastion.temp
 scoreboard players set #bb_same bastion.temp 0
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_ch bastion.temp = #last_hs_7 kbt.settings run scoreboard players set #bb_same bastion.temp 1
+execute if score #run_floor kbt.settings matches 2 if score #bb_clean_fixed kbt.settings matches 1 if score #bb_same bastion.temp matches 0 run fill ~1 ~6 ~16 ~13 ~11 ~31 air replace minecraft:lava
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 0 positioned ~ ~6 ~16 run function bastionbuilder:internal/fast/hs/p/stairs_stairs_1_1_0
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 1 positioned ~ ~6 ~16 run function bastionbuilder:internal/fast/hs/pc/stairs_stairs_1_1_0
 execute if score #bb_ch bastion.temp matches 1 if score #bb_same bastion.temp matches 0 positioned ~ ~6 ~16 run function bastionbuilder:internal/fast/hs/p/stairs_stairs_1_0_0
@@ -413,6 +417,7 @@ execute if score #bb_ch bastion.temp matches 3 if score #bb_same bastion.temp ma
 scoreboard players operation #last_hs_36 kbt.settings = #bb_ch bastion.temp
 scoreboard players set #bb_same bastion.temp 0
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_lo1 bastion.temp = #last_hs_26 kbt.settings run scoreboard players set #bb_same bastion.temp 1
+execute if score #run_floor kbt.settings matches 2 if score #bb_clean_fixed kbt.settings matches 1 if score #bb_same bastion.temp matches 0 run fill ~16 ~6 ~16 ~28 ~11 ~31 air replace minecraft:lava
 execute if score #bb_lo1 bastion.temp matches 0 if score #bb_same bastion.temp matches 0 positioned ~29 ~6 ~31 run function bastionbuilder:internal/fast/hs/p/stairs_stairs_1_1_2
 execute if score #bb_lo1 bastion.temp matches 0 if score #bb_same bastion.temp matches 1 positioned ~29 ~6 ~31 run function bastionbuilder:internal/fast/hs/pc/stairs_stairs_1_1_2
 execute if score #bb_lo1 bastion.temp matches 1 if score #bb_same bastion.temp matches 0 positioned ~29 ~6 ~31 run function bastionbuilder:internal/fast/hs/p/stairs_stairs_1_2_2
@@ -489,6 +494,7 @@ scoreboard players operation #bb_ch bastion.temp %= #bb_rad_5 bastion.temp
 scoreboard players operation #bb_lo2 bastion.temp /= #bb_rad_5 bastion.temp
 scoreboard players set #bb_same bastion.temp 0
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_ch bastion.temp = #last_hs_2 kbt.settings run scoreboard players set #bb_same bastion.temp 1
+execute if score #run_floor kbt.settings matches 2 if score #bb_clean_fixed kbt.settings matches 1 if score #bb_same bastion.temp matches 0 run fill ~ ~ ~16 ~14 ~5 ~31 air replace minecraft:lava
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 0 positioned ~ ~ ~16 run function bastionbuilder:internal/fast/hs/p/starting_pieces_starting_stairs_3_0
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 1 positioned ~ ~ ~16 run function bastionbuilder:internal/fast/hs/pc/starting_pieces_starting_stairs_3_0
 execute if score #bb_ch bastion.temp matches 1 if score #bb_same bastion.temp matches 0 positioned ~ ~ ~16 run function bastionbuilder:internal/fast/hs/p/starting_pieces_starting_stairs_1_0
@@ -535,6 +541,7 @@ scoreboard players operation #bb_ch bastion.temp %= #bb_rad_5 bastion.temp
 scoreboard players operation #bb_lo2 bastion.temp /= #bb_rad_5 bastion.temp
 scoreboard players set #bb_same bastion.temp 0
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_ch bastion.temp = #last_hs_22 kbt.settings run scoreboard players set #bb_same bastion.temp 1
+execute if score #run_floor kbt.settings matches 2 if score #bb_clean_fixed kbt.settings matches 1 if score #bb_same bastion.temp matches 0 run fill ~15 ~ ~16 ~28 ~5 ~31 air replace minecraft:lava
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 0 positioned ~15 ~ ~16 run function bastionbuilder:internal/fast/hs/p/starting_pieces_stairs_4_mirrored_0
 execute if score #bb_ch bastion.temp matches 0 if score #bb_same bastion.temp matches 1 positioned ~15 ~ ~16 run function bastionbuilder:internal/fast/hs/pc/starting_pieces_stairs_4_mirrored_0
 execute if score #bb_ch bastion.temp matches 1 if score #bb_same bastion.temp matches 0 positioned ~15 ~ ~16 run function bastionbuilder:internal/fast/hs/p/starting_pieces_stairs_3_mirrored_0

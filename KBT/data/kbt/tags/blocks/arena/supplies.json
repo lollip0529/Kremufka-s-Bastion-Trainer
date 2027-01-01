@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:polished_blackstone",
+    "minecraft:cobblestone",
+    "minecraft:dirt",
+    "minecraft:stone",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:iron_block",
+    "minecraft:sandstone",
+    "minecraft:cut_sandstone",
+    "minecraft:smooth_sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:cut_red_sandstone",
+    "minecraft:smooth_red_sandstone",
+    "minecraft:smooth_stone",
+    "minecraft:stone_bricks",
+    "minecraft:granite",
+    "minecraft:diorite",
+    "minecraft:andesite",
+    "minecraft:nether_bricks",
+    "minecraft:end_stone"
+  ]
+}

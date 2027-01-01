@@ -9,6 +9,8 @@ execute positioned ~-1 ~ ~34 run function bastionbuilder:internal/extensions/uni
 scoreboard players add current bastion.rng 3
 execute positioned ~-16 ~24 ~18 run function bastionbuilder:internal/extensions/units/ramparts/ramparts_0/rot_0
 scoreboard players operation #bb_slot_prev bastion.temp = #last_u_lr kbt.settings
+scoreboard players operation #bb_slot_rng bastion.temp = #bb_u_lr bastion.temp
+scoreboard players operation #bb_u_lr bastion.temp = #bb_ov_rng bastion.temp
 execute positioned ~-16 ~24 ~34 run function bastionbuilder:internal/place/units/ramparts/rampart/left_rampart/left_ramp_ctrl/rot_0
 scoreboard players operation #last_u_lr kbt.settings = #bb_cur_var bastion.temp
 scoreboard players add current bastion.rng 3

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#kbt:arena/supplies",
+    "minecraft:netherrack",
+    "minecraft:blackstone",
+    "minecraft:polished_blackstone_bricks",
+    "minecraft:cracked_polished_blackstone_bricks",
+    "minecraft:gilded_blackstone",
+    "minecraft:gold_block",
+    "minecraft:basalt",
+    "minecraft:polished_basalt"
+  ]
+}

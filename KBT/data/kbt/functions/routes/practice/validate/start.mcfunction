@@ -32,7 +32,7 @@ execute store result score #rc_diff kbt.settings run data get storage kbt:route_
 execute unless score #rc_diff kbt.settings matches 1..3 run scoreboard players set #rc_save_valid kbt.settings 0
 execute store result score #rc_name_len kbt.settings run data get storage kbt:route_practice candidate.name
 execute unless score #rc_name_len kbt.settings matches 1..64 run scoreboard players set #rc_save_valid kbt.settings 0
-execute store result score #rc_count kbt.settings run data get storage kbt:route_practice candidate.stages
+execute store result score #rc_count kbt.settings run execute if data storage kbt:route_practice candidate.stages[]
 execute store result score #rc_finish_stage kbt.settings run data get storage kbt:route_practice candidate.finish.stage
 execute unless score #rc_finish_stage kbt.settings = #rc_count kbt.settings run scoreboard players set #rc_save_valid kbt.settings 0
 scoreboard players set #rc_radius kbt.settings 0

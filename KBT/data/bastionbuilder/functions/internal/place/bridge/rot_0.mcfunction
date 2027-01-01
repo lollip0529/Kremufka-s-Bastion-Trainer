@@ -37,8 +37,12 @@ scoreboard players operation #last_b_rr kbt.settings = #bb_cur_var bastion.temp
 scoreboard players add current bastion.rng 2
 execute positioned ~-31 ~21 ~7 run function bastionbuilder:internal/extensions/bridge/bridge_pieces/bridge/rot_0
 scoreboard players operation #bb_slot_prev bastion.temp = #last_b_l0 kbt.settings
+scoreboard players operation #bb_slot_rng bastion.temp = #bb_b_l0 bastion.temp
+scoreboard players operation #bb_b_l0 bastion.temp = #bb_ov_rng bastion.temp
 execute positioned ~-25 ~-1 ~14 run function bastionbuilder:internal/place/bridge/legs/leg/random_leg/rot_0
 scoreboard players operation #last_b_l0 kbt.settings = #bb_cur_var bastion.temp
 scoreboard players operation #bb_slot_prev bastion.temp = #last_b_l1 kbt.settings
+scoreboard players operation #bb_slot_rng bastion.temp = #bb_b_l1 bastion.temp
+scoreboard players operation #bb_b_l1 bastion.temp = #bb_ov_rng bastion.temp
 execute positioned ~-7 ~-1 ~14 run function bastionbuilder:internal/place/bridge/legs/leg/random_leg/rot_0
 scoreboard players operation #last_b_l1 kbt.settings = #bb_cur_var bastion.temp

@@ -16,4 +16,4 @@ scoreboard players set @s kbt.run 0
 function kbt:practice/clear_drops
 gamemode adventure @s
 clear @s
-execute in minecraft:the_nether run tp @s 21 129 29 0 0
+execute unless score #gp_stay kbt.settings matches 1 in minecraft:the_nether run tp @s 21 129 29 0 0

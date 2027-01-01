@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#kbt:arena/placed_blocks",
+    "minecraft:cooked_cod",
+    "minecraft:cooked_salmon",
+    "minecraft:cooked_beef",
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_mutton",
+    "minecraft:cooked_rabbit",
+    "minecraft:baked_potato",
+    "minecraft:bread",
+    "minecraft:golden_carrot",
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:apple",
+    "minecraft:rotten_flesh",
+    "minecraft:shield",
+    "minecraft:gold_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:iron_ingot",
+    "minecraft:ender_pearl"
+  ]
+}

@@ -1,7 +1,6 @@
-setblock ~ ~ ~ minecraft:air
-setblock ~ ~-1 ~ minecraft:air
-scoreboard players operation #fort_width kbt.settings = @s kbt.blaze
-scoreboard players operation #fort_depth kbt.settings = @s kbt.spawn
-execute if score #fort_width kbt.settings matches 1..48 if score #fort_depth kbt.settings matches 1..48 positioned ~ 128 ~ run function kbt:fortpie/clear_area
-forceload remove ~ ~ ~47 ~47
+execute if block ~ ~ ~ minecraft:structure_block{name:"kbt:fortpie"} run function kbt:fortpie/finish_here
+execute if entity @s[tag=kbt.fort_small] positioned ~ 128 ~ run function kbt:fortpie/clear_room
+execute unless entity @s[tag=kbt.fort_small] if score @s kbt.blaze matches 1..48 if score @s kbt.spawn matches 1..48 run function kbt:fortpie/clear_custom
+execute if entity @s[tag=kbt.fort_spawner] run forceload remove ~3 ~4
+execute unless entity @s[tag=kbt.fort_center,tag=!kbt.fort_wide] run function kbt:fortpie/release_area
 kill @s

@@ -1,6 +1,5 @@
 execute if score #ss_wait kbt.settings matches 1 in minecraft:the_nether run function kbt:savestate/cancel
 execute if score #gp_loading kbt.settings matches 1.. run function kbt:practice/loading/cancel
-scoreboard players set #gp_replay kbt.settings 0
 function kbt:movement/playlist/cancel
 execute if score #rp_active kbt.settings matches 1 run function kbt:routes/practice/stop
 execute unless score #gp_bastion kbt.settings matches 0..4 run scoreboard players set #gp_bastion kbt.settings 0

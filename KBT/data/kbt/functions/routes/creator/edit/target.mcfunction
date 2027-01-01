@@ -22,7 +22,7 @@ scoreboard players set #re_stage_slot kbt.settings 0
 scoreboard players set #re_kind kbt.settings 0
 execute if score #re_mode kbt.settings matches 1..2 run function kbt:routes/creator/edit/endpoints
 execute if data storage kbt:route_edit stage_queue[0] run function kbt:routes/creator/edit/stage
-execute store result score #re_count kbt.settings run data get storage kbt:route_edit selection.choices
+execute store result score #re_count kbt.settings run execute if data storage kbt:route_edit selection.choices[]
 execute if score #re_count kbt.settings matches 1 run data modify storage kbt:route_edit selection.page_choices set from storage kbt:route_edit selection.choices
 execute if score #re_count kbt.settings matches 1 run scoreboard players set @s kbt.rc_edit 1
 execute if score #re_count kbt.settings matches 1 run function kbt:routes/creator/edit/pick

@@ -2,7 +2,7 @@ data modify storage kbt:route_runtime remove_draft set from storage kbt:routes d
 execute store result score #rc_remove_type kbt.settings run data get storage kbt:route_runtime remove_target.type
 execute store result score #rc_remove_stage kbt.settings run data get storage kbt:route_runtime remove_target.stage
 execute store result score #rc_remove_focus kbt.settings run data get storage kbt:routes draft.stage
-execute store result score #rc_remove_count kbt.settings run data get storage kbt:routes draft.stages
+execute store result score #rc_remove_count kbt.settings run execute if data storage kbt:routes draft.stages[]
 scoreboard players set #rc_remove_found kbt.settings 0
 scoreboard players set #rc_remove_show_all kbt.settings 0
 execute if score #rc_show_all kbt.settings matches 1 run scoreboard players set #rc_remove_show_all kbt.settings 1

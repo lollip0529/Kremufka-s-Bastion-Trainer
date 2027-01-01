@@ -1,7 +1,7 @@
 function kbt:routes/creator/catalog/list_prepare
 scoreboard players set #rc_list_size kbt.settings 10
 scoreboard players set #rc_list_total kbt.settings 0
-execute store result score #rc_list_total kbt.settings run data get storage kbt:route_runtime list_records
+execute store result score #rc_list_total kbt.settings run execute if data storage kbt:route_runtime list_records[]
 scoreboard players operation #rc_list_pages kbt.settings = #rc_list_total kbt.settings
 scoreboard players add #rc_list_pages kbt.settings 9
 scoreboard players operation #rc_list_pages kbt.settings /= #rc_list_size kbt.settings

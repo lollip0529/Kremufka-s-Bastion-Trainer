@@ -38,6 +38,7 @@ execute if data storage kbt:share recipe{housing_lava:1} run scoreboard players 
 scoreboard players set #housing_center kbt.settings 0
 execute if data storage kbt:share recipe.housing_center store result score #housing_center kbt.settings run data get storage kbt:share recipe.housing_center
 execute store result score current bastion.rng run data get storage kbt:share recipe.seed
+execute if data storage kbt:share recipe.rerolls[0] unless data storage kbt:share recipe.rerolls[32] run data modify storage kbt:ranked_loot replay set from storage kbt:share recipe.rerolls
 execute store result score #sh_type kbt.settings run data get storage kbt:share recipe.bastion
 scoreboard players set #arena_legacy_origin kbt.settings 1
 execute if data storage kbt:share recipe{bastion_shift:1b} run scoreboard players set #arena_legacy_origin kbt.settings 0

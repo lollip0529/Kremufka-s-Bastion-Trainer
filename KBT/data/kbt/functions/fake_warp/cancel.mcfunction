@@ -8,3 +8,5 @@ scoreboard players set #fw_active kbt.settings 0
 scoreboard players set #fw_context kbt.settings 0
 data remove storage kbt:fake_warp results
 data remove storage kbt:fake_warp current
+data remove storage kbt:fake_warp patch
+data remove storage kbt:fake_warp pos

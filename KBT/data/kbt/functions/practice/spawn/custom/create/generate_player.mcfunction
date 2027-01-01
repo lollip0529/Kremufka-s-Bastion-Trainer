@@ -16,13 +16,13 @@ scoreboard players set @s kbt.run 0
 scoreboard players set @s kbt.gp_timer 0
 tag @s add kbt.start_player
 execute if score #run_type kbt.settings matches 0 run scoreboard players set #bridge_spawn kbt.settings 1
-execute if score #run_type kbt.settings matches 0 in minecraft:the_nether run function kbt:practice/spawn/bridge
+execute if score #run_type kbt.settings matches 0 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/bridge
 execute if score #run_type kbt.settings matches 1 run scoreboard players set #treasure_spawn kbt.settings 1
-execute if score #run_type kbt.settings matches 1 in minecraft:the_nether run function kbt:practice/spawn/treasure
+execute if score #run_type kbt.settings matches 1 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/treasure
 execute if score #run_type kbt.settings matches 2 run scoreboard players set #housing_spawn kbt.settings 1
-execute if score #run_type kbt.settings matches 2 in minecraft:the_nether run function kbt:practice/spawn/housing
+execute if score #run_type kbt.settings matches 2 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/housing
 execute if score #run_type kbt.settings matches 3 run scoreboard players set #stables_spawn kbt.settings 1
-execute if score #run_type kbt.settings matches 3 in minecraft:the_nether run function kbt:practice/spawn/stables
+execute if score #run_type kbt.settings matches 3 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/stables
 tag @s remove kbt.start_player
 data modify storage kbt:general_practice settings set from storage kbt:custom_spawns creator.restore_settings
 function kbt:practice/scenario/apply_settings

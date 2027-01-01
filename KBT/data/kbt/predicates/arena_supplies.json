@@ -1,0 +1,4 @@
+[
+  {"condition":"minecraft:entity_properties","entity":"this","predicate":{"equipment":{"mainhand":{"tag":"kbt:arena/supplies"}}}},
+  {"condition":"minecraft:inverted","term":{"condition":"minecraft:entity_properties","entity":"this","predicate":{"equipment":{"offhand":{"tag":"kbt:arena/placed_blocks"}}}}}
+]

@@ -1,0 +1,16 @@
+execute unless block ~0 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~1 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~2 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~3 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~4 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~5 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~6 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~7 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~8 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~9 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~10 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~11 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~12 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~13 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~14 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0
+execute unless block ~15 ~ ~ #kbt:arena/roof run scoreboard players set #pad_ok kbt.settings 0

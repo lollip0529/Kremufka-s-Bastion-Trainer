@@ -1,4 +1,5 @@
 scoreboard players set #arena_built_type kbt.settings -2
+scoreboard players set #open_dirty_type kbt.settings -1
 scoreboard players set #arena_built_floor kbt.settings -1
 scoreboard players set #arena_outer_dirty kbt.settings 1
 scoreboard players set #arena_high_dirty kbt.settings 1

@@ -1,9 +1,13 @@
 title @s actionbar {"text":"Restoring savestate","color":"aqua"}
 execute store result score #ss_slot kbt.settings run data get storage kbt:savestate current.slot
 function kbt:savestate/library/definition
+scoreboard players set #pad_wanted kbt.settings 0
+execute if score #pad_owned kbt.settings matches 1 if data storage kbt:savestate current{pad:1b} run scoreboard players set #pad_wanted kbt.settings 1
+execute unless score #arena_pad kbt.settings = #pad_wanted kbt.settings run function kbt:arena/pad/swap
 function kbt:savestate/rules_begin
 scoreboard players set #ss_action kbt.settings 1
-execute as @e[type=!minecraft:player,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/discard_entity
+execute unless score #arena_pad kbt.settings matches 1 as @e[type=!minecraft:player,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/discard_entity
+execute if score #arena_pad kbt.settings matches 1 as @e[type=!minecraft:player,x=1960,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/discard_entity
 execute if data storage kbt:savestate current{full:0b} run scoreboard players operation #ss_prev_rf kbt.settings = #run_floor kbt.settings
 execute if data storage kbt:savestate current{full:0b} store result score #run_floor kbt.settings run data get storage kbt:savestate current.floor
 execute if data storage kbt:savestate current{full:0b} run scoreboard players set #arena_floor_dirty kbt.settings 1
@@ -18,7 +22,8 @@ execute if data storage kbt:savestate current{full:0b} unless score #arena_high_
 execute if data storage kbt:savestate current{full:0b} unless score #arena_fire_dirty kbt.settings matches 0 run fill 936 129 936 1063 129 1063 air replace #kbt:arena/fire
 scoreboard players set #ss_tile_load kbt.settings 1
 execute if data storage kbt:savestate current{full:0b} positioned 936 128 936 run function kbt:savestate/tiles/fast_a
-execute unless data storage kbt:savestate current{full:0b} positioned 936 128 936 run function kbt:savestate/tiles/a
+execute unless score #arena_pad kbt.settings matches 1 unless data storage kbt:savestate current{full:0b} positioned 936 128 936 run function kbt:savestate/tiles/a
+execute if score #arena_pad kbt.settings matches 1 unless data storage kbt:savestate current{full:0b} positioned 1960 128 936 run function kbt:savestate/tiles/a
 function kbt:savestate/entities
 scoreboard players operation #ss_max_e kbt.settings > #ss_n kbt.settings
 function kbt:savestate/clear_restore_drops

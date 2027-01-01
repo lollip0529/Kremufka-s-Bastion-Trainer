@@ -3,10 +3,10 @@ difficulty easy
 execute in minecraft:the_nether run function kbt:arena/generate_selected
 tag @a remove kbt.start_player
 tag @s add kbt.start_player
-execute if score #run_type kbt.settings matches 0 in minecraft:the_nether run function kbt:practice/spawn/bridge
-execute if score #run_type kbt.settings matches 1 in minecraft:the_nether run function kbt:practice/spawn/treasure
-execute if score #run_type kbt.settings matches 2 in minecraft:the_nether run function kbt:practice/spawn/housing
-execute if score #run_type kbt.settings matches 3 in minecraft:the_nether run function kbt:practice/spawn/stables
+execute if score #run_type kbt.settings matches 0 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/bridge
+execute if score #run_type kbt.settings matches 1 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/treasure
+execute if score #run_type kbt.settings matches 2 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/housing
+execute if score #run_type kbt.settings matches 3 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/stables
 tag @s remove kbt.start_player
 function kbt:routes/setup/restore_mode
 tag @s remove kbt.rc_creating

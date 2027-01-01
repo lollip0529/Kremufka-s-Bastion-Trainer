@@ -12,6 +12,8 @@ execute if score #sh_active kbt.settings matches 1.. run scoreboard players set 
 execute if score #ss_wait kbt.settings matches 1 run scoreboard players set #ss_can_play kbt.settings 0
 execute if entity @a[predicate=kbt:in_nether,x=936,y=128,z=936,dx=127,dy=127,dz=127] run scoreboard players set #ss_can_play kbt.settings 0
 execute in minecraft:the_nether run function kbt:routes/setup/check_chunks
+execute if score #pad_owned kbt.settings matches 1 if entity @a[predicate=kbt:in_nether,x=1960,y=128,z=936,dx=127,dy=127,dz=127] run scoreboard players set #ss_can_play kbt.settings 0
+execute if score #pad_owned kbt.settings matches 1 if score #rc_loaded kbt.settings matches 1 in minecraft:the_nether run function kbt:arena/pad/check_chunks
 execute in minecraft:the_nether unless block 1004 255 -1007 minecraft:air run scoreboard players set #ss_can_play kbt.settings 0
 execute in minecraft:the_nether unless block 1004 254 -1007 minecraft:air run scoreboard players set #ss_can_play kbt.settings 0
 execute in minecraft:the_nether unless block 1005 254 -1007 minecraft:air run scoreboard players set #ss_can_play kbt.settings 0

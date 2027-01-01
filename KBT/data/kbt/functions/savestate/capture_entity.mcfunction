@@ -4,10 +4,10 @@ execute unless data storage kbt:savestate entity.nbt.Tags run data modify storag
 execute store result storage kbt:savestate entity.index int 1 run scoreboard players get #ss_index kbt.settings
 execute if entity @s[type=minecraft:armor_stand] run function kbt:savestate/capture_entity_scores
 data modify storage kbt:savestate draft.entities append from storage kbt:savestate entity
-data modify entity @s Tags set value []
-data modify entity @s Tags append from storage kbt:savestate labels[0]
+data modify storage kbt:savestate patch set value {Tags:[],NoAI:1b,NoGravity:1b,Invulnerable:1b}
+data modify storage kbt:savestate patch.Tags append from storage kbt:savestate labels[0]
+data modify entity @s {} merge from storage kbt:savestate patch
 data remove storage kbt:savestate labels[0]
 scoreboard players add #ss_index kbt.settings 1
-data merge entity @s {NoAI:1b,NoGravity:1b,Invulnerable:1b}
 execute if entity @s[type=minecraft:item] run tag @s add kbt.ss_frozen
 execute if entity @s[type=minecraft:item] run scoreboard players set #ss_has_frozen kbt.settings 1

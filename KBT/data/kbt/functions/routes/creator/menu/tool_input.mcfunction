@@ -1,0 +1,10 @@
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=1..7}] run function kbt:routes/creator/select_tool
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=40..41}] run function kbt:routes/creator/select_tool
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=43..49}] run function kbt:routes/creator/select_tool
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=90}] run function kbt:routes/creator/head/book
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=91}] run function kbt:routes/creator/head/apply
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=92}] run function kbt:routes/creator/head/copy
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=93}] run function kbt:routes/creator/head/save
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=95}] run function kbt:routes/creator/head/texture_book
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=96}] run function kbt:routes/creator/head/apply
+execute as @a[scores={kbt.creator=1,kbt.rc_menu=110..117}] run function kbt:routes/creator/head/rotate

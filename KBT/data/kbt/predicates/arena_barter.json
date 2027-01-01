@@ -1,0 +1,7 @@
+{
+  "condition": "minecraft:alternative",
+  "terms": [
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"type":"minecraft:piglin","location":{"dimension":"minecraft:the_nether","position":{"y":{"min":128,"max":255.999},"z":{"min":936,"max":1063.999},"x":{"min":936,"max":1063.999}}}}},
+    {"condition":"minecraft:entity_properties","entity":"this","predicate":{"type":"minecraft:piglin","location":{"dimension":"minecraft:the_nether","position":{"y":{"min":128,"max":255.999},"z":{"min":936,"max":1063.999},"x":{"min":1960,"max":2087.999}}}}}
+  ]
+}

@@ -1,11 +1,12 @@
 execute if score #fw_mob_kind kbt.settings matches 0..1 run function kbt:fake_warp/hazard_check_1x1
 execute if score #fw_mob_kind kbt.settings matches 2 run function kbt:fake_warp/hazard_check_2x2
 scoreboard players operation #fw_cur_haz kbt.settings = #fw_haz kbt.settings
-scoreboard players set #fw_lo_x kbt.settings 936
-execute if score #fw_mob_kind kbt.settings matches 2 run scoreboard players set #fw_lo_x kbt.settings 937
-scoreboard players operation #fw_lo_z kbt.settings = #fw_lo_x kbt.settings
+scoreboard players operation #fw_lo_x kbt.settings = #fw_min_x kbt.settings
+scoreboard players set #fw_lo_z kbt.settings 936
+execute if score #fw_mob_kind kbt.settings matches 2 run scoreboard players add #fw_lo_x kbt.settings 1
+execute if score #fw_mob_kind kbt.settings matches 2 run scoreboard players add #fw_lo_z kbt.settings 1
 scoreboard players operation #fw_lo_x kbt.settings -= #fw_gx kbt.settings
-scoreboard players set #fw_hi_x kbt.settings 1063
+scoreboard players operation #fw_hi_x kbt.settings = #fw_max_x kbt.settings
 scoreboard players operation #fw_hi_x kbt.settings -= #fw_gx kbt.settings
 scoreboard players set #fw_lo_y kbt.settings 129
 scoreboard players operation #fw_lo_y kbt.settings -= #fw_gy kbt.settings

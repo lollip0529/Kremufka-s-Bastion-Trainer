@@ -1,1 +1,1 @@
-execute if score #fw_replay_found kbt.settings matches 0 run function kbt:fake_warp/replay_position
+execute if score #fw_replay_found kbt.settings matches 0 if score @s kbt.fw_x >= #fw_lo_x kbt.settings if score @s kbt.fw_x <= #fw_replay_x kbt.settings if score @s kbt.fw_z >= #fw_lo_z kbt.settings if score @s kbt.fw_z <= #fw_replay_z kbt.settings if score @s kbt.fw_y >= #fw_lo_y kbt.settings if score @s kbt.fw_y <= #fw_replay_y kbt.settings run function kbt:fake_warp/replay_one

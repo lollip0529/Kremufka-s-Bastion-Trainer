@@ -1,6 +1,6 @@
 execute store result score #ph_last kbt.settings run data get storage kbt:phase_stats record.last
 execute store result score #ph_best kbt.settings run data get storage kbt:phase_stats record.best
-execute store result score #ph_count kbt.settings run data get storage kbt:phase_stats record.recent
+execute store result score #ph_count kbt.settings run execute if data storage kbt:phase_stats record.recent[]
 data modify storage kbt:phase_stats samples set from storage kbt:phase_stats record.recent
 scoreboard players set #ph_sum kbt.settings 0
 execute if data storage kbt:phase_stats samples[0] run function kbt:routes/practice/phase/stats/sum

@@ -1,5 +1,2 @@
-setblock ~ ~ ~1 structure_block{mode:"LOAD",rotation:"NONE",posX:0,posY:0,posZ:-1,name:"bastionbuilder:fast/un/ramp/r2_ar"}
-setblock ~ ~1 ~1 redstone_block
-setblock ~ ~1 ~ structure_block{mode:"LOAD",rotation:"NONE",posX:0,posY:-1,posZ:0,name:"bastionbuilder:fast/un/ramp/r2_gr"}
-setblock ~ ~2 ~ redstone_block
-fill ~ ~1 ~ ~ ~2 ~ air
+function bastionbuilder:internal/fast/slot_seeds
+execute if score #bb_keep_slot bastion.temp matches 0 run function bastionbuilder:internal/fast/un/ramp_r2_restore

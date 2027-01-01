@@ -1,4 +1,7 @@
 scoreboard players set #gp_loading kbt.settings 1
+scoreboard players set #gp_pad_ready kbt.settings 0
+scoreboard players set #gp_pad_asked kbt.settings 0
+scoreboard players set #gp_pad_forced kbt.settings 0
 execute if score #rp_warp_wait kbt.settings matches 1 run function kbt:fake_warp/cancel
 scoreboard players set #gp_load_ticks kbt.settings 0
 scoreboard players set #gp_load_clock kbt.settings 3
@@ -10,5 +13,5 @@ execute as @a[tag=kbt.gp_loading,gamemode=adventure] run scoreboard players set 
 execute as @a[tag=kbt.gp_loading,gamemode=spectator] run scoreboard players set @s kbt.gp_loadmode 3
 execute as @a[tag=kbt.gp_loading] run function kbt:practice/timer/abort
 gamemode spectator @a[tag=kbt.gp_loading]
-function kbt:practice/loading/progress
-schedule function kbt:practice/generate 1t replace
+# Only wait a tick when a chunk is still loading.
+function kbt:practice/generate

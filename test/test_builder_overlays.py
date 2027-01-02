@@ -160,28 +160,45 @@ class OverlayTest(unittest.TestCase):
         def lines(name):
             return (arena / (name + ".mcfunction")).read_text(encoding="utf-8").splitlines()
 
+        def area(rows):
+            cleared = set()
+            protected = {}
+            for line in rows:
+                if "fill " in line:
+                    self.assertTrue(line.endswith(" air replace minecraft:lava"))
+                    coords = [int(v.lstrip("~") or 0) for v in line.split("fill ")[1].split()[:6]]
+                    cleared.update(product(*(range(a, b + 1) for a, b in zip(coords, coords[3:]))))
+                if "positioned " in line:
+                    origin = tuple(int(v.lstrip("~") or 0) for v in line.split("positioned ")[1].split()[:3])
+                    for row in lines(line.split("/")[-1]):
+                        cmd = "fill " + row.split("fill ")[1]
+                        level = int(re.fullmatch(r"fill .* air replace minecraft:lava\[level=(\d+)\]", cmd)[1])
+                        protected.setdefault(level, set()).update(fill_area(shifted(cmd, origin)))
+            return cleared, protected
+
         self.assertIn("execute if score #arena_housing_lava kbt.settings matches 1 "
                       "run function kbt:arena/clear_housing_lava", lines("clear_dynamic_2"))
-        cleared = set()
-        protected = {}
-        for line in (lines("clear_housing_lava") + lines("clear_housing_lower")
-                     + lines("clear_housing_bounds") + lines("clear_housing_core")):
-            if "fill " in line:
-                self.assertTrue(line.endswith(" air replace minecraft:lava"))
-                coords = [int(v.lstrip("~") or 0) for v in line.split("fill ")[1].split()[:6]]
-                cleared.update(product(*(range(a, b + 1) for a, b in zip(coords, coords[3:]))))
-            if "positioned " in line:
-                origin = tuple(int(v.lstrip("~") or 0) for v in line.split("positioned ")[1].split()[:3])
-                for row in lines(line.split("/")[-1]):
-                    cmd = "fill " + row.split("fill ")[1]
-                    level = int(re.fullmatch(r"fill .* air replace minecraft:lava\[level=(\d+)\]", cmd)[1])
-                    protected.setdefault(level, set()).update(fill_area(shifted(cmd, origin)))
+        source = next(line for line in lines("generate/housing_lava") if line.endswith("lava[level=0]"))
+        source = tuple(int(v.lstrip("~") or 0) for v in source.split("setblock ")[1].split()[:3])
+        reset = [line for line in lines("clear_housing_lava") if not line.startswith("#")]
+        clean = [line for line in reset if "if score #bb_clean_fixed kbt.settings matches 1 run fill " in line]
+        self.assertEqual([line for line in reset if line not in clean],
+                         ["execute unless score #bb_clean_fixed kbt.settings matches 1 "
+                          "run function kbt:arena/clear_housing_lower"])
+        spill, _ = area(clean)
+        edited, protected = area(lines("clear_housing_lower"))
 
-        # The optional source can reach the floor, across layers with permanent stage lava.
-        self.assertTrue({(-11, 164, 1011), (-12, 155, 1009), (-11, 129, 1009)} <= cleared)
+        # Farthest cells lava reached from this source in 1.16.1 with both origins and all 100 layouts.
+        reached = {(-14, 174, 1017), (-11, 159, 1013), (-15, 153, 1017), (-8, 153, 1016), (-11, 153, 1021),
+                   (-13, 142, 1023), (-22, 135, 1014), (-10, 132, 1011), (-6, 130, 1014), (-22, 129, 1017),
+                   (-14, 129, 1009), (-8, 129, 1027), (-1, 129, 1019)}
+        self.assertEqual(source, (-14, 174, 1017))
+        self.assertLessEqual(reached, spill)
         self.assertEqual(set(protected), set(range(1, 9)))
         for points in protected.values():
             self.assertTrue({(-5, 151, 1011), (-4, 137, 1011), (-5, 133, 1011)} <= points)
+            # Edits must not leave lava that an undisturbed reset would have removed.
+            self.assertLessEqual(spill, edited | points)
         for call in {c for i in range(100) for c in commands(f"un/l_{i}")}:
             origin = tuple(int(v[1:] or 0) for v in call.split()[2:5])
             piece = commands(call.split("/fast/")[1])
@@ -189,7 +206,7 @@ class OverlayTest(unittest.TestCase):
             for (x, y, z), block in placed(shifted(base, origin)):
                 if block == "minecraft:lava":
                     for offset in (-8, 0):
-                        self.assertNotIn((x + offset, y + 129, z + 1000 + offset), cleared)
+                        self.assertNotIn((x + offset, y + 129, z + 1000 + offset), spill | edited)
 
     def test_open_housing_skips_only_solid_cells(self):
         def area(rows):
@@ -522,6 +539,13 @@ class OverlayTest(unittest.TestCase):
         self.assertEqual(cleared, holes)
         self.assertEqual(restored, levels)
 
+    def test_treasure_extensions_stay_inside_reset(self):
+        # A wall that is kept is not rebuilt, so blocks an old extension left in it would stay.
+        cleared = set().union(*(fill_area(line) for line in commands("tr/clear_ext")))
+        for i in range(100):
+            base = commands(f"tr/ex_{i}")[0]
+            self.assertLessEqual({pos for pos, _ in placed(base)}, cleared, i)
+
     def test_treasure_center_changes_restore_only_exposed_lava(self):
         shell = dict(template("tr/shell_fixed"))
         centers = [set(dict(template(f"tr/center_{i}"))) for i in range(4)]
@@ -579,6 +603,12 @@ class OverlayTest(unittest.TestCase):
                 self.assertTrue(new)
                 self.assertEqual(len(old), len(new))
                 for i, j in zip(old, new):
+                    k = i + 1
+                    if "#t_decay" in roll[j + 1]:
+                        # Undo the amount the last shell used, which can differ from the current setting.
+                        self.assertEqual(undo[k], roll[j + 1].replace("#t_decay kbt.settings", "#bb_tr_decay bastion.temp"))
+                        k += 1
+                        self.assertEqual(undo[k + 1], roll[j + 4].replace("#t_decay kbt.settings", "#bb_tr_decay bastion.temp"))
                     mask = placed(undo[i])
                     overlay = placed(roll[j])
                     # 1.16.1 sorts each block category by Y, X, Z before drawing one float per entry.
@@ -592,11 +622,11 @@ class OverlayTest(unittest.TestCase):
                     self.assertEqual(undo[i].split("integrity:")[1].split(",")[0],
                                      roll[j].split("integrity:")[1].split(",")[0])
                     saved = re.fullmatch(r"scoreboard players operation (\S+) bastion.temp = #bb_ov_rng bastion.temp",
-                                         roll[j + 2])[1]
+                                         roll[j + k - i + 1])[1]
                     self.assertNotIn(saved, seeds)
                     seeds.add(saved)
                     target = " ".join(undo[i].split()[1:4])
-                    self.assertEqual(undo[i + 1], f"execute store result block {target} seed long 1 "
+                    self.assertEqual(undo[k], f"execute store result block {target} seed long 1 "
                                                   f"run scoreboard players get {saved} bastion.temp")
 
     def test_repeat_slot_commands(self):

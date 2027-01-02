@@ -58,7 +58,7 @@ class TickPaths(unittest.TestCase):
     def test_gradient_names_match_original_components(self):
         for file in ("ui/gradients/migrate", "ui/gradients/upgrade_palette"):
             for line in lines(file):
-                if "CustomName:" in line:
+                if "nbt={CustomName:" in line:
                     name, component = re.search(r"""name=(.+?),nbt=\{CustomName:'(.+?)'\}""", line).groups()
                     self.assertEqual(json.loads(name), visible_name(json.loads(component)))
 
@@ -118,7 +118,7 @@ class TickPaths(unittest.TestCase):
     def test_only_active_arena_is_selected(self):
         paths = {
             "debug/apply": 2, "debug/glow/update": 3, "debug/gold/count": 1,
-            "debug/info/barter_scan": 2, "debug/info/refresh": 1, "debug/initialize": 1,
+            "debug/info/barter_scan": 2, "debug/info/refresh": 1, "debug/initialize": 2,
             "fake_warp/start_ready": 1, "fake_warp/replay_ready": 1,
             "savestate/input": 1, "savestate/clear_restore_drops": 1,
             "savestate/save_check": 1, "savestate/save_ready": 1, "savestate/restore": 1,

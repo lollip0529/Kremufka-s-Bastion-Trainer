@@ -154,6 +154,43 @@ def repeat_commands(family, previous):
 
 
 class OverlayTest(unittest.TestCase):
+    def test_housing_lava_reset(self):
+        arena = BUILDER.parent / "kbt/functions/arena"
+
+        def lines(name):
+            return (arena / (name + ".mcfunction")).read_text(encoding="utf-8").splitlines()
+
+        self.assertIn("execute if score #arena_housing_lava kbt.settings matches 1 "
+                      "run function kbt:arena/clear_housing_lava", lines("clear_dynamic_2"))
+        cleared = set()
+        protected = {}
+        for line in (lines("clear_housing_lava") + lines("clear_housing_lower")
+                     + lines("clear_housing_bounds") + lines("clear_housing_core")):
+            if "fill " in line:
+                self.assertTrue(line.endswith(" air replace minecraft:lava"))
+                coords = [int(v.lstrip("~") or 0) for v in line.split("fill ")[1].split()[:6]]
+                cleared.update(product(*(range(a, b + 1) for a, b in zip(coords, coords[3:]))))
+            if "positioned " in line:
+                origin = tuple(int(v.lstrip("~") or 0) for v in line.split("positioned ")[1].split()[:3])
+                for row in lines(line.split("/")[-1]):
+                    cmd = "fill " + row.split("fill ")[1]
+                    level = int(re.fullmatch(r"fill .* air replace minecraft:lava\[level=(\d+)\]", cmd)[1])
+                    protected.setdefault(level, set()).update(fill_area(shifted(cmd, origin)))
+
+        # The optional source can reach the floor, across layers with permanent stage lava.
+        self.assertTrue({(-11, 164, 1011), (-12, 155, 1009), (-11, 129, 1009)} <= cleared)
+        self.assertEqual(set(protected), set(range(1, 9)))
+        for points in protected.values():
+            self.assertTrue({(-5, 151, 1011), (-4, 137, 1011), (-5, 133, 1011)} <= points)
+        for call in {c for i in range(100) for c in commands(f"un/l_{i}")}:
+            origin = tuple(int(v[1:] or 0) for v in call.split()[2:5])
+            piece = commands(call.split("/fast/")[1])
+            base = next(c for c in piece if "/un/p/" in c)
+            for (x, y, z), block in placed(shifted(base, origin)):
+                if block == "minecraft:lava":
+                    for offset in (-8, 0):
+                        self.assertNotIn((x + offset, y + 129, z + 1000 + offset), cleared)
+
     def test_open_housing_skips_only_solid_cells(self):
         def area(rows):
             cleared = set()
@@ -617,6 +654,51 @@ class OverlayTest(unittest.TestCase):
         self.assertTrue(all(core[p] == block for cells in undo for p, block in cells))
         self.assertIn("integrity:0.01f", commands("br/core_hi_clean")[2])
         self.assertIn("integrity:0.01f", commands("br/core_hi_roll")[0])
+
+    def test_stables_lava_pools(self):
+        # Derive the cached choice and its world offsets from the actual slot dispatch.
+        expected = {}
+        for line in commands("hs/apply"):
+            if "= #last_hs_" in line:
+                slot = line.split("= ")[1].split()[0]
+            if "/hs/p/large_stables_outer_3_" not in line:
+                continue
+            choice = line.split("matches ")[1].split()[0]
+            origin = tuple(int(v[1:] or 0) for v in line.split("positioned ")[1].split()[:3])
+            piece = commands(line.split("/fast/")[1])
+            load = next(c for c in piece if "/hs/pb/" in c)
+            name = load.split(":fast/")[1].split('"')[0]
+            data = nbtlib.load(BUILDER / f"structures/fast/{name}.nbt")
+            cells = placed(shifted(load, origin))
+            pool = {}
+            for (pos, block), entry in zip(cells, data["blocks"]):
+                if block == "minecraft:lava":
+                    level = int(data["palette"][entry["state"]]["Properties"]["level"])
+                    if 0 < level < 8:
+                        pool[pos] = f"lava[level={level}]"
+            xs, ys, zs = zip(*pool)
+            for (x, y, z), block in cells:
+                if (block == "minecraft:air" and min(xs) <= x <= max(xs) and y in ys
+                        and min(zs) - 1 <= z <= max(zs) + 1):
+                    pool[x, y, z] = "air"
+            expected[slot, choice] = pool
+
+        actual = {}
+        for line in commands("hs/reset_lava"):
+            if "/hs/pool_" not in line:
+                continue
+            guard, call = line.split(" positioned ")
+            _, _, _, slot, _, _, choice = guard.split()
+            pos, name = call.split(" run function bastionbuilder:internal/fast/")
+            origin = tuple(int(v[1:] or 0) for v in pos.split())
+            pool = {}
+            for cmd in commands(name):
+                _, x, y, z, block = shifted(cmd, origin).split()
+                pool[tuple(int(v[1:] or 0) for v in (x, y, z))] = block
+            actual[slot, choice] = pool
+        self.assertEqual(actual.keys(), expected.keys())
+        for key in expected:
+            self.assertEqual(actual[key], expected[key], key)
 
     def test_stables_mob_clearance(self):
         covered = set(stables_air())

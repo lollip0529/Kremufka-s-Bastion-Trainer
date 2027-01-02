@@ -1,4 +1,4 @@
-execute if score #arena_pad kbt.settings matches 1 run function kbt:arena/pad/home
+execute if score #arena_pad kbt.settings matches 1..2 run function kbt:arena/pad/home
 function kbt:arena/mutation/begin
 function kbt:fortpie/clear
 function kbt:debug/info/reset

@@ -55,8 +55,36 @@
           }
         }
       }
+    },
+    "lava_fire": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "block": "minecraft:fire",
+        "location": {
+          "dimension": "minecraft:the_nether",
+          "position": {
+            "x": {"min": 1448, "max": 1575.999},
+            "y": {"min": 128, "max": 255.999},
+            "z": {"min": 936, "max": 1063.999}
+          }
+        }
+      }
+    },
+    "lava_soul_fire": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "block": "minecraft:soul_fire",
+        "location": {
+          "dimension": "minecraft:the_nether",
+          "position": {
+            "x": {"min": 1448, "max": 1575.999},
+            "y": {"min": 128, "max": 255.999},
+            "z": {"min": 936, "max": 1063.999}
+          }
+        }
+      }
     }
   },
-  "requirements": [["fire", "soul_fire", "pad_fire", "pad_soul_fire"]],
+  "requirements": [["fire", "soul_fire", "pad_fire", "pad_soul_fire", "lava_fire", "lava_soul_fire"]],
   "rewards": {"function": "kbt:debug/info/ignited_block"}
 }

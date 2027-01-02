@@ -1,5 +1,5 @@
 data modify storage kbt:imports runtime.input set from storage kbt:imports runtime.raw
-execute store result score #ki_hud_raw kbt.settings run data get storage kbt:imports runtime.raw
+execute store result score #ki_hud_raw kbt.settings run execute if data storage kbt:imports runtime.raw[]
 scoreboard players set #ki_cached kbt.settings 0
 execute if data storage kbt:imports cache{schema:1} run scoreboard players set #ki_cached kbt.settings 1
 data remove storage kbt:imports runtime.cache_probe

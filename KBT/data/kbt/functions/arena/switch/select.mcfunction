@@ -1,0 +1,6 @@
+# At default origins, omit only cells guaranteed to be written by the incoming structures.
+execute if score #arena_built_type kbt.settings matches 1 if score #arena_built_shift kbt.settings matches 4 if score #gen_target kbt.settings matches 0 if score #gen_shift kbt.settings matches 3 run scoreboard players set #open_cut kbt.settings 1
+execute if score #arena_built_type kbt.settings matches 2 if score #arena_built_shift kbt.settings matches 1 if score #gen_target kbt.settings matches 3 if score #gen_shift kbt.settings matches 3 run scoreboard players set #open_cut kbt.settings 1
+execute if score #arena_built_type kbt.settings matches 3 if score #arena_built_shift kbt.settings matches 3 if score #gen_target kbt.settings matches 2 if score #gen_shift kbt.settings matches 1 run scoreboard players set #open_cut kbt.settings 1
+execute if score #arena_built_type kbt.settings matches 2 if score #arena_built_shift kbt.settings matches 1 if score #gen_target kbt.settings matches 0 if score #gen_shift kbt.settings matches 3 run scoreboard players set #open_cut kbt.settings 1
+execute if score #arena_built_type kbt.settings matches 3 if score #arena_built_shift kbt.settings matches 3 if score #gen_target kbt.settings matches 0 if score #gen_shift kbt.settings matches 3 run scoreboard players set #open_cut kbt.settings 1

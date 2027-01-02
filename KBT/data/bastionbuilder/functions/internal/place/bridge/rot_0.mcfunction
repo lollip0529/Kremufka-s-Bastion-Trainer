@@ -2,6 +2,7 @@ function bastionbuilder:internal/fast/init
 function bastionbuilder:internal/fast/br/core_lo
 function bastionbuilder:internal/fast/br/core_hi
 function bastionbuilder:internal/fast/br/wall_base_1
+execute if score #gen_precleaned kbt.settings matches 1 if score #west_used kbt.settings matches 1 run scoreboard players set #bb_clean_fixed kbt.settings 0
 function bastionbuilder:internal/fast/br/bridge
 scoreboard players add current bastion.rng 2
 execute if score random_gold bastion.settings matches 0 run setblock ~ ~ ~ structure_block{mode:"LOAD",rotation:"NONE",posX:12,posY:23,posZ:28,integrity:0.3f,name:"bastionbuilder:fast/rg/b_ent_base"}

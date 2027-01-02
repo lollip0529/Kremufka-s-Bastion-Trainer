@@ -1,3 +1,4 @@
+execute unless score #arena_drop_pad kbt.settings = #arena_pad kbt.settings run scoreboard players set #arena_drop_ticks kbt.settings 0
 execute if entity @a[scores={kbt.run=2..}] run scoreboard players set #arena_drop_ticks kbt.settings 0
 execute if entity @a[scores={kbt.creator=1}] run scoreboard players set #arena_drop_ticks kbt.settings 0
 execute if entity @a[scores={kbt.edit=1..3}] run scoreboard players set #arena_drop_ticks kbt.settings 0

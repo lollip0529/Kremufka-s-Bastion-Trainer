@@ -3,7 +3,7 @@ function kbt:practice/spawn/custom/list
 scoreboard players add #cs_count kbt.settings 1
 data modify storage kbt:custom_spawns entry set value {}
 data modify storage kbt:custom_spawns entry.pos set from entity @s Pos
-execute if score #arena_pad kbt.settings matches 1 run function kbt:practice/spawn/custom/normalize
+execute if score #arena_pad kbt.settings matches 1..2 run function kbt:practice/spawn/custom/normalize
 data modify storage kbt:custom_spawns entry.bastion_shift set value 1b
 execute if score #cs_type kbt.settings matches 0 run data modify storage kbt:custom_spawns entry.bridge_z_shift set value 1b
 execute if score #cs_type kbt.settings matches 0 run data modify storage kbt:custom_spawns entry.bridge_x_shift set value 1b

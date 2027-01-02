@@ -1,5 +1,7 @@
 scoreboard players set #ss_valid kbt.settings 0
 execute if data storage kbt:savestate current run scoreboard players set #ss_valid kbt.settings 1
+execute unless score #pad_owned kbt.settings matches 1 if data storage kbt:savestate current{pad:1b} run scoreboard players set #ss_valid kbt.settings 0
+execute unless score #lava_owned kbt.settings matches 1 if data storage kbt:savestate current{pad:2b} run scoreboard players set #ss_valid kbt.settings 0
 data modify storage kbt:savestate compare set from storage kbt:savestate current.owner
 execute store success score #ss_diff kbt.settings run data modify storage kbt:savestate compare set from entity @s UUID
 execute if score #ss_diff kbt.settings matches 1 run scoreboard players set #ss_valid kbt.settings 0

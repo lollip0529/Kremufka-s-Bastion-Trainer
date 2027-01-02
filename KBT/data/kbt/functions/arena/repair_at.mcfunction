@@ -4,6 +4,7 @@ scoreboard players remove #buried_x kbt.settings 10
 execute if score #buried_x kbt.settings matches ..935 run scoreboard players set #buried_x kbt.settings 936
 execute if score #buried_x kbt.settings matches 1041.. run scoreboard players set #buried_x kbt.settings 1040
 execute if score #arena_pad kbt.settings matches 1 run scoreboard players add #buried_x kbt.settings 1024
+execute if score #arena_pad kbt.settings matches 2 run scoreboard players add #buried_x kbt.settings 512
 execute store result storage kbt:buried corner[0] double 1 run scoreboard players get #buried_x kbt.settings
 scoreboard players operation #buried_y kbt.settings = #buried_min_y kbt.settings
 scoreboard players remove #buried_y kbt.settings 10

@@ -1,3 +1,4 @@
+execute if score #gen_precleaned kbt.settings matches 1 if score #west_used kbt.settings matches 1 run function bastionbuilder:internal/fast/br/core_lo_flow
 execute unless score #bb_clean_fixed kbt.settings matches 1 run function bastionbuilder:internal/fast/br/core_lo_full
 execute if score #bb_clean_fixed kbt.settings matches 1 run setblock ~9 ~1 ~-5 gold_block
 execute if score #bb_clean_fixed kbt.settings matches 1 run setblock ~9 ~2 ~-5 gold_block

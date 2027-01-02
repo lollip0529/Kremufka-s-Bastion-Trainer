@@ -1,4 +1,6 @@
-execute if score #debug kbt.settings matches 1 unless score #arena_pad kbt.settings matches 1 as @e[type=minecraft:piglin,tag=kbt.debug_piglin,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:debug/show
+execute if score #debug kbt.settings matches 1 unless score #arena_pad kbt.settings matches 1..2 as @e[type=minecraft:piglin,tag=kbt.debug_piglin,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:debug/show
 execute if score #debug kbt.settings matches 1 if score #arena_pad kbt.settings matches 1 as @e[type=minecraft:piglin,tag=kbt.debug_piglin,x=1960,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:debug/show
-execute if score #debug kbt.settings matches 0 unless score #arena_pad kbt.settings matches 1 as @e[type=minecraft:piglin,tag=kbt.debug_piglin,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:debug/hide
+execute if score #debug kbt.settings matches 1 if score #arena_pad kbt.settings matches 2 as @e[type=minecraft:piglin,tag=kbt.debug_piglin,x=1448,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:debug/show
+execute if score #debug kbt.settings matches 0 unless score #arena_pad kbt.settings matches 1..2 as @e[type=minecraft:piglin,tag=kbt.debug_piglin,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:debug/hide
 execute if score #debug kbt.settings matches 0 if score #arena_pad kbt.settings matches 1 as @e[type=minecraft:piglin,tag=kbt.debug_piglin,x=1960,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:debug/hide
+execute if score #debug kbt.settings matches 0 if score #arena_pad kbt.settings matches 2 as @e[type=minecraft:piglin,tag=kbt.debug_piglin,x=1448,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:debug/hide

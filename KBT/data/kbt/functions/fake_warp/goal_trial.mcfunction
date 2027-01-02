@@ -1,3 +1,4 @@
+scoreboard players remove #fw_budget kbt.settings 105
 scoreboard players add #fw_trials kbt.settings 1
 scoreboard players set #fw_range kbt.settings 21
 function kbt:fake_warp/random

@@ -62,3 +62,7 @@ execute if score #rp_dispatch kbt.settings matches 60 run function kbt:imports/c
 execute if score #rp_dispatch kbt.settings matches 61 run function kbt:imports/content/15293687-418a-47a7-b5d7-53557e050d2d/tile_61
 execute if score #rp_dispatch kbt.settings matches 62 run function kbt:imports/content/15293687-418a-47a7-b5d7-53557e050d2d/tile_62
 execute if score #rp_dispatch kbt.settings matches 63 run function kbt:imports/content/15293687-418a-47a7-b5d7-53557e050d2d/tile_63
+# Keep the original tick spacing from the first flowing lava tile onward.
+execute if score #rp_dispatch kbt.settings matches 0..18 run scoreboard players set #rp_tile_cost kbt.settings 512
+execute if score #rp_dispatch kbt.settings matches 22..26 run scoreboard players set #rp_tile_cost kbt.settings 512
+execute if score #rp_copy kbt.settings matches 1 if score #rp_indexed_tiles kbt.settings = #rp_dispatch kbt.settings unless entity @a[gamemode=!spectator] run scoreboard players add #rp_indexed_tiles kbt.settings 1

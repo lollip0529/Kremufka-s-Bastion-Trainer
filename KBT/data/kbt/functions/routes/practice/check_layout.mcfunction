@@ -1,8 +1,10 @@
 execute store result score #rp_id kbt.settings run data get storage kbt:route_practice candidate.id
+function kbt:routes/practice/validate/snapshot_row
 scoreboard players set #rp_allowed kbt.settings 1
 scoreboard players set #rp_import kbt.settings 0
 execute if data storage kbt:route_practice candidate{source:1} if data storage kbt:route_practice candidate.import_key if data storage kbt:route_practice candidate.layout{mode:"builtin",schema:1,imported:1b} run scoreboard players set #rp_import kbt.settings 1
-execute if data storage kbt:route_practice candidate{source:0} unless data storage kbt:route_practice candidate.layout{mode:"builtin",schema:1} run scoreboard players set #rp_allowed kbt.settings 0
+execute if data storage kbt:route_practice candidate{source:0} unless score #rp_v1_row kbt.settings matches 1 unless data storage kbt:route_practice candidate.layout{mode:"builtin",schema:1} run scoreboard players set #rp_allowed kbt.settings 0
+execute if score #rp_request kbt.settings matches 2 if data storage kbt:route_practice candidate.layout{mode:"snapshot"} if data storage kbt:route_practice candidate.layout.snapshot_z unless data storage kbt:route_practice candidate.layout{snapshot_z:200000.0d} unless score #rp_v1_row kbt.settings matches 1 run scoreboard players set #rp_allowed kbt.settings 0
 execute if data storage kbt:route_practice candidate{source:1} if data storage kbt:route_practice candidate.layout{mode:"builtin"} unless score #rp_import kbt.settings matches 1 run scoreboard players set #rp_allowed kbt.settings 0
 execute if score #rp_import kbt.settings matches 1 if score #rp_request kbt.settings matches 1 run scoreboard players set #rp_allowed kbt.settings 0
 execute if score #rp_request kbt.settings matches 1 if data storage kbt:route_practice candidate{source:0} run scoreboard players set #rp_allowed kbt.settings 0

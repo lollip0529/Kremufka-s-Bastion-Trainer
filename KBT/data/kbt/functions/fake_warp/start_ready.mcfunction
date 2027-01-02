@@ -1,10 +1,11 @@
 scoreboard players set #fw_ready kbt.settings 0
 scoreboard players set #fw_min_x kbt.settings 936
 execute if score #arena_pad kbt.settings matches 1 run scoreboard players set #fw_min_x kbt.settings 1960
+execute if score #arena_pad kbt.settings matches 2 run scoreboard players set #fw_min_x kbt.settings 1448
 scoreboard players operation #fw_max_x kbt.settings = #fw_min_x kbt.settings
 scoreboard players add #fw_max_x kbt.settings 127
-execute unless score #arena_pad kbt.settings matches 1 in minecraft:the_end run forceload add 936 936 1063 1063
-execute if score #arena_pad kbt.settings matches 1 in minecraft:the_end run forceload add 1960 936 2087 1063
+# Path nodes share the original End chunks across all three Nether arenas.
+execute in minecraft:the_end run forceload add 936 936 1063 1063
 scoreboard players set #fw_active kbt.settings 1
 scoreboard players set #fw_state kbt.settings 0
 scoreboard players set #fw_clock kbt.settings 0
@@ -29,8 +30,9 @@ scoreboard players set #fw_c_h kbt.settings 12289
 scoreboard players operation #fw_rng kbt.settings %= #fw_mod kbt.settings
 execute if score #fw_rng kbt.settings matches ..-1 run scoreboard players operation #fw_rng kbt.settings += #fw_mod kbt.settings
 data modify storage kbt:fake_warp results set value []
-execute unless score #arena_pad kbt.settings matches 1 as @e[type=#kbt:fake_warp/mobs,tag=bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:fake_warp/freeze
+execute unless score #arena_pad kbt.settings matches 1..2 as @e[type=#kbt:fake_warp/mobs,tag=bastion_mob,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:fake_warp/freeze
 execute if score #arena_pad kbt.settings matches 1 as @e[type=#kbt:fake_warp/mobs,tag=bastion_mob,x=1960,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:fake_warp/freeze
+execute if score #arena_pad kbt.settings matches 2 as @e[type=#kbt:fake_warp/mobs,tag=bastion_mob,x=1448,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:fake_warp/freeze
 data remove storage kbt:fake_warp mob
 execute if score #fw_total kbt.settings matches 0 run function kbt:fake_warp/finish
 execute if score #fw_active kbt.settings matches 1 run schedule function kbt:fake_warp/tick 1t replace

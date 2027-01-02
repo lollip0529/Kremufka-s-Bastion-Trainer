@@ -26,3 +26,4 @@ scoreboard players operation @s kbt.fw_h += #fw_hmax kbt.settings
 scoreboard players operation @s kbt.fw_f = @s kbt.fw_h
 scoreboard players operation @s kbt.fw_f *= #fw_c_h kbt.settings
 scoreboard players operation @s kbt.fw_f += @s kbt.fw_g
+execute if score #fw_serial kbt.settings matches 0 run function kbt:fake_warp/root_finish

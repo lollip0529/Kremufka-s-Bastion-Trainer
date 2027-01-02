@@ -1,3 +1,4 @@
+execute if score #gen_precleaned kbt.settings matches 1 if score #west_used kbt.settings matches 1 run function bastionbuilder:internal/fast/br/core_hi_flow
 execute unless score #bb_clean_fixed kbt.settings matches 1 run function bastionbuilder:internal/fast/br/core_hi_full
 execute if score #bb_clean_fixed kbt.settings matches 1 run data merge block ~9 ~48 ~4 {Items:[],LootTable:"minecraft:chests/bastion_bridge"}
 execute if score #bb_clean_fixed kbt.settings matches 1 run setblock ~8 ~41 ~30 gold_block

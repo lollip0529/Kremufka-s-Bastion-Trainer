@@ -1,0 +1,2 @@
+# A zero-width marker on a tile seam could otherwise go missing.
+execute positioned ~24 ~ ~18 unless entity @s[dx=47,dy=47,dz=47] positioned ~ ~ ~48 unless entity @s[dx=47,dy=47,dz=47] positioned ~ ~48 ~-48 unless entity @s[dx=47,dy=31,dz=47] positioned ~ ~ ~48 unless entity @s[dx=47,dy=31,dz=47] positioned ~48 ~-48 ~-48 unless entity @s[dx=47,dy=47,dz=47] positioned ~ ~ ~48 unless entity @s[dx=47,dy=47,dz=47] positioned ~ ~48 ~-48 unless entity @s[dx=47,dy=31,dz=47] positioned ~ ~ ~48 unless entity @s[dx=47,dy=31,dz=47] run scoreboard players set #ss_rock kbt.settings 0

@@ -1,4 +1,4 @@
-execute if score #arena_pad kbt.settings matches 1 run function kbt:arena/pad/home
+execute if score #arena_pad kbt.settings matches 1..2 run function kbt:arena/pad/home
 data modify storage kbt:savestate current set from storage kbt:savestate_library pending
 execute store result score #ss_slot kbt.settings run data get storage kbt:savestate current.slot
 function kbt:savestate/library/definition
@@ -16,7 +16,8 @@ execute if data storage kbt:savestate current{full:0b} run function kbt:arena/re
 execute if data storage kbt:savestate current{full:0b} unless score #arena_fire_dirty kbt.settings matches 0 run fill 936 129 936 1063 129 1063 air replace #kbt:arena/fire
 scoreboard players set #ss_tile_load kbt.settings 1
 execute if data storage kbt:savestate current{full:0b} positioned 936 128 936 run function kbt:savestate/tiles/fast_a
-execute unless data storage kbt:savestate current{full:0b} positioned 936 128 936 run function kbt:savestate/tiles/a
+execute if data storage kbt:savestate current{full:1b,compact_buried:1b} positioned 936 128 936 align xyz run function kbt:savestate/buried/transfer
+execute unless data storage kbt:savestate current{full:0b} unless data storage kbt:savestate current{full:1b,compact_buried:1b} positioned 936 128 936 run function kbt:savestate/tiles/a
 scoreboard players set #ss_action kbt.settings 1
 function kbt:savestate/entities
 function kbt:savestate/clear_restore_drops
@@ -46,6 +47,7 @@ execute if data storage kbt:savestate current.run_type run data modify storage k
 summon minecraft:armor_stand 1000 250 1000 {Tags:["kbt.rc_ss_start"],Invisible:1b,Marker:1b,NoGravity:1b,Invulnerable:1b}
 data modify entity @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1] Pos set from storage kbt:savestate current.pos
 execute if data storage kbt:savestate current{pad:1b} as @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1] at @s run tp @s ~-1024 ~ ~
+execute if data storage kbt:savestate current{pad:2b} as @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1] at @s run tp @s ~-512 ~ ~
 data modify entity @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1] Rotation set from storage kbt:savestate current.rotation
 tp @s @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start,limit=1]
 kill @e[type=minecraft:armor_stand,tag=kbt.rc_ss_start]

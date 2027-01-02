@@ -62,3 +62,4 @@ execute if score #rp_dispatch kbt.settings matches 60 run function kbt:imports/c
 execute if score #rp_dispatch kbt.settings matches 61 run function kbt:imports/content/0394b77e-2220-424a-a16a-43bba645f797/tile_61
 execute if score #rp_dispatch kbt.settings matches 62 run function kbt:imports/content/0394b77e-2220-424a-a16a-43bba645f797/tile_62
 execute if score #rp_dispatch kbt.settings matches 63 run function kbt:imports/content/0394b77e-2220-424a-a16a-43bba645f797/tile_63
+execute if score #rp_copy kbt.settings matches 1 if score #rp_indexed_tiles kbt.settings = #rp_dispatch kbt.settings unless entity @a[gamemode=!spectator] run scoreboard players add #rp_indexed_tiles kbt.settings 1

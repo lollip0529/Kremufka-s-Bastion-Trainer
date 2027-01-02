@@ -1,0 +1,9 @@
+fill ~-29 128 992 ~45 131 1049 minecraft:netherrack replace #kbt:arena/not_netherrack
+fill ~-29 132 992 ~-10 179 1020 minecraft:netherrack replace #kbt:arena/not_netherrack
+fill ~-29 132 1021 ~-10 179 1049 minecraft:netherrack replace #kbt:arena/not_netherrack
+fill ~-9 132 1030 ~28 138 1049 minecraft:netherrack replace #kbt:arena/not_netherrack
+fill ~29 132 992 ~45 179 1020 minecraft:netherrack replace #kbt:arena/not_netherrack
+fill ~29 132 1021 ~45 179 1049 minecraft:netherrack replace #kbt:arena/not_netherrack
+fill ~-9 139 1018 ~28 139 1049 minecraft:netherrack replace #kbt:arena/not_netherrack
+fill ~-9 140 1030 ~28 179 1049 minecraft:netherrack replace #kbt:arena/not_netherrack
+fill ~-29 180 992 ~45 184 1049 minecraft:netherrack replace #kbt:arena/not_netherrack

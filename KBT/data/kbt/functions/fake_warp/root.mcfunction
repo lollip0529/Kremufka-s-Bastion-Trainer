@@ -28,5 +28,6 @@ scoreboard players operation #fw_nz kbt.settings = #fw_sz kbt.settings
 scoreboard players operation #fw_nz kbt.settings -= #fw_gz kbt.settings
 scoreboard players set #fw_closest_id kbt.settings 0
 scoreboard players set #fw_is_flat_or_drop kbt.settings 0
-function kbt:fake_warp/candidate_accept
-execute in minecraft:the_end as @e[type=minecraft:armor_stand,tag=kbt.fw_node,distance=..0.05,limit=1] run function kbt:fake_warp/root_finish
+execute unless score #arena_pad kbt.settings matches 1..2 in minecraft:the_end run function kbt:fake_warp/candidate_accept
+execute if score #arena_pad kbt.settings matches 1 in minecraft:the_end positioned ~-1024 ~ ~ run function kbt:fake_warp/candidate_accept
+execute if score #arena_pad kbt.settings matches 2 in minecraft:the_end positioned ~-512 ~ ~ run function kbt:fake_warp/candidate_accept

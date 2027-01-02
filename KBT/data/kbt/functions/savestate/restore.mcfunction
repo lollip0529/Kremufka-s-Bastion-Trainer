@@ -1,37 +1,29 @@
+scoreboard players set #west_watch kbt.settings 0
 title @s actionbar {"text":"Restoring savestate","color":"aqua"}
 execute store result score #ss_slot kbt.settings run data get storage kbt:savestate current.slot
 function kbt:savestate/library/definition
 scoreboard players set #pad_wanted kbt.settings 0
 execute if score #pad_owned kbt.settings matches 1 if data storage kbt:savestate current{pad:1b} run scoreboard players set #pad_wanted kbt.settings 1
+execute if score #lava_owned kbt.settings matches 1 if data storage kbt:savestate current{pad:2b} run scoreboard players set #pad_wanted kbt.settings 2
 execute unless score #arena_pad kbt.settings = #pad_wanted kbt.settings run function kbt:arena/pad/swap
 function kbt:savestate/rules_begin
 scoreboard players set #ss_action kbt.settings 1
-execute unless score #arena_pad kbt.settings matches 1 as @e[type=!minecraft:player,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/discard_entity
+execute unless score #arena_pad kbt.settings matches 1..2 as @e[type=!minecraft:player,x=936,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/discard_entity
 execute if score #arena_pad kbt.settings matches 1 as @e[type=!minecraft:player,x=1960,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/discard_entity
-execute if data storage kbt:savestate current{full:0b} run scoreboard players operation #ss_prev_rf kbt.settings = #run_floor kbt.settings
-execute if data storage kbt:savestate current{full:0b} store result score #run_floor kbt.settings run data get storage kbt:savestate current.floor
-execute if data storage kbt:savestate current{full:0b} run scoreboard players set #arena_floor_dirty kbt.settings 1
-execute if data storage kbt:savestate current{full:0b} if entity @a[gamemode=creative,x=936,y=128,z=936,dx=127,dy=127,dz=127] run scoreboard players set #arena_outer_dirty kbt.settings 1
-execute if data storage kbt:savestate current{full:0b} if entity @a[gamemode=creative,x=936,y=128,z=936,dx=127,dy=127,dz=127] run scoreboard players set #arena_high_dirty kbt.settings 1
-execute if data storage kbt:savestate current{full:0b} if entity @a[scores={kbt.use_lava_bkt=1..}] run scoreboard players set #arena_outer_dirty kbt.settings 1
-execute if data storage kbt:savestate current{full:0b} if entity @a[scores={kbt.use_lava_bkt=1..}] run scoreboard players set #arena_high_dirty kbt.settings 1
-execute if data storage kbt:savestate current{full:0b} run function kbt:arena/floor
-execute if data storage kbt:savestate current{full:0b} run scoreboard players operation #run_floor kbt.settings = #ss_prev_rf kbt.settings
-execute if data storage kbt:savestate current{full:0b} unless score #arena_outer_dirty kbt.settings matches 0 run function kbt:arena/reset_outer
-execute if data storage kbt:savestate current{full:0b} unless score #arena_high_dirty kbt.settings matches 0 run function kbt:arena/reset_high
-execute if data storage kbt:savestate current{full:0b} unless score #arena_fire_dirty kbt.settings matches 0 run fill 936 129 936 1063 129 1063 air replace #kbt:arena/fire
+execute if score #arena_pad kbt.settings matches 2 as @e[type=!minecraft:player,x=1448,y=128,z=936,dx=127,dy=127,dz=127] run function kbt:savestate/discard_entity
+execute store success score #ss_fast kbt.settings if data storage kbt:savestate current{full:0b}
 scoreboard players set #ss_tile_load kbt.settings 1
-execute if data storage kbt:savestate current{full:0b} positioned 936 128 936 run function kbt:savestate/tiles/fast_a
-execute unless score #arena_pad kbt.settings matches 1 unless data storage kbt:savestate current{full:0b} positioned 936 128 936 run function kbt:savestate/tiles/a
-execute if score #arena_pad kbt.settings matches 1 unless data storage kbt:savestate current{full:0b} positioned 1960 128 936 run function kbt:savestate/tiles/a
+execute unless score #arena_pad kbt.settings matches 1..2 positioned 936 128 936 align xyz run function kbt:savestate/tiles/active
+execute if score #arena_pad kbt.settings matches 1 positioned 1960 128 936 align xyz run function kbt:savestate/tiles/active
+execute if score #arena_pad kbt.settings matches 2 positioned 1448 128 936 align xyz run function kbt:savestate/tiles/active
 function kbt:savestate/entities
 scoreboard players operation #ss_max_e kbt.settings > #ss_n kbt.settings
 function kbt:savestate/clear_restore_drops
 function kbt:savestate/rules_end
 function kbt:arena/invalidate
-execute if data storage kbt:savestate current{full:0b} run scoreboard players set #arena_outer_dirty kbt.settings 0
-execute if data storage kbt:savestate current{full:0b} run scoreboard players set #arena_high_dirty kbt.settings 0
-execute if data storage kbt:savestate current{full:0b} store result score #arena_built_floor kbt.settings run data get storage kbt:savestate current.floor
+execute if score #ss_fast kbt.settings matches 1 run scoreboard players set #arena_outer_dirty kbt.settings 0
+execute if score #ss_fast kbt.settings matches 1 run scoreboard players set #arena_high_dirty kbt.settings 0
+execute if score #ss_fast kbt.settings matches 1 store result score #arena_built_floor kbt.settings run data get storage kbt:savestate current.floor
 execute if data storage kbt:savestate current.run_type store result score #run_type kbt.settings run data get storage kbt:savestate current.run_type
 execute if data storage kbt:savestate current.run_floor store result score #run_floor kbt.settings run data get storage kbt:savestate current.run_floor
 scoreboard players operation #arena_type kbt.settings = #run_type kbt.settings
@@ -61,9 +53,10 @@ scoreboard players set #ss_wait kbt.settings 1
 gamemode spectator @s
 scoreboard players set #ss_health_resume kbt.settings 0
 execute if data storage kbt:savestate current.health run function kbt:savestate/player/health/restore
-execute store result score #ss_x kbt.settings run data get entity @s Pos[0] 1000
-execute store result score #ss_y kbt.settings run data get entity @s Pos[1] 1000
-execute store result score #ss_z kbt.settings run data get entity @s Pos[2] 1000
+data modify storage kbt:savestate pos set from entity @s Pos
+execute store result score #ss_x kbt.settings run data get storage kbt:savestate pos[0] 1000
+execute store result score #ss_y kbt.settings run data get storage kbt:savestate pos[1] 1000
+execute store result score #ss_z kbt.settings run data get storage kbt:savestate pos[2] 1000
 scoreboard players set #ss_hud kbt.settings 0
 function kbt:savestate/hud
 playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.5 1.0

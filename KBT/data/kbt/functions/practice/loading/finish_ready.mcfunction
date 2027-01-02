@@ -6,8 +6,9 @@ tag @a remove kbt.gp_loading
 gamemode survival @a[tag=kbt.start_player]
 effect give @a[tag=kbt.start_player] minecraft:instant_health 1 10 true
 execute as @a[tag=kbt.start_player] run function kbt:loadout/apply
-execute unless score #arena_pad kbt.settings matches 1 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/selected
+execute unless score #arena_pad kbt.settings matches 1..2 in minecraft:the_nether positioned 1000 0 1000 run function kbt:practice/spawn/selected
 execute if score #arena_pad kbt.settings matches 1 in minecraft:the_nether positioned 2024 0 1000 run function kbt:practice/spawn/selected
+execute if score #arena_pad kbt.settings matches 2 in minecraft:the_nether positioned 1512 0 1000 run function kbt:practice/spawn/selected
 execute unless score #gp_replay kbt.settings matches 1 run function kbt:practice/scenario/capture_result
 data modify storage kbt:general_practice settings set from storage kbt:general_practice menu
 function kbt:practice/scenario/apply_settings

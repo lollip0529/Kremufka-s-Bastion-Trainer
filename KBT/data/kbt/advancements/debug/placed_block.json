@@ -25,8 +25,21 @@
           }
         }
       }
+    },
+    "lava_placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "dimension": "minecraft:the_nether",
+          "position": {
+            "x": {"min": 1448, "max": 1575.999},
+            "y": {"min": 128, "max": 255.999},
+            "z": {"min": 936, "max": 1063.999}
+          }
+        }
+      }
     }
   },
-  "requirements": [["placed", "pad_placed"]],
+  "requirements": [["placed", "pad_placed", "lava_placed"]],
   "rewards": {"function": "kbt:debug/info/placed_block"}
 }

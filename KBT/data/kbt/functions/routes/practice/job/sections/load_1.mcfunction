@@ -1,6 +1,9 @@
 scoreboard players set #rp_copy kbt.settings 1
 scoreboard players set #rp_section_same kbt.settings 0
 execute if score #rp_copy kbt.settings matches 1 store success score #rp_section_same kbt.settings run execute if blocks ~0 ~0 ~16 ~15 ~15 ~31 936 128 952 all
+scoreboard players set #rp_floor_air kbt.settings 0
+execute if score #rp_copy kbt.settings matches 1 unless score #rp_section_same kbt.settings matches 1 if block ~0 ~1 ~16 minecraft:air if block 936 129 952 minecraft:air positioned 936 128 952 run function kbt:routes/practice/job/check_floor
+execute if score #rp_floor_air kbt.settings matches 1 if blocks ~0 ~1 ~16 ~15 ~15 ~31 936 129 952 all store success score #rp_section_same kbt.settings run clone ~0 ~ ~16 ~15 ~1 ~31 936 128 952 replace force
 execute if score #rp_copy kbt.settings matches 1 unless score #rp_section_same kbt.settings matches 1 store success score #rp_copy kbt.settings run clone ~0 ~0 ~16 ~15 ~15 ~31 936 128 952 replace force
 scoreboard players set #rp_section_same kbt.settings 0
 execute if score #rp_copy kbt.settings matches 1 store success score #rp_section_same kbt.settings run execute if blocks ~0 ~16 ~16 ~15 ~31 ~31 936 144 952 all

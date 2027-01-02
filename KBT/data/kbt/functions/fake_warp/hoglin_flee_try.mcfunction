@@ -1,3 +1,4 @@
+scoreboard players remove #fw_budget kbt.settings 105
 scoreboard players set #fw_ox kbt.settings 0
 execute if score #fw_fx kbt.settings matches 1.. run scoreboard players set #fw_ox kbt.settings 7
 execute if score #fw_fx kbt.settings matches ..-1 run scoreboard players set #fw_ox kbt.settings -7

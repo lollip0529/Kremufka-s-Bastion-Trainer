@@ -1,0 +1,6 @@
+# Only the original v1.0 route and movement IDs can read the second snapshot row.
+scoreboard players set #rp_v1_row kbt.settings 0
+execute store result score #rp_row_id kbt.settings run data get storage kbt:route_practice candidate.id
+execute if score #rp_request kbt.settings matches 2 if score #rc_protected kbt.settings matches 1 if score #rp_row_id kbt.settings matches 1..28 unless score #rp_row_id kbt.settings matches 18 unless score #rp_row_id kbt.settings matches 26 if data storage kbt:route_practice candidate{ready:1b,source:0,promoted:1b,layout:{mode:"snapshot",schema:1,bank:0,snapshot_z:201536.0d}} run scoreboard players set #rp_v1_row kbt.settings 1
+execute if score #rp_request kbt.settings matches 2 if score #rp_row_id kbt.settings matches 80019..80020 if data storage kbt:route_practice candidate{source:1,ready:1b,mode:"movement",layout:{bank:1,schema:1,mode:"snapshot",snapshot_z:201536.0d}} run scoreboard players set #rp_v1_row kbt.settings 1
+execute if score #rp_request kbt.settings matches 2 if score #rp_row_id kbt.settings matches 80021..80033 if data storage kbt:route_practice candidate{source:1,ready:1b,mode:"movement",layout:{bank:0,schema:1,mode:"snapshot",snapshot_z:201536.0d}} run scoreboard players set #rp_v1_row kbt.settings 1

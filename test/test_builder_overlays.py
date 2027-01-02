@@ -453,6 +453,38 @@ class OverlayTest(unittest.TestCase):
                     self.assertEqual(line.split(" run fill ")[0], "execute " + " ".join(checks))
                 self.assertTrue(covered.all(), f"{(~covered).sum()} cells left unrepaired")
 
+    def test_treasure_lava_reset(self):
+        upper = dict(placed(commands("tr/upper_lo_full")[0]))
+        holes = {(x, y - 1, z) for (x, y, z), block in upper.items()
+                 if block == "minecraft:lava" and (x, y - 1, z) not in upper}
+        levels = {}
+        for line in commands("tr/apply"):
+            if "/tr/p/walls_mid_wall_" not in line:
+                continue
+            origin = tuple(int(v[1:] or 0) for v in line.split("positioned ")[1].split()[:3])
+            name = line.split("/fast/")[1]
+            wall = nbtlib.load(BUILDER / f"structures/fast/{name}.nbt")
+            cells = placed(shifted(commands(name)[0], origin))
+            for (pos, block), entry in zip(cells, wall["blocks"]):
+                if block == "minecraft:lava":
+                    level = int(wall["palette"][entry["state"]]["Properties"]["level"])
+                    if 0 < level < 8:
+                        levels[pos] = f"lava[level={level}]"
+
+        cleared = set()
+        restored = {}
+        for line in commands("tr/clear_flow_lava"):
+            if line.startswith("execute unless score #run_floor kbt.settings matches 2 run fill "):
+                self.assertTrue(line.endswith(" air replace minecraft:lava"))
+                cleared.update(fill_area(line))
+            if line.startswith("execute if block "):
+                guard, write = line.split(" run setblock ")
+                coords, block = write.rsplit(" ", 1)
+                self.assertEqual(guard, f"execute if block {coords} lava[level=1]")
+                restored[tuple(int(v[1:]) for v in coords.split())] = block
+        self.assertEqual(cleared, holes)
+        self.assertEqual(restored, levels)
+
     def test_treasure_center_changes_restore_only_exposed_lava(self):
         shell = dict(template("tr/shell_fixed"))
         centers = [set(dict(template(f"tr/center_{i}"))) for i in range(4)]

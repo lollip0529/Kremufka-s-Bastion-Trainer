@@ -289,6 +289,125 @@ class OverlayTest(unittest.TestCase):
                 changed = product(range(x, a + 1), range(y - 130, b - 129), range(z, c + 1))
                 self.assertTrue(fixed.isdisjoint(changed), line)
 
+    def test_bridge_lava_reset(self):
+        arena = BUILDER.parent / "kbt/functions/arena"
+        core = {}
+        levels = {}
+        for name, origin in (("core_lo", (0, 130, -16)), ("core_hi", (-5, 162, 0))):
+            for line in commands(f"br/{name}_full"):
+                if "structure_block{" in line:
+                    core.update({(x, y + 130, z): block.removeprefix("minecraft:")
+                                 for (x, y, z), block in placed(line)})
+            flow = nbtlib.load(BUILDER / f"structures/fast/br/{name}_flow.nbt")
+            for block in flow["blocks"]:
+                state = flow["palette"][block["state"]]
+                if state["Name"] == "minecraft:lava":
+                    pos = tuple(a + int(b) for a, b in zip(origin, block["pos"]))
+                    levels[pos] = int(state["Properties"]["level"])
+
+        def writes(name, floor, dry, clean=1):
+            scores = {"bb_clean_fixed": clean, "run_floor": floor, "bb_br_lo_dry": dry}
+            for line in (arena / (name + ".mcfunction")).read_text().splitlines():
+                if not line or line.startswith("#"):
+                    continue
+                if line.startswith("execute "):
+                    guard, line = line.split(" run ")
+                    _, mode, _, key, _, _, target = guard.split()
+                    if (mode == "if") != (scores[key[1:]] == int(target)):
+                        continue
+                if line.startswith("function "):
+                    yield from writes(line.split("/")[-1], floor, dry, clean)
+                    continue
+                words = line.split()
+                start = tuple(int(v.lstrip("~") or 0) for v in words[1:4])
+                if words[0] == "setblock":
+                    yield start, words[4]
+                else:
+                    self.assertEqual(words[0], "fill")
+                    end = tuple(int(v.lstrip("~") or 0) for v in words[4:7])
+                    for pos in product(*(range(a, b + 1) for a, b in zip(start, end))):
+                        yield pos, words[7]
+
+        # Bridge 425019 after 41 Nether ticks, before regenerating 424242 in place.
+        spills = {(-1, 8): (159, 160, 161, 162), (3, 21): (161,), (3, 26): (186, 187),
+                  (3, 27): (186, 187), (3, 28): (186, 187), (4, 20): (159,), (4, 21): (159, 160, 161),
+                  (5, 20): (159,), (5, 21): (159, 160, 161), (5, 3): (171,), (6, 4): (171, 178),
+                  (7, 10): (162,), (7, 3): (171,), (7, 4): (171,), (7, 5): (178,), (7, 6): (178,),
+                  (8, 24): (166, 167, 168), (8, 3): (171,), (8, 4): (171,), (9, 24): (166, 167, 168),
+                  (9, 25): (166,), (9, 4): (171,), (11, 24): (169,), (12, 7): (165, 166, 167, 168),
+                  (12, 24): (169,), (14, 21): (161, 162), (14, 7): (165, 166, 167, 168),
+                  (15, 14): (154, 155), (15, 15): (154,)}
+        flow_cells = set(levels)
+        for floor in range(3):
+            with self.subTest(floor=floor):
+                reset = dict(writes("clear_dynamic_0_relative", floor, 1))
+                flow_cells.update(reset)
+                holes = dict(writes("clear_dynamic_0_relative", floor, 0))
+                self.assertLessEqual(reset.items(), holes.items())
+                for pos, level in levels.items():
+                    if 0 < level < 8:
+                        self.assertEqual(reset.get(pos), f"lava[level={level}]", pos)
+                for pos, block in holes.items():
+                    if pos in levels:
+                        self.assertEqual(block, f"lava[level={levels[pos]}]", pos)
+                    else:
+                        self.assertEqual(block, core.get(pos, "netherrack" if floor == 2 else "air"), pos)
+                # Seed -143028825 opens a hole at (14, 154, 15).
+                for x in range(13, 16):
+                    self.assertEqual(reset.get((x, 155, 15)), "air")
+                # Air rolls in the entrance can also drain into the rooms below it.
+                pockets = {(6, 20): (157, 158), (7, 18): (155, 157), (7, 19): (157, 158),
+                           (7, 20): (158, 160), (8, 17): (157, 157), (8, 18): (157, 157),
+                           (8, 19): (157, 158), (8, 20): (158, 161), (13, 20): (156, 160),
+                           (13, 28): (160, 160), (16, 24): (160, 161), (16, 25): (160, 161)}
+                if floor == 2:
+                    pockets.update({(16, 22): (155, 159), (16, 23): (159, 160)})
+                for (x, z), (low, high) in pockets.items():
+                    for y in range(low, high + 1):
+                        self.assertEqual(holes.get((x, y, z)), "air", (x, y, z))
+                if floor != 2:
+                    for (x, z), ys in spills.items():
+                        for y in ys:
+                            self.assertEqual(reset.get((x, y, z)), "air", (x, y, z))
+                    self.assertEqual(reset.get((-7, 129, 8)), "air")
+                    dirty = dict(writes("clear_dynamic_0_relative", floor, 1, 0))
+                    east = {(16, y, z) for z in (14, 15, 24, 25, 26, 27)
+                            for y in range(129, 154 if z < 24 else 162)}
+                    east.update({(9, 129, 14), (23, 129, 14), (16, 129, 7), (16, 129, 34)})
+                    for pos in east:
+                        self.assertEqual(holes.get(pos), "air", pos)
+                        self.assertEqual(dirty.get(pos), "air", pos)
+
+        # Only holes beside or below the flow can fill with lava between runs.
+        adjacent = {(x + dx, y - 130 + dy, z + dz) for x, y, z in flow_cells
+                    for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0))}
+        guarded = {tuple(int(w[1:] or 0) for w in line.split()[3:6])
+                   for line in commands("br/core_lo_check")
+                   if line.endswith("air run scoreboard players set #bb_br_lo_dry bastion.temp 0")}
+        for piece in ("core_lo_air", "core_hi_roll", "wall_base_1_gild"):
+            overlay, = [line for line in commands("br/" + piece) if '_ov1"' in line]
+            holes = set(dict(placed(overlay)))
+            self.assertEqual(holes & adjacent, guarded if piece == "core_lo_air" else set(), piece)
+
+        # Full Lava Fix may overwrite a rolled hole even before lava flows into it.
+        fixed = set()
+        positions = arena / "lava_fix/full/generate_structures.mcfunction"
+        for line in positions.read_text().splitlines():
+            if not line.startswith("execute positioned "):
+                continue
+            origin = tuple(int(w[1:] or 0) for w in line.split()[2:5])
+            piece = line.split("/")[-2]
+            for stage in ("setup", "activate", "clean"):
+                data = nbtlib.load(BUILDER / f"structures/lava_fix/{stage}/{piece}.nbt")
+                for block in data["blocks"]:
+                    if data["palette"][block["state"]]["Name"] != "minecraft:structure_void":
+                        fixed.add(tuple(a + int(b) for a, b in zip(origin, block["pos"])))
+        holes = set(dict(placed(commands("br/core_lo_air")[0])))
+        self.assertLessEqual(holes & fixed, guarded)
+        for pad in ("buried", "lava"):
+            swap = (arena / f"pad/swap_{pad}.mcfunction").read_text()
+            self.assertIn("#bb_br_lo_dry bastion.temp >< #bb_br_lo_dry ", swap)
+
     def test_dirty_repair_covers_every_cell_the_builder_can_miss(self):
         folder = BUILDER.parent / "kbt/functions/arena/buried"
         fixed = (("br", 130, ("core_lo", "core_hi", "wall_base_1", "bridge"), "0_relative"),
@@ -363,9 +482,31 @@ class OverlayTest(unittest.TestCase):
                 roll = commands(piece)
                 if any(c.endswith(f"/{piece}_gild") for c in roll):
                     roll = commands(piece + "_gild") + roll
+                if any(c.endswith(f"/{piece}_air") for c in roll):
+                    roll = roll + commands(piece + "_air")
                 undo = commands(piece + "_clean")
                 old = [i for i, line in enumerate(undo) if "integrity:" in line]
                 new = [i for i, line in enumerate(roll) if "integrity:" in line]
+                if piece in ("br/core_lo", "br/wall_base_1"):
+                    gild = dict(placed(roll[new.pop(0)]))
+                    self.assertEqual(set(gild.values()), {"minecraft:gilded_blackstone"})
+                    self.assertTrue(all(base[p] == "minecraft:blackstone" for p in gild))
+                    self.assertNotIn("minecraft:gilded_blackstone", base.values())
+                    cleared = set()
+                    for line in undo:
+                        if not line.endswith(" blackstone replace gilded_blackstone"):
+                            continue
+                        box = fill_area(line)
+                        self.assertFalse(box & cleared)
+                        bounds = [range(min(v), max(v) + 1) for v in zip(*(box & gild.keys()))]
+                        self.assertEqual(box, set(product(*bounds)))
+                        cleared.update(box)
+                    self.assertLessEqual(gild.keys(), cleared)
+                    for other in ("br/core_lo", "br/core_hi", "br/bridge", "br/wall_base_1"):
+                        if piece != other:
+                            self.assertTrue(cleared.isdisjoint(full_cells(other + "_full")))
+                    self.assertFalse(any(x < 0 or (y >= 24 and not 0 <= z < 32)
+                                         for x, y, z in cleared))
                 self.assertTrue(new)
                 self.assertEqual(len(old), len(new))
                 for i, j in zip(old, new):

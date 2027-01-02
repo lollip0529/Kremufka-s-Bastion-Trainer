@@ -10,7 +10,7 @@ execute if score #housing_center kbt.settings matches 3 run function bastionbuil
 scoreboard players set #bb_u_same bastion.temp 0
 execute if score #bb_clean_fixed kbt.settings matches 1 if score units_lower bastion.temp = #last_u_lo kbt.settings run scoreboard players set #bb_u_same bastion.temp 1
 scoreboard players set #bb_u_mask bastion.temp 0
-execute if score #bb_inplace kbt.settings matches 1 if score #bb_u_same bastion.temp matches 0 if score #bb_clean_fixed kbt.settings matches 1 if score #run_floor kbt.settings matches 0..1 if score #arena_housing_lava kbt.settings matches 0 if score #run_housing_lava kbt.settings matches 0 if score units_lower bastion.temp matches 1..100 run scoreboard players set #bb_u_mask bastion.temp 1
+execute if score #bb_inplace kbt.settings matches 1 if score #bb_u_same bastion.temp matches 0 if score #bb_clean_fixed kbt.settings matches 1 if score #run_floor kbt.settings matches 0..1 if score units_lower bastion.temp matches 1..100 run scoreboard players set #bb_u_mask bastion.temp 1
 execute if score #bb_inplace kbt.settings matches 1 if score #bb_u_same bastion.temp matches 0 if score #bb_u_mask bastion.temp matches 0 run function bastionbuilder:internal/fast/un/clear_open
 execute if score #bb_u_mask bastion.temp matches 1 run function bastionbuilder:internal/fast/un/clear_mask
 execute if score #run_floor kbt.settings matches 2 if score #bb_u_same bastion.temp matches 0 run function bastionbuilder:internal/fast/un/buried_base

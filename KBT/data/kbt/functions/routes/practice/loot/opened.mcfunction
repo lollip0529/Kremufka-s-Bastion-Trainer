@@ -1,0 +1,1 @@
+execute if score #rp_active kbt.settings matches 1 if entity @s[tag=kbt.rp_runner] at @e[type=minecraft:armor_stand,tag=kbt.rp_marker,scores={kbt.rp_type=23,kbt.rp_done=0},sort=nearest,limit=1] run function kbt:routes/practice/loot/open

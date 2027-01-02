@@ -1,4 +1,5 @@
 scoreboard players set #west_watch kbt.settings 0
+difficulty easy
 title @s actionbar {"text":"Restoring savestate","color":"aqua"}
 execute store result score #ss_slot kbt.settings run data get storage kbt:savestate current.slot
 function kbt:savestate/library/definition

@@ -26,6 +26,7 @@ function kbt:debug/gold/init
 function kbt:practice/init
 function kbt:fake_warp/init
 function kbt:loadout/init
+function kbt:misc/init
 function kbt:routes/creator/init
 function kbt:routes/builtin/init
 function kbt:routes/setup/init
@@ -43,6 +44,7 @@ function kbt:movement/playlists/init
 function kbt:movement/playlists/ui/init
 function kbt:share/init
 function kbt:imports/init
+function kbt:release/v1/init
 function kbt:practice/difficulty
 function kbt:maintenance/reset_requested_pbs
 execute in minecraft:the_nether run function kbt:debug/apply

@@ -20,3 +20,4 @@ function kbt:routes/settings/pages/navigation
 function kbt:routes/settings/fake_warp
 function kbt:routes/settings/highlights/render
 data modify block ~ ~ ~ Items[{tag:{kbt_menu:1b,kbt_action:"ranked_loot"}}].Count set value 2b
+execute if entity @s[tag=kbt.mv_settings_chest] run function kbt:movement/settings/labels

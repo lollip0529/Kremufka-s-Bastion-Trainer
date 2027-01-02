@@ -1,3 +1,4 @@
+difficulty easy
 scoreboard players set #fort_requested kbt.settings 1
 scoreboard players operation #run_type kbt.settings = #bastion kbt.settings
 execute if score #run_type kbt.settings matches 4 run function kbt:arena/random_type

@@ -47,6 +47,14 @@ execute if data storage kbt:general_practice settings.bridge_lava store result s
 scoreboard players set #housing_lava kbt.settings 0
 execute if data storage kbt:general_practice settings.housing_lava store result score #housing_lava kbt.settings run data get storage kbt:general_practice settings.housing_lava
 scoreboard players set #housing_center kbt.settings 0
+scoreboard players set #t_left_wall kbt.settings 0
+scoreboard players set #t_back_wall kbt.settings 0
+scoreboard players set #t_decay kbt.settings 1
+scoreboard players set #t_right_wall kbt.settings 0
 execute if data storage kbt:general_practice settings.housing_center store result score #housing_center kbt.settings run data get storage kbt:general_practice settings.housing_center
+execute if data storage kbt:general_practice settings.t_left_wall store result score #t_left_wall kbt.settings run data get storage kbt:general_practice settings.t_left_wall
+execute if data storage kbt:general_practice settings.t_back_wall store result score #t_back_wall kbt.settings run data get storage kbt:general_practice settings.t_back_wall
+execute if data storage kbt:general_practice settings.t_decay store result score #t_decay kbt.settings run data get storage kbt:general_practice settings.t_decay
+execute if data storage kbt:general_practice settings.t_right_wall store result score #t_right_wall kbt.settings run data get storage kbt:general_practice settings.t_right_wall
 execute if data storage kbt:general_practice settings.ranked_loot store result score #ranked_loot kbt.settings run data get storage kbt:general_practice settings.ranked_loot
 execute if data storage kbt:general_practice settings.saturation store result score #saturation kbt.settings run data get storage kbt:general_practice settings.saturation

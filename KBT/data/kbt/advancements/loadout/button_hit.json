@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:pufferfish",
+          "nbt": "{Tags:[\"kbt.loadout_hitbox\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {"function": "kbt:loadout/button/hit"}
+}

@@ -35,3 +35,7 @@ execute store result storage kbt:share arena.t_wall int 1 run scoreboard players
 execute store result storage kbt:share arena.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings
 execute if data storage kbt:share arena{bastion:2} if score #run_housing_lava kbt.settings matches 1 run data modify storage kbt:share arena.housing_lava set value 1
 execute if data storage kbt:share arena{bastion:2} if score #housing_center kbt.settings matches 1..3 store result storage kbt:share arena.housing_center int 1 run scoreboard players get #housing_center kbt.settings
+execute if data storage kbt:share arena{bastion:1} if score #t_left_wall kbt.settings matches 0..3 store result storage kbt:share arena.t_left_wall int 1 run scoreboard players get #t_left_wall kbt.settings
+execute if data storage kbt:share arena{bastion:1} if score #t_back_wall kbt.settings matches 0..3 store result storage kbt:share arena.t_back_wall int 1 run scoreboard players get #t_back_wall kbt.settings
+execute if data storage kbt:share arena{bastion:1} if score #t_decay kbt.settings matches 0..2 store result storage kbt:share arena.t_decay int 1 run scoreboard players get #t_decay kbt.settings
+execute if data storage kbt:share arena{bastion:1} if score #t_right_wall kbt.settings matches 0..3 store result storage kbt:share arena.t_right_wall int 1 run scoreboard players get #t_right_wall kbt.settings

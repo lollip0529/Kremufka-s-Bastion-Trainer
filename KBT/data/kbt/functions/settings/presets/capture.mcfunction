@@ -33,3 +33,7 @@ execute store result storage kbt:presets selected.settings.custom_stables int 1 
 execute store result storage kbt:presets selected.settings.bridge_lava int 1 run scoreboard players get #bridge_lava kbt.settings
 execute store result storage kbt:presets selected.settings.housing_lava int 1 run scoreboard players get #housing_lava kbt.settings
 execute store result storage kbt:presets selected.settings.housing_center int 1 run scoreboard players get #housing_center kbt.settings
+execute store result storage kbt:presets selected.settings.t_left_wall int 1 run scoreboard players get #t_left_wall kbt.settings
+execute store result storage kbt:presets selected.settings.t_back_wall int 1 run scoreboard players get #t_back_wall kbt.settings
+execute store result storage kbt:presets selected.settings.t_decay int 1 run scoreboard players get #t_decay kbt.settings
+execute store result storage kbt:presets selected.settings.t_right_wall int 1 run scoreboard players get #t_right_wall kbt.settings

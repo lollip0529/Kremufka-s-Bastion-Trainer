@@ -9,11 +9,11 @@ scoreboard players operation #loc_angle kbt.settings %= #loc_full kbt.settings
 scoreboard players add #loc_angle kbt.settings 382
 scoreboard players operation #loc_angle kbt.settings %= #loc_full kbt.settings
 scoreboard players operation #loc_angle kbt.settings /= #loc_sector kbt.settings
-execute if score #loc_angle kbt.settings matches 0 run data modify storage kbt:route_timer display.locator set value '[{"text":" | ","color":"gray"},{"text":"↑","color":"yellow"}]'
-execute if score #loc_angle kbt.settings matches 1 run data modify storage kbt:route_timer display.locator set value '[{"text":" | ","color":"gray"},{"text":"↗","color":"yellow"}]'
-execute if score #loc_angle kbt.settings matches 2 run data modify storage kbt:route_timer display.locator set value '[{"text":" | ","color":"gray"},{"text":"→","color":"yellow"}]'
-execute if score #loc_angle kbt.settings matches 3 run data modify storage kbt:route_timer display.locator set value '[{"text":" | ","color":"gray"},{"text":"↘","color":"yellow"}]'
-execute if score #loc_angle kbt.settings matches 4 run data modify storage kbt:route_timer display.locator set value '[{"text":" | ","color":"gray"},{"text":"↓","color":"yellow"}]'
-execute if score #loc_angle kbt.settings matches 5 run data modify storage kbt:route_timer display.locator set value '[{"text":" | ","color":"gray"},{"text":"↙","color":"yellow"}]'
-execute if score #loc_angle kbt.settings matches 6 run data modify storage kbt:route_timer display.locator set value '[{"text":" | ","color":"gray"},{"text":"←","color":"yellow"}]'
-execute if score #loc_angle kbt.settings matches 7 run data modify storage kbt:route_timer display.locator set value '[{"text":" | ","color":"gray"},{"text":"↖","color":"yellow"}]'
+execute if score #loc_angle kbt.settings matches 0 run data modify storage kbt:route_timer display.locator set value '{"text":"↑","color":"yellow"}'
+execute if score #loc_angle kbt.settings matches 1 run data modify storage kbt:route_timer display.locator set value '{"text":"↗","color":"yellow"}'
+execute if score #loc_angle kbt.settings matches 2 run data modify storage kbt:route_timer display.locator set value '{"text":"→","color":"yellow"}'
+execute if score #loc_angle kbt.settings matches 3 run data modify storage kbt:route_timer display.locator set value '{"text":"↘","color":"yellow"}'
+execute if score #loc_angle kbt.settings matches 4 run data modify storage kbt:route_timer display.locator set value '{"text":"↓","color":"yellow"}'
+execute if score #loc_angle kbt.settings matches 5 run data modify storage kbt:route_timer display.locator set value '{"text":"↙","color":"yellow"}'
+execute if score #loc_angle kbt.settings matches 6 run data modify storage kbt:route_timer display.locator set value '{"text":"←","color":"yellow"}'
+execute if score #loc_angle kbt.settings matches 7 run data modify storage kbt:route_timer display.locator set value '{"text":"↖","color":"yellow"}'

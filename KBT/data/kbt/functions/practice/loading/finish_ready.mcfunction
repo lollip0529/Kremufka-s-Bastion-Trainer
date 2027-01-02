@@ -1,3 +1,4 @@
+difficulty easy
 schedule clear kbt:practice/loading/tick
 execute if data storage kbt:general_practice loading.settings run function kbt:practice/loading/resume
 scoreboard players set #gp_loading kbt.settings 0

@@ -122,6 +122,7 @@ scoreboard players operation #bb_hs_lower_start bastion.temp >< #bb_hs_lower_sta
 scoreboard players operation #bb_hs_wall_0 bastion.temp >< #bb_hs_wall_0 kbt.parked
 scoreboard players operation #bb_hs_wall_1 bastion.temp >< #bb_hs_wall_1 kbt.parked
 scoreboard players operation #bb_hs_wall_start bastion.temp >< #bb_hs_wall_start kbt.parked
+scoreboard players operation #bb_tr_decay bastion.temp >< #bb_tr_decay kbt.parked
 scoreboard players operation #bb_tr_ext_end bastion.temp >< #bb_tr_ext_end kbt.parked
 scoreboard players operation #bb_tr_ext_start bastion.temp >< #bb_tr_ext_start kbt.parked
 scoreboard players operation #bb_tr_hi_end bastion.temp >< #bb_tr_hi_end kbt.parked

@@ -1,4 +1,6 @@
 data modify storage kbt:imports runtime.current_record set from storage kbt:imports runtime.current_entry.record
+execute if data storage kbt:imports runtime.current_old{promoted:1b,source:0} run data modify storage kbt:imports runtime.current_record.promoted set value 1b
+execute if data storage kbt:imports runtime.current_old{promoted:1b,source:0} run data modify storage kbt:imports runtime.current_record.source set value 0
 execute store result storage kbt:imports runtime.current_record.id int 1 run scoreboard players get #ki_id kbt.settings
 scoreboard players set #ki_old_id kbt.settings 0
 scoreboard players set #ki_record_generation kbt.settings 0

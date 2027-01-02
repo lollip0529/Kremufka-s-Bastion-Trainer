@@ -1,4 +1,4 @@
-title @s actionbar {"text":"Saving savestate","color":"aqua"}
+title @s actionbar {"text":"Creating savestate","color":"aqua"}
 data modify storage kbt:savestate draft set value {entities:[],scores:{},mode:0}
 execute if score #arena_pad kbt.settings matches 1..2 store result storage kbt:savestate draft.pad byte 1 run scoreboard players get #arena_pad kbt.settings
 execute if entity @s[tag=kbt.rp_context] run data modify storage kbt:savestate draft.mode set value 1
@@ -47,6 +47,4 @@ data modify storage kbt:savestate current set from storage kbt:savestate draft
 data remove storage kbt:savestate draft
 data remove storage kbt:savestate entity
 data remove storage kbt:savestate labels
-data modify storage kbt:savestate_library pending set from storage kbt:savestate current
-scoreboard players set #ss_archive_job kbt.settings 1
-function kbt:savestate/archive/queue
+function kbt:savestate/pending/capture

@@ -9,6 +9,7 @@ from pathlib import Path
 
 
 KBT = Path(__file__).resolve().parents[1] / "KBT/data/kbt"
+PAD_X = (936, 1960, 1448)
 
 
 def lines(name):
@@ -18,6 +19,16 @@ def lines(name):
 
 def visible_name(component):
     return component["text"] + "".join(map(visible_name, component.get("extra", [])))
+
+
+def on_pad(name, pad):
+    for line in lines(name):
+        guard = re.search(r"(if|unless) score #arena_pad kbt.settings matches (\d+)(?:\.\.(\d+))?", line)
+        if guard:
+            matches = pad is not None and int(guard[2]) <= pad <= int(guard[3] or guard[2])
+            if matches != (guard[1] == "if"):
+                continue
+        yield line
 
 
 class TickPaths(unittest.TestCase):
@@ -50,6 +61,22 @@ class TickPaths(unittest.TestCase):
                 if "CustomName:" in line:
                     name, component = re.search(r"""name=(.+?),nbt=\{CustomName:'(.+?)'\}""", line).groups()
                     self.assertEqual(json.loads(name), visible_name(json.loads(component)))
+
+    def test_lobby_marker_repairs_stay_active(self):
+        upkeep = lines("lobby/maintain_markers")
+        viewer_count = upkeep.index("execute store result score #label_viewers kbt.settings if entity @a")
+        labels = [line for line in upkeep if "run function kbt:ui/gradients/" in line]
+        self.assertEqual(len(labels), 2)
+        for line in labels:
+            self.assertIn("if score #label_viewers kbt.settings matches 1.. ", line)
+            self.assertGreater(upkeep.index(line), viewer_count)
+        repairs = [line for line in upkeep if "run function kbt:markers/" in line]
+        self.assertEqual(len(repairs), 5)
+        self.assertTrue(all("#label_viewers" not in line for line in repairs))
+        filters, = [line for line in upkeep if "players remove #label_viewers" in line]
+        self.assertIn("@a[gamemode=survival,scores={kbt.gp_timer=1..2,kbt.run=1..2}", filters)
+        self.assertLess(viewer_count, upkeep.index(filters))
+        self.assertLess(upkeep.index(filters), upkeep.index(labels[0]))
 
     def test_mining_predicate_covers_reset(self):
         mining = "practice/movement/mining/"
@@ -88,11 +115,65 @@ class TickPaths(unittest.TestCase):
         self.assertEqual(slots, labels)
         self.assertEqual(len(set(slots)), len(labels))
 
-    def test_warp_anchors_fit_signed_scores_on_both_pads(self):
+    def test_only_active_arena_is_selected(self):
+        paths = {
+            "debug/apply": 2, "debug/glow/update": 3, "debug/gold/count": 1,
+            "debug/info/barter_scan": 2, "debug/info/refresh": 1, "debug/initialize": 1,
+            "fake_warp/start_ready": 1, "fake_warp/replay_ready": 1,
+            "savestate/input": 1, "savestate/clear_restore_drops": 1,
+            "savestate/save_check": 1, "savestate/save_ready": 1, "savestate/restore": 1,
+        }
+        for pad in (None, 0, 1, 2):
+            x = PAD_X[pad or 0]
+            for path, count in paths.items():
+                with self.subTest(pad=pad, path=path):
+                    selectors = [int(m) for line in on_pad(path, pad) for m in
+                                 re.findall(r"\bx=(\d+),y=128,z=936,dx=127,dy=127,dz=127", line)]
+                    self.assertEqual(selectors, [x] * count)
+            for path in ("savestate/entities", "savestate/recover_entities",
+                         "savestate/save_ready", "savestate/restore"):
+                origins = [line.split(" positioned ")[1].split(" run ")[0]
+                           for line in on_pad(path, pad) if " positioned " in line]
+                self.assertEqual(origins, [f"{x} 128 936 align xyz"], (pad, path))
+
+    def test_savestate_pad_round_trip(self):
+        restore = lines("savestate/restore")
+        for pad, x in enumerate(PAD_X):
+            capture = list(on_pad("savestate/save_ready", pad))
+            saved = [line.split("draft.pad ")[1] for line in capture if "draft.pad " in line]
+            self.assertEqual(saved, ["byte 1 run scoreboard players get #arena_pad kbt.settings"] if pad else [])
+            targets = [int(line.split()[-1]) for line in restore if "set #pad_wanted" in line
+                       and ("current{pad:" not in line or f"current{{pad:{pad}b}}" in line)]
+            self.assertEqual(targets[-1], pad)
+            core = [int(m) for line in capture for m in
+                    re.findall(r"\bx=(\d+),y=128,z=960,dx=95,dy=79,dz=95", line)]
+            self.assertEqual(core, [] if pad == 1 else [x + 24])
+
+    def test_warp_routes_nodes_through_one_end_region(self):
         start = lines("fake_warp/start_ready")
-        boxes = [list(map(int, line.split("forceload add ")[1].split()))
-                 for line in start if "forceload add " in line]
-        self.assertEqual(boxes, [[936, 936, 1063, 1063], [1960, 936, 2087, 1063]])
+        self.assertEqual([line for line in start if "forceload add " in line],
+                         ["execute in minecraft:the_end run forceload add 936 936 1063 1063"])
+        for pad in (None, 0, 1, 2):
+            x = PAD_X[pad or 0]
+            active = list(on_pad("fake_warp/start_ready", pad))
+            self.assertEqual([int(line.split()[-1]) for line in active if "set #fw_min_x " in line][-1], x)
+            for path, origin in (("fake_warp/check_ready", 936), ("savestate/input", x)):
+                probes = [line.split("run function kbt:")[1] for line in on_pad(path, pad)
+                          if line.endswith("/check_chunks")]
+                self.assertEqual(len(probes), 1)
+                self.assertIn(f"positioned {origin} 128 936", lines(probes[0])[0])
+            for dimension, paths, delta in (
+                    ("end", ("root", "candidate", "work_loop"), 936 - x),
+                    ("nether", ("select_node", "search_partial", "backtrack"), x - 936)):
+                for path in paths:
+                    marker = " in minecraft:the_" + dimension
+                    suffix, = [line.split(marker)[1].split(" run ")[0]
+                               for line in on_pad("fake_warp/" + path, pad) if marker in line]
+                    self.assertEqual(suffix, f" positioned ~{delta} ~ ~" if delta else "", (path, pad))
+            self.assertTrue(all(" at @s as @e[" in line for line in on_pad("fake_warp/backtrack", pad)))
+
+    def test_warp_anchors_fit_signed_scores_on_all_pads(self):
+        boxes = [[x, 936, x + 127, 1063] for x in PAD_X]
         save = lines("fake_warp/save_anchor")
         hold = lines("fake_warp/hold")
         for i, axis in enumerate("xyz"):
@@ -111,7 +192,8 @@ class TickPaths(unittest.TestCase):
         match = lines("fake_warp/replay_match")[0]
         tests = re.findall(r"if score @s (kbt\.fw_\w) ([<>]=) (#\w+)", match)
         compare = {"<=": operator.le, ">=": operator.ge}
-        for origin in ((1000.5, 146.2, 973.125), (2024.5, 146.2, 973.125)):
+        for x in PAD_X:
+            origin = (x + 64.5, 146.2, 973.125)
             scores = {}
             for line in origins:
                 if ".origin[" in line:

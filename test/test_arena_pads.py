@@ -1,4 +1,4 @@
-"""Check the second Nether arena against the builder's actual state and templates."""
+"""Check the Nether arenas against the builder's actual state and templates."""
 from functools import lru_cache
 from hashlib import sha256
 from itertools import product
@@ -12,6 +12,7 @@ import nbtlib
 
 DATA = Path(__file__).resolve().parents[1] / "KBT/data"
 BUILDER = DATA / "bastionbuilder/functions/internal"
+OFFSETS = (0, 1024, 512)
 
 
 def commands(name):
@@ -30,13 +31,13 @@ class ArenaPads(unittest.TestCase):
             for choice in range(1, count + 1):
                 with self.subTest(name=name, choice=choice):
                     targets = []
-                    for guard in ("unless", "if"):
+                    for guard, pad in (("unless", "1..2"), ("if", "1"), ("if", "2")):
                         prefix = (f"execute if score #spawn_pick kbt.settings matches {choice} {guard} "
-                                  "score #arena_pad kbt.settings matches 1 run tp @a[tag=kbt.start_player] ")
+                                  f"score #arena_pad kbt.settings matches {pad} run tp @a[tag=kbt.start_player] ")
                         target, = [line[len(prefix):] for line in lines if line.startswith(prefix)]
                         targets.append(tuple(map(float, target.split())))
                     x, y, z = targets[0]
-                    self.assertEqual(targets[1], (x + 1024, y, z))
+                    self.assertEqual(targets, [(x + offset, y, z) for offset in OFFSETS])
 
     def test_fortress_marker_shares_the_spawner_ticket(self):
         room = nbtlib.load(DATA / "kbt/structures/fortpie.nbt")
@@ -96,15 +97,15 @@ class ArenaPads(unittest.TestCase):
             self.assertEqual(sides.pop((("z", str(z)),)), (7, 1064 - z))
         self.assertFalse(sides)
 
-    def test_barter_tags_are_limited_to_the_two_arenas(self):
+    def test_barter_tags_are_limited_to_the_arenas(self):
         loot = json.loads((DATA / "minecraft/loot_tables/gameplay/piglin_bartering.json").read_text())
         self.assertCountEqual([f["function"] for f in loot["functions"]], ["minecraft:set_nbt", "minecraft:copy_nbt"])
         for fn in loot["functions"]:
             self.assertEqual(fn["conditions"], [{"condition": "minecraft:reference", "name": "kbt:arena_barter"}])
         match = json.loads((DATA / "kbt/predicates/arena_barter.json").read_text())
         self.assertEqual(match["condition"], "minecraft:alternative")
-        self.assertEqual(len(match["terms"]), 2)
-        for offset, term in zip((0, 1024), match["terms"]):
+        self.assertEqual(len(match["terms"]), len(OFFSETS))
+        for offset, term in zip(OFFSETS, match["terms"]):
             self.assertEqual(term["entity"], "this")
             self.assertEqual(term["predicate"]["type"], "minecraft:piglin")
             location = term["predicate"]["location"]
@@ -116,7 +117,9 @@ class ArenaPads(unittest.TestCase):
 
     def test_swap_preserves_each_slot_and_overlay_once(self):
         parked = {}
-        for line in commands("pad/swap"):
+        buried = commands("pad/swap_buried")
+        self.assertEqual(commands("pad/swap_lava"), [s.replace("kbt.parked", "kbt.lavapark") for s in buried])
+        for line in buried:
             if " >< " in line:
                 name, objective, _, other, dest = line.split()[3:]
                 self.assertEqual((other, dest), (name, "kbt.parked"))
@@ -137,28 +140,110 @@ class ArenaPads(unittest.TestCase):
         for name in seeds:
             self.assertEqual(parked[name], "bastion.temp")
 
+    def test_every_transition_leaves_the_other_arenas_intact(self):
+        slots = [0, 1, 2]
+        calls = [line.split() for line in commands("pad/swap") if "/swap_" in line]
+        self.assertEqual(len(calls), 4)
+        for wanted in (1, 2, 0, 2, 1, 0):
+            scores = {"#arena_pad": slots[0], "#pad_wanted": wanted}
+            for fields in calls:
+                self.assertEqual(fields[:3], ["execute", "if", "score"])
+                self.assertEqual(fields[4:6], ["kbt.settings", "matches"])
+                if scores[fields[3]] == int(fields[6]):
+                    ix = {"kbt:arena/pad/swap_buried": 1, "kbt:arena/pad/swap_lava": 2}[fields[-1]]
+                    slots[0], slots[ix] = slots[ix], slots[0]
+            expected = [0, 1, 2]
+            expected[0], expected[wanted] = expected[wanted], 0
+            self.assertEqual(slots, expected)
+
     def test_chunks_match_forced_region(self):
         probes = [line.split("if blocks ")[1].split() for line in commands("pad/probe") if "if blocks " in line]
-        for center in (1000, 2024):
+        for offset in OFFSETS:
+            center = 1000 + offset
             chunks = {(x // 16, z // 16) for x in range(center - 64, center + 64) for z in range(936, 1064)}
             self.assertCountEqual(chunks, [((center - 64 + relative(p[0])) // 16, int(p[2]) // 16) for p in probes])
             self.assertEqual(center % 16, 1000 % 16)
 
+    def test_failed_claim_only_unloads_the_chunks_it_added(self):
+        capture = commands("pad/tickets/capture")
+        release = commands("pad/tickets/release")
+        column = commands("pad/tickets/column")
+        chunk = commands("pad/tickets/chunk")
+        self.assertEqual(capture[-2:], release[-3:-1])
+        nx = int(capture[-2].split()[-1])
+        nz = int(column[0].split()[-1])
+        steps = [tuple(map(relative, row.split(" positioned ")[1].split()[:3]))
+                 for row in (column[-1], chunk[-1])]
+        self.assertEqual(steps, [(16, 0, 0), (0, 0, 16)])
+        self.assertTrue(any("mask[-1] byte 1 run forceload query ~ ~" in line for line in chunk))
+        self.assertTrue(any("score #pad_held kbt.settings run data get storage kbt:pad mask[0]" in line
+                            for line in chunk))
+        remove, = [line for line in chunk if "forceload remove" in line]
+        self.assertIn("if score #pad_held kbt.settings matches 0 run forceload remove ~ ~", remove)
+        for path, name in (("pad", "buried"), ("pad/lava", "lava")):
+            reserve = commands(path + "/reserve")
+            rectangle, = [line.split("forceload add ")[1] for line in reserve if "forceload add" in line]
+            x, z, x2, z2 = map(int, rectangle.split())
+            self.assertIn(f"positioned {x} 128 {z} run function kbt:arena/pad/tickets/capture", reserve[0])
+            self.assertEqual({(x // 16 + i, z // 16 + j) for i, j in product(range(nx), range(nz))},
+                             set(product(range(x // 16, x2 // 16 + 1), range(z // 16, z2 // 16 + 1))))
+            fallback, = [s for s in commands(path + "/claim") if s.endswith("tickets/release")]
+            self.assertIn(f"if data storage kbt:pad {name} positioned {x} 128 {z}", fallback)
+            self.assertIn("unless score", fallback)
+
+    def test_bucket_use_repairs_flowing_lava_before_reuse(self):
+        for path in ("reset_for_gen", "pad/swap", "buried/prepare"):
+            lines = commands(path)
+            scoop = lines.index("execute if entity @a[scores={kbt.use_bucket=1..}] run function kbt:arena/mark_bucket")
+            self.assertLess(scoop, lines.index("scoreboard players set @a kbt.use_bucket 0"))
+        self.assertIn("execute if score #arena_built_floor kbt.settings matches 1 run scoreboard players set "
+                      "#arena_floor_dirty kbt.settings 1", commands("mark_bucket"))
+        lava, = [line for line in commands("floor") if line.endswith("floor_lava")]
+        self.assertIn("unless score #arena_floor_dirty kbt.settings matches 0", lava)
+        flow, = [line for line in commands("floor_lava_relative") if line.endswith("lava[level=0]")]
+        self.assertIn("unless score #arena_floor_dirty kbt.settings matches -1", flow)
+
     def test_claim_checks_every_tile_including_roof(self):
-        claim = commands("pad/claim")
-        checks = [tuple(map(int, line.split()[3:12])) for line in claim if line.startswith("execute if blocks ")]
+        body = commands("pad/check_body")
+        checks = [tuple(map(relative, line.split()[3:12])) for line in body if line.startswith("execute if blocks ")]
         self.assertEqual(checks[:3], [
-            (1960, 129, 936, 1974, 129, 936, 1961, 129, 936),
-            (1960, 129, 936, 1975, 129, 950, 1960, 129, 937),
-            (1960, 129, 936, 1975, 254, 951, 1960, 130, 936),
+            (0, 129, 936, 14, 129, 936, 1, 129, 936),
+            (0, 129, 936, 15, 129, 950, 0, 129, 937),
+            (0, 129, 936, 15, 254, 951, 0, 130, 936),
         ])
-        tiles = list(product(range(1960, 2088, 16), range(936, 1064, 16)))
-        self.assertCountEqual(checks[3:], [(1960, 129, 936, 1975, 255, 951, x, 129, z) for x, z in tiles[1:]])
-        self.assertCountEqual([tuple(map(int, line.split()[9:12])) for line in commands("pad/check_roof")
+        tiles = list(product(range(0, 128, 16), range(936, 1064, 16)))
+        self.assertCountEqual(checks[3:], [(0, 129, 936, 15, 255, 951, x, 129, z) for x, z in tiles[1:]])
+        self.assertCountEqual([tuple(map(relative, line.split()[9:12])) for line in commands("pad/check_roof")
                                if "unless blocks" in line], [(x, 128, z) for x, z in tiles])
-        self.assertTrue(any("unless blocks 1960 128 936 2087 128 1063 1960 129 936 all" in line for line in claim))
-        own = next(line for line in claim if line.endswith("set #pad_owned kbt.settings 1"))
-        self.assertIn(f"matches {len(checks) + 1} unless entity @e[x=1960,y=128,z=936,dx=127,dy=127,dz=127]", own)
+        for line in body + commands("pad/check_roof"):
+            if " blocks " in line:
+                self.assertTrue(all(line.split()[i].startswith("~") for i in (3, 6, 9)))
+        for path, x, key in (("pad", 1960, "pad"), ("pad/lava", 1448, "lava")):
+            claim = commands(path + "/claim")
+            own = next(line for line in claim if line.endswith(f"set #{key}_owned kbt.settings 1"))
+            self.assertIn(f"matches {len(checks) + 1} unless entity @e[x={x},y=128,z=936,dx=127,dy=127,dz=127]", own)
+            self.assertTrue(any(f"positioned {x} 129 936" in line for line in claim))
+        self.assertTrue(any("unless blocks 1960 128 936 2087 128 1063 1960 129 936 all" in line
+                            for line in commands("pad/claim")))
+
+    def test_lava_claim_requires_every_source_and_the_rim(self):
+        check = commands("pad/lava/check_floor")
+        self.assertIn("execute unless block 1449 128 937 minecraft:lava[level=0] run scoreboard players set "
+                      "#pad_ok kbt.settings 0", check)
+        self.assertTrue(any("if block 1448 128 936 minecraft:netherrack" in line
+                            for line in commands("pad/lava/check")))
+        known = {(1448, 936): "rock", (1449, 937): "lava"}
+        for line in check:
+            if "unless blocks" not in line:
+                continue
+            self.assertTrue(line.endswith("all run scoreboard players set #pad_ok kbt.settings 0"))
+            x, y, z, x2, y2, z2, dx, dy, dz = map(int, line.split()[3:12])
+            self.assertEqual((y, y2, dy), (128, 128, 128))
+            for i, j in product(range(x, x2 + 1), range(z, z2 + 1)):
+                dest = (dx + i - x, dz + j - z)
+                self.assertEqual(known.setdefault(dest, known[i, j]), known[i, j])
+        self.assertEqual(known, {(x, z): "lava" if 1448 < x < 1575 and 936 < z < 1063 else "rock"
+                                 for x, z in product(range(1448, 1576), range(936, 1064))})
 
     def test_housing_matches_original_buried_template(self):
         folder = BUILDER / "fast/un"

@@ -54,10 +54,11 @@ def fill_area(line):
 
 
 @lru_cache(None)
-def full_cells(name):
+def full_cells(name, unconditional=False):
     return {p for line in commands(name)
             if "structure_block{" in line and "integrity:" not in line
             and "unless score #run_floor" not in line
+            and (not unconditional or line.startswith("setblock "))
             for p, block in placed(line) if block != "minecraft:structure_void"}
 
 
@@ -67,17 +68,17 @@ def piece_cells(line):
     return {(x + a, y + b, z + c) for a, b, c in full_cells(name)}
 
 
-def fixed_lower_cells(family):
+def fixed_lower_cells(family, same_type=True):
     if family == "un":
         cells = set()
-        for name in ("buried_shell", "buried_base"):
+        for name in (("buried_shell", "buried_base") if same_type else ("buried_base",)):
             for line in commands("un/" + name):
                 if line.startswith("fill "):
                     cells.update(fill_area(line))
         for i in range(100):
             layout = set()
             for line in commands(f"un/reset/{i}"):
-                if "fill " in line:
+                if line.startswith("fill ") or (same_type and "fill " in line):
                     layout.update(fill_area(line))
             for line in commands(f"un/l_{i}"):
                 layout.update(piece_cells(line))
@@ -153,6 +154,141 @@ def repeat_commands(family, previous):
 
 
 class OverlayTest(unittest.TestCase):
+    def test_open_housing_skips_only_solid_cells(self):
+        def area(rows):
+            cleared = set()
+            for line in rows:
+                if not line.startswith("fill "):
+                    continue
+                self.assertTrue(line.endswith(" air replace #kbt:arena/not_air"))
+                x, y, z, a, b, c = (int(n.lstrip("~") or 0) for n in line.split()[1:7])
+                cleared.update(product(range(x, a + 1), range(y - 129, b - 128), range(z, c + 1)))
+            return cleared
+
+        full = area(commands("un/clear_open"))
+        self.assertEqual(len(full), 46 * 24 * 46)
+        program = commands("un/clear_mask")
+        shared = area(program)
+        self.assertEqual(program[-1], "setblock ~ ~1 ~ redstone_block")
+        choices = [line for line in program if "structure_block{" in line]
+        self.assertEqual(len(choices), 100)
+        plain = {"minecraft:" + name for name in ("basalt", "polished_basalt", "blackstone",
+                 "chiseled_polished_blackstone", "polished_blackstone_bricks", "cracked_polished_blackstone_bricks")}
+        for i, load in enumerate(choices):
+            self.assertTrue(load.startswith(f"execute if score units_lower bastion.temp matches {i + 1} "
+                                            "run setblock ~ ~ ~ structure_block{"))
+            holes = {pos for pos, block in placed(load) if block == "minecraft:air"}
+            self.assertEqual(len(holes), len(placed(load)))
+            self.assertEqual(holes & shared, {(0, 0, 0), (0, 1, 0)})
+            self.assertLessEqual(shared | holes, full)
+            held = full - shared - holes
+            solid = set()
+            for call in commands(f"un/l_{i}"):
+                origin = tuple(int(n[1:] or 0) for n in call.split()[2:5])
+                piece = commands(call.split("/fast/")[1])
+                base, = [line for line in piece if 'name:"bastionbuilder:fast/un/p/' in line]
+                self.assertTrue(base.startswith("execute unless score #run_floor kbt.settings matches 2 run "))
+                self.assertNotIn("integrity:", base)
+                for pos, block in placed(shifted(base, origin)):
+                    if block in {"minecraft:chest", "minecraft:spawner", "minecraft:lava"}:
+                        self.assertIn(pos, shared)
+                    if pos in held:
+                        self.assertIn(block, plain)
+                        self.assertNotIn(pos, solid)
+                        solid.add(pos)
+            self.assertEqual(len(held), len(solid), i)
+
+    def test_switches_skip_only_cells_written_by_every_incoming_layout(self):
+        root = BUILDER.parent / "kbt/functions/arena"
+        origins = ((991, 130, 991), (991, 132, 992), (992, 129, 992), (991, 130, 991))
+        parts = (("br", ("core_lo", "core_hi", "wall_base_1", "bridge")),
+                 ("tr", ("shell", "upper_lo", "upper_hi")),
+                 ("un", ("fixed_walls", "fixed_right")), ("hs", ("wall_base",)))
+
+        def mask(name, origin):
+            grid = np.zeros((128, 128, 128), dtype=bool)
+            ending = (" minecraft:netherrack replace #kbt:arena/not_netherrack" if name.startswith("buried/")
+                      else " air replace #kbt:arena/not_air")
+            for line in (root / (name + ".mcfunction")).read_text().splitlines():
+                self.assertTrue(line.startswith("fill "))
+                self.assertTrue(line.endswith(ending))
+                coords = [int(w[1:] or 0) + origin[i % 3] if w.startswith("~") else int(w)
+                          for i, w in enumerate(line.split()[1:7])]
+                for a, b, base in zip(coords[:3], coords[3:], (936, 128, 936)):
+                    self.assertTrue(base <= a <= b < base + 128)
+                slices = tuple(slice(a - base, b + 1 - base)
+                               for a, b, base in zip(coords[:3], coords[3:], (936, 128, 936)))
+                self.assertTrue(0 < grid[slices].size <= 32768)
+                self.assertFalse(grid[slices].any())
+                grid[slices] = True
+            return grid
+
+        center = (1000, 0, 1000)
+        previous = [mask("buried/refill_type_2", center) if i == 2 else
+                    mask(f"buried/refill_type_{i}_relative", origin) for i, origin in enumerate(origins)]
+        def verify(before, after, cells, origin):
+            written = np.zeros_like(before)
+            coords = np.array(list(cells)) + origin - (936, 128, 936)
+            written[tuple(coords.T)] = True
+            self.assertFalse((after & ~before).any())
+            self.assertTrue((before & ~after).any())
+            self.assertFalse((before & ~after & ~written).any())
+
+        for j, i in ((1, 0), (2, 0), (2, 3), (3, 0), (3, 2)):
+            with self.subTest(previous=j, incoming=i, floor="open"):
+                family, pieces = parts[i]
+                cells = set.union(*(full_cells(f"{family}/{piece}_full", unconditional=True) for piece in pieces))
+                before = (mask("reset_type_2", center) if j == 2 else
+                          mask(f"reset_type_{j}_relative", origins[j]))
+                verify(before, mask(f"switch/{j}_{i}", center), cells, origins[i])
+
+        for i, (family, pieces) in enumerate(parts):
+            cells = set.union(*(full_cells(f"{family}/{piece}_full") for piece in pieces))
+            if family == "tr":
+                cells.update(full_cells("tr/buried_base"))
+            if family != "br":
+                cells.update(fixed_lower_cells(family, same_type=False))
+            for j, before in enumerate(previous):
+                if j == i:
+                    continue
+                with self.subTest(previous=j, incoming=i):
+                    verify(before, mask(f"buried/switch/{j}_{i}", center), cells, origins[i])
+
+    def test_bridge_core_flow(self):
+        def contents(name):
+            data = nbtlib.load(BUILDER / f"structures/fast/br/{name}.nbt")
+            self.assertFalse(data["entities"])
+            return {tuple(map(int, b["pos"])): data["palette"][b["state"]] for b in data["blocks"]}
+
+        for name, pos in (("core_lo", (0, 0, 16)), ("core_hi", (0, 10, 8))):
+            full = contents(name)
+            x, y, z = pos
+            expected = {p: state for p, state in full.items()
+                        if state["Name"] == "minecraft:lava" or p in (pos, (x, y + 1, z))}
+            self.assertEqual(contents(name + "_flow"), expected)
+            original = commands("br/" + name + "_full")
+            partial = commands("br/" + name + "_flow")
+            self.assertEqual([line.replace(name + '_flow"', name + '"') for line in partial
+                              if not line.startswith("#")], original)
+            self.assertIn(f"if score #west_used kbt.settings matches 1 run function "
+                          f"bastionbuilder:internal/fast/br/{name}_flow", commands("br/" + name)[0])
+
+    def test_bridge_core_outside_western_repairs(self):
+        fixed = set.union(*(full_cells(f"br/{p}_full") for p in ("core_lo", "core_hi", "wall_base_1")))
+        self.assertEqual(min(x for x, y, z in fixed), -5)
+        self.assertTrue(full_cells("br/bridge_full").isdisjoint(fixed))
+        folder = BUILDER.parent / "kbt/functions/arena/buried"
+        check = (folder / "repair_same_here.mcfunction").read_text()
+        self.assertIn("if score #fix_max_x kbt.settings matches ..-20 run scoreboard players set #west_used", check)
+        for file in ("repair_same_0", "refill_same_0_relative"):
+            for line in (folder / (file + ".mcfunction")).read_text().splitlines():
+                x, y, z, a, b, c = (int(v.lstrip("~") or 0) for v in line.split("fill ")[1].split()[:6])
+                if file == "repair_same_0" and x > -10:
+                    self.assertIn(f"if score #fix_max_x kbt.settings matches {x - 10}..", line)
+                    continue
+                changed = product(range(x, a + 1), range(y - 130, b - 129), range(z, c + 1))
+                self.assertTrue(fixed.isdisjoint(changed), line)
+
     def test_dirty_repair_covers_every_cell_the_builder_can_miss(self):
         folder = BUILDER.parent / "kbt/functions/arena/buried"
         fixed = (("br", 130, ("core_lo", "core_hi", "wall_base_1", "bridge"), "0_relative"),

@@ -303,8 +303,10 @@ class BuriedBounds(unittest.TestCase):
             self.assertIn(f"#fix_max_{axis} kbt.settings matches ..45", coverage)
         self.assertIn("#fix_max_y kbt.settings matches ..197", coverage)
         self.assertEqual(lines[-1], "execute unless score #fix_inside kbt.settings matches 1 run function kbt:arena/repair")
-        build = commands("arena/generate/build")
-        for line in build:
+        self.assertEqual(commands("arena/generate/build")[-1], "function kbt:arena/generate/place")
+        place = commands("arena/generate/place")
+        self.assertTrue(any(line.endswith("run function bastionbuilder:generate") for line in place))
+        for line in place:
             if not line.endswith("run function bastionbuilder:generate"):
                 continue
             shift = int(line.split("#gen_shift kbt.settings matches ")[1].split()[0])
@@ -328,6 +330,28 @@ class BuriedBounds(unittest.TestCase):
                     break
             else:
                 self.fail(f"Missing repair origin for shift {shift}")
+
+    def test_fresh_placement_resumes_only_while_loading(self):
+        loading = commands("practice/loading/generate")
+        self.assertIn("execute unless score #gp_replay kbt.settings matches 1 run scoreboard players set "
+                      "#gp_slice kbt.settings 1", loading[:loading.index("function kbt:arena/generate_selected")])
+        self.assertEqual(commands("practice/loading/pause")[-1],
+                         "schedule function kbt:practice/loading/continue 1t replace")
+        check, resume = commands("practice/loading/continue")
+        for line in (check, resume):
+            self.assertTrue(line.startswith("execute if score #gp_loading kbt.settings matches 5 "))
+        self.assertTrue(check.endswith("function kbt:practice/loading/check_owner"))
+        self.assertTrue(resume.endswith("function kbt:practice/loading/place"))
+        cancel = commands("practice/loading/cancel")
+        self.assertIn("schedule clear kbt:practice/loading/continue", cancel)
+        self.assertIn("function kbt:arena/invalidate", commands("practice/loading/discard"))
+        second = commands("practice/loading/place")
+        self.assertEqual(second[-1], "function kbt:practice/loading/generated")
+        for pad, offset in enumerate(OFFSETS):
+            calls = [line for line in second if line.endswith("function kbt:arena/generate/place")
+                     and matches_pad(line, pad)]
+            self.assertEqual(len(calls), 1)
+            self.assertIn(f"positioned {1000 + offset} 0 1000 ", calls[0])
 
     def test_invalid_tracking_falls_back_before_reset(self):
         build = commands("arena/generate/build")

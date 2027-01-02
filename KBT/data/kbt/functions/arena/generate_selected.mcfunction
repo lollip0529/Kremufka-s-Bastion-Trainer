@@ -6,4 +6,4 @@ execute if score #run_type kbt.settings matches 1 run function kbt:arena/generat
 execute if score #run_type kbt.settings matches 2 run function kbt:arena/generate/housing
 execute if score #run_type kbt.settings matches 3 run function kbt:arena/generate/hoglin_stables
 scoreboard players set #fort_requested kbt.settings 0
-function kbt:arena/clear_ground_items
+execute unless score #gp_slice kbt.settings matches 1 run function kbt:arena/clear_ground_items

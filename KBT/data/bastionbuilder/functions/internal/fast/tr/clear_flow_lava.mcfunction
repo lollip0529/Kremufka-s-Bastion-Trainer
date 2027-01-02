@@ -1,10 +1,20 @@
-fill ~2 ~16 ~13 ~6 ~16 ~23 air replace minecraft:lava
-fill ~2 ~16 ~24 ~6 ~16 ~24 air replace minecraft:lava
+# The three gaps under the upper pool start as netherrack when buried.
+execute unless score #run_floor kbt.settings matches 2 run fill ~23 ~25 ~-2 ~23 ~25 ~-1 air replace minecraft:lava
+execute unless score #run_floor kbt.settings matches 2 run fill ~24 ~25 ~-1 ~24 ~25 ~-1 air replace minecraft:lava
+# Each rotation of mid wall 2 has two shallow flows that deepen after a fluid tick.
+execute if block ~5 ~18 ~17 lava[level=1] run setblock ~5 ~18 ~17 lava[level=2]
+execute if block ~5 ~21 ~19 lava[level=1] run setblock ~5 ~21 ~19 lava[level=2]
+execute if block ~20 ~18 ~5 lava[level=1] run setblock ~20 ~18 ~5 lava[level=2]
+execute if block ~18 ~21 ~5 lava[level=1] run setblock ~18 ~21 ~5 lava[level=2]
+execute if block ~32 ~18 ~20 lava[level=1] run setblock ~32 ~18 ~20 lava[level=2]
+execute if block ~32 ~21 ~18 lava[level=1] run setblock ~32 ~21 ~18 lava[level=2]
+execute if block ~17 ~18 ~32 lava[level=1] run setblock ~17 ~18 ~32 lava[level=2]
+execute if block ~19 ~21 ~32 lava[level=1] run setblock ~19 ~21 ~32 lava[level=2]
+fill ~2 ~16 ~13 ~6 ~16 ~24 air replace minecraft:lava
 fill ~2 ~17 ~22 ~32 ~20 ~31 air replace minecraft:lava
 fill ~2 ~18 ~21 ~6 ~20 ~32 air replace minecraft:lava
 fill ~3 ~19 ~19 ~4 ~19 ~20 air replace minecraft:lava
-fill ~4 ~16 ~9 ~4 ~19 ~9 air replace minecraft:lava
-fill ~4 ~16 ~10 ~4 ~19 ~11 air replace minecraft:lava
+fill ~4 ~16 ~9 ~4 ~19 ~11 air replace minecraft:lava
 fill ~4 ~16 ~12 ~4 ~16 ~12 air replace minecraft:lava
 fill ~4 ~16 ~25 ~12 ~16 ~33 air replace minecraft:lava
 fill ~5 ~16 ~8 ~6 ~35 ~16 air replace minecraft:lava
@@ -41,10 +51,8 @@ fill ~24 ~16 ~2 ~24 ~16 ~3 air replace minecraft:lava
 fill ~30 ~6 ~15 ~30 ~6 ~16 air replace minecraft:lava
 fill ~31 ~16 ~9 ~32 ~18 ~9 air replace minecraft:lava
 fill ~31 ~16 ~10 ~33 ~18 ~11 air replace minecraft:lava
-fill ~31 ~16 ~13 ~35 ~16 ~23 air replace minecraft:lava
-fill ~31 ~16 ~24 ~35 ~16 ~25 air replace minecraft:lava
-fill ~31 ~16 ~26 ~33 ~16 ~27 air replace minecraft:lava
-fill ~31 ~16 ~28 ~33 ~16 ~28 air replace minecraft:lava
+fill ~31 ~16 ~13 ~35 ~16 ~25 air replace minecraft:lava
+fill ~31 ~16 ~26 ~33 ~16 ~28 air replace minecraft:lava
 fill ~31 ~17 ~12 ~35 ~18 ~15 air replace minecraft:lava
 fill ~31 ~17 ~15 ~31 ~38 ~22 air replace minecraft:lava
 fill ~31 ~19 ~6 ~34 ~20 ~16 air replace minecraft:lava

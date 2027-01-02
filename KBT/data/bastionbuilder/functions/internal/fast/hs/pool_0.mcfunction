@@ -1,0 +1,15 @@
+setblock ~2 ~ ~1 air
+setblock ~3 ~ ~1 air
+setblock ~3 ~ ~2 air
+setblock ~3 ~ ~6 air
+setblock ~1 ~ ~2 lava[level=4]
+setblock ~1 ~ ~3 lava[level=2]
+setblock ~1 ~ ~5 lava[level=2]
+setblock ~2 ~ ~2 lava[level=6]
+setblock ~2 ~ ~3 lava[level=4]
+setblock ~2 ~ ~4 lava[level=2]
+setblock ~2 ~ ~5 lava[level=4]
+setblock ~2 ~ ~6 lava[level=6]
+setblock ~3 ~ ~3 lava[level=6]
+setblock ~3 ~ ~4 lava[level=4]
+setblock ~3 ~ ~5 lava[level=6]

@@ -5,8 +5,8 @@ scoreboard players set #bb_reuse_lower bastion.temp 0
 execute if score #bb_clean_fixed kbt.settings matches 1 if score stables_lower bastion.temp = #last_s_lo kbt.settings if score #bb_ov_rng bastion.temp = #bb_hs_lower_start bastion.temp run scoreboard players set #bb_reuse_lower bastion.temp 1
 scoreboard players operation #bb_hs_lower_start bastion.temp = #bb_ov_rng bastion.temp
 scoreboard players operation #last_s_lo kbt.settings = stables_lower bastion.temp
-execute if score #bb_inplace kbt.settings matches 1 run function bastionbuilder:internal/fast/hs/clear_flow_lava
-execute if score #bb_buried_same kbt.settings matches 1 run function bastionbuilder:internal/fast/hs/clear_flow_lava
+execute if score #bb_inplace kbt.settings matches 1 run function bastionbuilder:internal/fast/hs/reset_lava
+execute if score #bb_buried_same kbt.settings matches 1 run function bastionbuilder:internal/fast/hs/reset_lava
 # Hoglin spawn clearance can punch through three cells outside the lower templates.
 execute if score #bb_buried_same kbt.settings matches 1 run fill ~3 ~2 ~47 ~3 ~2 ~47 netherrack replace minecraft:air
 execute if score #bb_buried_same kbt.settings matches 1 run fill ~26 ~2 ~ ~26 ~2 ~ netherrack replace minecraft:air

@@ -1,0 +1,8 @@
+execute if score #housing_wide kbt.settings matches 0 store success score #housing_wide kbt.settings run fill ~ ~ ~ ~ ~ ~27 air replace minecraft:lava[level=1]
+execute if score #housing_wide kbt.settings matches 0 store success score #housing_wide kbt.settings run fill ~ ~ ~ ~ ~ ~27 air replace minecraft:lava[level=2]
+execute if score #housing_wide kbt.settings matches 0 store success score #housing_wide kbt.settings run fill ~ ~ ~ ~ ~ ~27 air replace minecraft:lava[level=3]
+execute if score #housing_wide kbt.settings matches 0 store success score #housing_wide kbt.settings run fill ~ ~ ~ ~ ~ ~27 air replace minecraft:lava[level=4]
+execute if score #housing_wide kbt.settings matches 0 store success score #housing_wide kbt.settings run fill ~ ~ ~ ~ ~ ~27 air replace minecraft:lava[level=5]
+execute if score #housing_wide kbt.settings matches 0 store success score #housing_wide kbt.settings run fill ~ ~ ~ ~ ~ ~27 air replace minecraft:lava[level=6]
+execute if score #housing_wide kbt.settings matches 0 store success score #housing_wide kbt.settings run fill ~ ~ ~ ~ ~ ~27 air replace minecraft:lava[level=7]
+execute if score #housing_wide kbt.settings matches 0 store success score #housing_wide kbt.settings run fill ~ ~ ~ ~ ~ ~27 air replace minecraft:lava[level=8]

@@ -1,0 +1,8 @@
+fill ~-6 ~ ~ ~-2 ~ ~27 air replace minecraft:lava[level=1]
+fill ~-6 ~ ~ ~-2 ~ ~27 air replace minecraft:lava[level=2]
+fill ~-6 ~ ~ ~-2 ~ ~27 air replace minecraft:lava[level=3]
+fill ~-6 ~ ~ ~-2 ~ ~27 air replace minecraft:lava[level=4]
+fill ~-6 ~ ~ ~-2 ~ ~27 air replace minecraft:lava[level=5]
+fill ~-6 ~ ~ ~-2 ~ ~27 air replace minecraft:lava[level=6]
+fill ~-6 ~ ~ ~-2 ~ ~27 air replace minecraft:lava[level=7]
+fill ~-6 ~ ~ ~-2 ~ ~27 air replace minecraft:lava[level=8]

@@ -9,3 +9,5 @@ scoreboard players set #bb_br_lo_mask bastion.temp 0
 execute if block ~4 ~31 ~22 gilded_blackstone run scoreboard players add #bb_br_lo_mask bastion.temp 4
 execute if block ~5 ~31 ~22 gilded_blackstone run scoreboard players add #bb_br_lo_mask bastion.temp 2
 execute if block ~14 ~24 ~15 gilded_blackstone run scoreboard players add #bb_br_lo_mask bastion.temp 1
+function bastionbuilder:internal/fast/br/core_lo_air
+function bastionbuilder:internal/fast/br/core_lo_check

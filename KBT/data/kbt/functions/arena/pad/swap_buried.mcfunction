@@ -107,6 +107,7 @@ scoreboard players operation #bb_s_lw bastion.temp >< #bb_s_lw kbt.parked
 scoreboard players operation #bb_s_rw bastion.temp >< #bb_s_rw kbt.parked
 scoreboard players operation #bb_br_bridge_0 bastion.temp >< #bb_br_bridge_0 kbt.parked
 scoreboard players operation #bb_br_bridge_start bastion.temp >< #bb_br_bridge_start kbt.parked
+scoreboard players operation #bb_br_lo_dry bastion.temp >< #bb_br_lo_dry kbt.parked
 scoreboard players operation #bb_br_lo_0 bastion.temp >< #bb_br_lo_0 kbt.parked
 scoreboard players operation #bb_br_lo_1 bastion.temp >< #bb_br_lo_1 kbt.parked
 scoreboard players operation #bb_br_lo_mask bastion.temp >< #bb_br_lo_mask kbt.parked
@@ -114,7 +115,6 @@ scoreboard players operation #bb_br_lo_start bastion.temp >< #bb_br_lo_start kbt
 scoreboard players operation #bb_br_hi_start bastion.temp >< #bb_br_hi_start kbt.parked
 scoreboard players operation #bb_br_hi_0 bastion.temp >< #bb_br_hi_0 kbt.parked
 scoreboard players operation #bb_br_hi_end bastion.temp >< #bb_br_hi_end kbt.parked
-scoreboard players operation #bb_br_wall_0 bastion.temp >< #bb_br_wall_0 kbt.parked
 scoreboard players operation #bb_br_wall_1 bastion.temp >< #bb_br_wall_1 kbt.parked
 scoreboard players operation #bb_br_wall_start bastion.temp >< #bb_br_wall_start kbt.parked
 scoreboard players operation #bb_hs_lower_end bastion.temp >< #bb_hs_lower_end kbt.parked

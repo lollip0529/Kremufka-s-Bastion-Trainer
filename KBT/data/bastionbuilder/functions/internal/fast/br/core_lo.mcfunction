@@ -9,7 +9,7 @@ scoreboard players set #bb_keep_gild bastion.temp 0
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_ov_rng bastion.temp = #bb_br_lo_start bastion.temp run scoreboard players set #bb_keep_gild bastion.temp 1
 execute if score #bb_clean_fixed kbt.settings matches 1 if score #bb_keep_gild bastion.temp matches 0 run function bastionbuilder:internal/fast/br/core_lo_clean
 execute if score #bb_keep_gild bastion.temp matches 0 run function bastionbuilder:internal/fast/br/core_lo_gild
-execute if score #bb_keep_gild bastion.temp matches 1 run scoreboard players operation #bb_ov_rng bastion.temp = #bb_br_lo_0 bastion.temp
+execute if score #bb_keep_gild bastion.temp matches 1 unless score #bb_br_lo_dry bastion.temp matches 1 run scoreboard players operation #bb_ov_rng bastion.temp = #bb_br_lo_0 bastion.temp
 execute if score #bb_keep_gild bastion.temp matches 1 if score #bb_br_lo_mask bastion.temp matches 4.. run setblock ~4 ~31 ~22 gilded_blackstone
 execute if score #bb_keep_gild bastion.temp matches 1 if score #bb_br_lo_mask bastion.temp matches 2..3 run setblock ~5 ~31 ~22 gilded_blackstone
 execute if score #bb_keep_gild bastion.temp matches 1 if score #bb_br_lo_mask bastion.temp matches 6.. run setblock ~5 ~31 ~22 gilded_blackstone
@@ -17,8 +17,5 @@ execute if score #bb_keep_gild bastion.temp matches 1 if score #bb_br_lo_mask ba
 execute if score #bb_keep_gild bastion.temp matches 1 if score #bb_br_lo_mask bastion.temp matches 3 run setblock ~14 ~24 ~15 gilded_blackstone
 execute if score #bb_keep_gild bastion.temp matches 1 if score #bb_br_lo_mask bastion.temp matches 5 run setblock ~14 ~24 ~15 gilded_blackstone
 execute if score #bb_keep_gild bastion.temp matches 1 if score #bb_br_lo_mask bastion.temp matches 7 run setblock ~14 ~24 ~15 gilded_blackstone
-setblock ~ ~ ~ structure_block{mode:"LOAD",rotation:"NONE",posX:0,posY:0,posZ:-16,integrity:0.0001f,name:"bastionbuilder:fast/br/core_lo_ov1"}
-function bastionbuilder:internal/fast/seed_sb
-scoreboard players operation #bb_br_lo_1 bastion.temp = #bb_ov_rng bastion.temp
-setblock ~ ~1 ~ redstone_block
-fill ~ ~ ~ ~ ~1 ~ blackstone
+execute if score #bb_keep_gild bastion.temp matches 1 if score #bb_br_lo_dry bastion.temp matches 1 run scoreboard players operation #bb_ov_rng bastion.temp = #bb_br_lo_1 bastion.temp
+execute if score #bb_keep_gild bastion.temp matches 1 unless score #bb_br_lo_dry bastion.temp matches 1 run function bastionbuilder:internal/fast/br/core_lo_air
